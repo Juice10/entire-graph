@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "cfc106be9286",
+  "strategy": "manual-commit",
+  "branch": "graph/3686-go-test-tiers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/cli/check_gate_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/cf/c106be9286/0/metadata.json",
+      "transcript": "/cf/c106be9286/0/full.jsonl",
+      "compact_transcript": "/cf/c106be9286/0/transcript.jsonl",
+      "content_hash": "/cf/c106be9286/0/content_hash.txt",
+      "prompt": "/cf/c106be9286/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 120426,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 3704538,
+    "output_tokens": 12238,
+    "api_call_count": 46
+  },
+  "redaction": {
+    "replacements": 62,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 49,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "c505ac80c502592b0b81279beb3aa5ac4b689e42"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "86ee00e20ece",
+  "strategy": "manual-commit",
+  "branch": "graph/3644-gdscript-typed-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3644-gdscript-typed-receivers.md",
+    "rust/graph-core/src/fallback/scripts.rs",
+    "rust/graph-core/src/fallback/scripts/game.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/86/ee00e20ece/0/metadata.json",
+      "transcript": "/86/ee00e20ece/0/full.jsonl",
+      "compact_transcript": "/86/ee00e20ece/0/transcript.jsonl",
+      "content_hash": "/86/ee00e20ece/0/content_hash.txt",
+      "prompt": "/86/ee00e20ece/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 130,
+    "cache_creation_tokens": 78901,
+    "cache_read_tokens": 8083211,
+    "output_tokens": 42911,
+    "api_call_count": 65
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "cd28b51c8a8c1c060ed4cde9cd00900f51537320"
+  ]
+}

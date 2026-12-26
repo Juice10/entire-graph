@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "686f5a5f46a2",
+  "strategy": "manual-commit",
+  "branch": "graph/3620-namespace-ownership",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3620-namespace-ownership.md",
+    "internal/identity/revisions/languages/cpp",
+    "rust/graph-core/src/edges/modules.rs",
+    "rust/graph-core/src/edges/type_imports/cpp.rs",
+    "rust/graph-core/src/edges/type_imports/tests.rs",
+    "rust/graph-core/src/syntax/c_family.rs",
+    "rust/graph-core/src/syntax/c_family/mask.rs",
+    "rust/graph-core/src/syntax/namespaces.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/68/6f5a5f46a2/0/metadata.json",
+      "transcript": "/68/6f5a5f46a2/0/full.jsonl",
+      "compact_transcript": "/68/6f5a5f46a2/0/transcript.jsonl",
+      "content_hash": "/68/6f5a5f46a2/0/content_hash.txt",
+      "prompt": "/68/6f5a5f46a2/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 311884,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 15417129,
+    "output_tokens": 44995,
+    "api_call_count": 107
+  },
+  "redaction": {
+    "replacements": 69,
+    "layers": {
+      "betterleaks": 98,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 41,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "a3e5529d91f91a1fa813109eb73ba2e37fbfa53b"
+  ]
+}

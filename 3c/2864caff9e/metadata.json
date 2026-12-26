@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "3c2864caff9e",
+  "strategy": "manual-commit",
+  "branch": "graph/3635-zig-nested-type-lookup",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "internal/identity/revisions/languages/zig"
+  ],
+  "sessions": [
+    {
+      "metadata": "/3c/2864caff9e/0/metadata.json",
+      "transcript": "/3c/2864caff9e/0/full.jsonl",
+      "compact_transcript": "/3c/2864caff9e/0/transcript.jsonl",
+      "content_hash": "/3c/2864caff9e/0/content_hash.txt",
+      "prompt": "/3c/2864caff9e/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 44,
+    "cache_creation_tokens": 21486,
+    "cache_read_tokens": 7189693,
+    "output_tokens": 10672,
+    "api_call_count": 21
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "ea62e8bfe3d8898b4fd42acdf3739e6d66cddd60"
+  ]
+}

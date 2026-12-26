@@ -1,0 +1,1438 @@
+gpt-6.3-astra is the verified launcher model. Start your first response and final report with this exact first line
+gpt-6.3-astra (launcher)
+
+Provide a single independent, read-only cold review of the enclosed change for project trail #3501 in entireio/entire-graph. Only the language group in this diff is assigned. Check the active trail intent and Done when. Report concrete issues or explicitly say which categories have no findings. Look for gaps in intent or tests, lost edges or evidence, text shortcuts in place of parsed structure, stale docs or comments, dead code and unexplained expectations. Include precise file and line references, a counterexample and impact for each issue. Use only this trail number and this diff for task context. Do not take implementation action. Finish with your review and your own session ID.
+
+Worker rules and limits
+- Use only this isolated worktree for product reads. Use a private temporary directory for scratch if needed. Keep sandbox, automatic review and hooks enabled. Use no subagents, helpers or other models. Do not attach sessions, change the branch, push, merge, post, edit product files, change configuration, open any pull requests, approve or change readiness. No synchronization.
+- Read installed help including entire agent-help trail and command --help. Read trail #3501 with --project gh/entireio and project number. If a change selector is needed follow the installed help. Do not access outside projects, examples, private fixture sets or other sessions. No external research. Only self-written data. Describe behaviour only. No secrets in commands, output or logs.
+- Follow this repository's AGENTS and generated workflow for location questions. Use the already verified shared main pair at $HOME/.cache/graph-orch/main/$(git rev-parse HEAD)/entire-graph and standalone-graph with ENTIRE_GRAPH_RUST_BINARY set to the companion. Use query, def, neighbors --direction in, impact --depth all and context --task. Record misleading or missing Graph answers and use targeted source for that question. The supplied patch is the change. Use working-tree queries for uncommitted code. No PR exists for this staged change. Never publish Graph evidence.
+- Stay in the maintained engine. The Go host's parser/resolver is frozen. Assess scope, preservation, currently applicable expectations, changelog, shard and identity rules. This is review only, no builds or suites required. All builds or tests must be run via ~/.cache/graph-orch/heavy.sh, builds in scratch only. Never run mise run check or the full Go suite. Leave all worktree state unchanged and finish any background work before returning.
+diff --git a/changelog.d/fixed/3501-go-composite-literals.md b/changelog.d/fixed/3501-go-composite-literals.md
+new file mode 100644
+index 000000000..e5ce80206
+--- /dev/null
++++ b/changelog.d/fixed/3501-go-composite-literals.md
+@@ -0,0 +1,3 @@
++Go composite literals such as `Point{X: 1}` now produce `CONSTRUCTS` edges
++to their named types in fast and full snapshots. The full profile includes
++the line of the type name.
+diff --git a/docs/language-support.md b/docs/language-support.md
+index 8ef62142e..8a24d2fa3 100644
+--- a/docs/language-support.md
++++ b/docs/language-support.md
+@@ -167,6 +167,21 @@ before the `TypeVar` assignment name the real type. Go methods on generic
+ types are named after the receiver type, such as `Queue.Push`. The frozen Go
+ engine (`ENTIRE_GRAPH_ENGINE=go`) does neither.
+ 
++## Go composite literals
++
++In the fast and full profiles, the Rust engine links a named composite
++literal to its type with `CONSTRUCTS`. The enclosing function or method owns
++the edge. A package initializer uses the file as its owner. For example,
++`&Batch[Item]{First: Item{}}` constructs both `Batch` and `Item`. Repeated
++literals and conversions from the same owner to the same type share one
++edge. In the full profile, `composite_literal` evidence records the line of
++the written type name, subject to the eight-item evidence limit per edge.
++
++The type must resolve to one visible declaration in lexical scope, the
++package or an imported package. A type parameter hides a package type with
++the same name. An empty `[]Item{}` constructs no `Item`, and an elided
++element such as `{}` in `[]Item{{}}` has no written name to resolve.
++
+ ## OCaml local bindings
+ 
+ The Rust engine resolves unqualified calls within lexical scope. Function
+diff --git a/docs/semantic-provider-requirements.md b/docs/semantic-provider-requirements.md
+index af80adf44..2ca6d8b93 100644
+--- a/docs/semantic-provider-requirements.md
++++ b/docs/semantic-provider-requirements.md
+@@ -330,7 +330,8 @@ Relation vocabulary:
+ - `IMPORTS`
+ - `CALLS` — includes JSX and TSX renders from the enclosing symbol to the
+   component declaration. `render_site` evidence identifies the opening tag.
+-- `CONSTRUCTS` — a call expression constructs a known local type.
++- `CONSTRUCTS` — a call expression or a [Go composite literal](language-support.md#go-composite-literals)
++  constructs a known type.
+ - `EXTENDS` — class extends class, interface extends interface, Rust supertrait.
+ - `INHERITS` — normalized inheritance edge emitted alongside language-specific
+   `EXTENDS` or `IMPLEMENTS` facts where applicable. A Kotlin class supertype
+diff --git a/internal/sem/go_composite_literals_test.go b/internal/sem/go_composite_literals_test.go
+new file mode 100644
+index 000000000..b4839340e
+--- /dev/null
++++ b/internal/sem/go_composite_literals_test.go
+@@ -0,0 +1,86 @@
++package sem
++
++import (
++	"os"
++	"slices"
++	"testing"
++)
++
++func TestGoCompositeLiterals(t *testing.T) {
++	t.Setenv("ENTIRE_GRAPH_ENGINE", "rust")
++	repo := t.TempDir()
++	if err := os.CopyFS(repo, os.DirFS("testdata/go-composites")); err != nil {
++		t.Fatal(err)
++	}
++	for _, profile := range []Profile{ProfileSyntaxOnly, ProfileFast, ProfileFull} {
++		t.Run(string(profile), func(t *testing.T) {
++			snap, err := BuildProviderSnapshotWithOptions(t.Context(), repo, "test", ProviderSnapshotOptions{Profile: profile, Worktree: true})
++			if err != nil {
++				t.Fatal(err)
++			}
++			if len(snap.Header.PartialFailures) != 0 {
++				t.Fatalf("unexpected partial failures: %v", snap.Header.PartialFailures)
++			}
++			names := map[string]string{}
++			for _, s := range snap.Symbols {
++				names[s.ID] = s.FilePath + ":" + s.Kind + ":" + s.QualifiedName
++			}
++			var declarations []string
++			for _, s := range snap.Symbols {
++				if s.Language != "Go" {
++					continue
++				}
++				decl := names[s.ID]
++				if s.ContainerID != "" {
++					decl += " in " + names[s.ContainerID]
++				}
++				declarations = append(declarations, decl)
++			}
++			slices.Sort(declarations)
++			if want := []string{
++				"despatch/batch.go:field:Batch.First in despatch/batch.go:type:Batch",
++				"despatch/batch.go:type:Batch",
++				"despatch/pack.go:field:Item.Weight in despatch/pack.go:type:Item",
++				"despatch/pack.go:function:Empty",
++				"despatch/pack.go:function:Weigh",
++				"despatch/pack.go:method:Item.Pack in despatch/pack.go:type:Item",
++				"despatch/pack.go:type:Item",
++				"despatch/pack.go:variable:Initial",
++				"stock/item.go:field:Item.Weight in stock/item.go:type:Item",
++				"stock/item.go:type:Item",
++			}; !slices.Equal(declarations, want) {
++				t.Errorf("Go declarations got %v, want %v", declarations, want)
++			}
++			var got, want []string
++			for _, r := range snap.Relations {
++				if r.Type != "CONSTRUCTS" {
++					continue
++				}
++				from := names[r.FromID]
++				if r.FromID == snap.Header.RepoKey+":file:despatch/pack.go" {
++					from = "despatch/pack.go"
++				}
++				got = append(got, from+" -> "+names[r.ToID]+" "+r.Resolution)
++				if profile == ProfileFull {
++					if len(r.Evidence) != 1 || r.Evidence[0].Kind != "composite_literal" {
++						t.Errorf("missing literal evidence: %+v", r)
++					}
++				} else if len(r.Evidence) != 0 {
++					t.Errorf("unexpected evidence: %+v", r)
++				}
++			}
++			if profile != ProfileSyntaxOnly {
++				want = []string{
++					"despatch/pack.go -> stock/item.go:type:Item import_resolved",
++					"despatch/pack.go:function:Weigh -> despatch/pack.go:type:Item exact",
++					"despatch/pack.go:method:Item.Pack -> despatch/batch.go:type:Batch package",
++					"despatch/pack.go:method:Item.Pack -> stock/item.go:type:Item import_resolved",
++				}
++			}
++			slices.Sort(got)
++			if !slices.Equal(got, want) {
++				t.Errorf("CONSTRUCTS got %v, want %v", got, want)
++			}
++		})
++	}
++}
+diff --git a/rust/graph-core/src/edges.rs b/rust/graph-core/src/edges.rs
+index 4f24a0dd0..3351b4219 100644
+--- a/rust/graph-core/src/edges.rs
++++ b/rust/graph-core/src/edges.rs
+@@ -257,7 +257,7 @@ pub(crate) fn resolve_masked_with_sites(
+     let mut vue = vue::Vue::new(inv, &modules);
+     vue.script_members(inv, emit);
+     let mut vue_scripts = std::mem::take(&mut vue.scripts);
+-    let go = inv.full.then(|| {
++    let go = inv.files.iter().any(|f| f.language == "Go").then(|| {
+         let mut go = full_go::Index::new(inv);
+         go.index_dispatch(inv, masks, emit, site_sink);
+         go
+@@ -624,6 +624,8 @@ pub(crate) fn resolve_masked_with_sites(
+             .as_ref()
+             .filter(|_| matches!(f.language.as_str(), "C" | "C++"));
+         let go = go.as_ref().filter(|_| f.language == "Go");
++        let mut literals = go.map_or_else(Default::default, |go| go.composites(f, sites, inv.full));
++        let go = go.filter(|_| inv.full);
+         if let Some(index) = go {
+             index.values(f, &source, emit, sites);
+         }
+@@ -717,6 +719,7 @@ pub(crate) fn resolve_masked_with_sites(
+         let downstream = &mut *emit;
+         let emit = &mut |mut relation| {
+             renders.merge(&mut relation);
++            literals.merge(&mut relation);
+             downstream(relation)
+         };
+         let haskell_imports = (f.language == "Haskell").then(|| haskell::Imports::new(&source));
+@@ -1137,6 +1140,7 @@ pub(crate) fn resolve_masked_with_sites(
+             signature::extensions(f, &global, emit);
+         }
+         renders.flush(downstream);
++        literals.flush(downstream);
+         if let Some((sites, sink)) = positions.zip(sink) {
+             if module {
+                 // Both script masks preserve original byte offsets. The paired
+diff --git a/rust/graph-core/src/edges/full_go.rs b/rust/graph-core/src/edges/full_go.rs
+index 820938f29..03921fe43 100644
+--- a/rust/graph-core/src/edges/full_go.rs
++++ b/rust/graph-core/src/edges/full_go.rs
+@@ -1,5 +1,5 @@
+-//! Full-profile Go calls and field accesses. Keep each tier's insertion order:
+-//! repeated edges are merged by the common emitter, including their evidence.
++//! Go composite literals and full-profile calls and field accesses.
++//! Keep each tier's insertion order. The stream keeps the first edge per key.
+ use super::*;
+ use std::collections::BTreeSet;
+ 
+@@ -17,6 +17,7 @@ macro_rules! re {
+ }
+ 
+ mod chains;
++mod composites;
+ mod dispatch;
+ mod receivers;
+ mod signatures;
+@@ -215,6 +216,12 @@ impl<'a> Index<'a> {
+                     this.packages.insert(dir, package);
+                 }
+             }
++            if !inv.full {
++                for s in f.symbols.iter().filter(|s| s.kind == "type") {
++                    this.names.entry(&s.name).or_default().push(s);
++                }
++                continue;
++            }
+             let facts = match &f.resolution {
+                 Some(state) => state.package.get_or_init(|| package_facts(f)).clone(),
+                 None => package_facts(f),
+diff --git a/rust/graph-core/src/edges/full_go/composites.rs b/rust/graph-core/src/edges/full_go/composites.rs
+new file mode 100644
+index 000000000..a0a0dc78a
+--- /dev/null
++++ b/rust/graph-core/src/edges/full_go/composites.rs
+@@ -0,0 +1,140 @@
++use super::*;
++use crate::syntax::go_dispatch::literals::Site;
++use std::collections::BTreeMap;
++
++#[cfg(test)]
++mod tests;
++
++// A conversion and a literal can construct the same type from the same
++// owner. Keep the conversion's resolution and all bounded site evidence.
++#[derive(Default)]
++pub(in crate::edges) struct Composites {
++    edges: BTreeMap<(String, String), Relation>,
++}
++
++impl Composites {
++    pub(in crate::edges) fn merge(&mut self, edge: &mut Relation) {
++        if self.edges.is_empty() || edge.kind != "CONSTRUCTS" {
++            return;
++        }
++        if let Some(literal) = self
++            .edges
++            .remove(&(edge.from_id.clone(), edge.to_id.clone()))
++        {
++            for evidence in literal.evidence {
++                append_evidence(edge, evidence);
++            }
++            edge.evidence_dropped += literal.evidence_dropped;
++        }
++    }
++
++    pub(in crate::edges) fn flush(self, emit: &mut dyn FnMut(Relation)) {
++        for edge in self.edges.into_values() {
++            emit(edge);
++        }
++    }
++}
++
++impl<'a> Index<'a> {
++    fn composite_type(&self, f: &File, site: &Site) -> Option<&'a Symbol> {
++        unique(self.named(&site.name).iter().copied().filter(|to| {
++            if to.kind != "type" {
++                return false;
++            }
++            if let Some(offset) = site.local {
++                return to.file_path == f.path && to.source_start_byte == offset;
++            }
++            if !self.dispatch.package_types.contains(&to.id) {
++                return false;
++            }
++            if site.qualifier.is_none() && self.same_package(&f.path, &to.file_path) {
++                return f.path.ends_with("_test.go") || !to.file_path.ends_with("_test.go");
++            }
++            if to.file_path.ends_with("_test.go")
++                || !site.name.chars().next().is_some_and(char::is_uppercase)
++            {
++                return false;
++            }
++            let Some(path) = self.packages.get(directory(&to.file_path)) else {
++                return false;
++            };
++            match &site.qualifier {
++                Some(alias) => self
++                    .dispatch
++                    .literal_imports
++                    .get(&f.path)
++                    .is_some_and(|imports| {
++                        self.dispatch
++                            .packages
++                            .get(to.file_path.as_str())
++                            .is_some_and(|pkg| imports.matches(alias, path, pkg))
++                    }),
++                None => self
++                    .dispatch
++                    .dot_imports
++                    .get(&f.path)
++                    .is_some_and(|paths| paths.contains(path)),
++            }
++        }))
++    }
++
++    pub(in crate::edges) fn composites(
++        &self,
++        f: &File,
++        sites: Option<&scip::Sites<'_>>,
++        full: bool,
++    ) -> Composites {
++        let mut result = Composites::default();
++        for from in std::iter::once(&f.id).chain(f.symbols.iter().map(|s| &s.id)) {
++            let Some(literals) = self.dispatch.literals.get(from) else {
++                continue;
++            };
++            for site in literals {
++                let Some(to) = self.composite_type(f, site) else {
++                    continue;
++                };
++                let edge = result
++                    .edges
++                    .entry((from.clone(), to.id.clone()))
++                    .or_insert_with(|| {
++                        let (confidence, scope, resolution) = if to.file_path == f.path {
++                            (0.92, "file", "exact")
++                        } else if self.same_package(&f.path, &to.file_path) {
++                            (0.8, "module", "package")
++                        } else {
++                            (0.84, "module", "import_resolved")
++                        };
++                        Relation {
++                            record_type: "relation",
++                            from_id: from.clone(),
++                            to_id: to.id.clone(),
++                            kind: "CONSTRUCTS".into(),
++                            confidence,
++                            reason: "Go composite literal names the constructed type".into(),
++                            relation_scope: scope.into(),
++                            resolution: resolution.into(),
++                            target_kind: "symbol".into(),
++                            provenance: "EXTRACTED".into(),
++                            ..Default::default()
++                        }
++                    });
++                if full {
++                    append_evidence(
++                        edge,
++                        Evidence::new(
++                            "composite_literal",
++                            &f.path,
++                            site.line,
++                            site.line,
++                            &site.name,
++                        ),
++                    );
++                }
++                if let Some(sites) = sites {
++                    sites.token(edge, &site.name, site.offset);
++                }
++            }
++        }
++        result
++    }
++}
+diff --git a/rust/graph-core/src/edges/full_go/composites/tests.rs b/rust/graph-core/src/edges/full_go/composites/tests.rs
+new file mode 100644
+index 000000000..97c636eff
+--- /dev/null
++++ b/rust/graph-core/src/edges/full_go/composites/tests.rs
+@@ -0,0 +1,219 @@
++use super::*;
++use std::cell::RefCell;
++
++fn resolve_literals(full: bool, files: &[(&str, &str)]) -> (Vec<Relation>, Vec<[usize; 4]>) {
++    let mut inv = Inventory {
++        full,
++        key: "local/unit".into(),
++        files: files
++            .iter()
++            .map(|&(path, src)| File {
++                path: path.into(),
++                id: format!("file:{path}"),
++                language: "Go".into(),
++                content: src.as_bytes().to_vec(),
++                ..Default::default()
++            })
++            .collect(),
++        ..Default::default()
++    };
++    inv.manifests
++        .insert("go.mod".into(), b"module parcels\n".to_vec());
++    crate::populate_for_provider(&mut inv, 2, false, full);
++    let sites = RefCell::new(Vec::new());
++    let sink = |frame: scip::Frame<'_>| {
++        if frame.kind == "CONSTRUCTS" {
++            sites.borrow_mut().extend(frame.sites);
++        }
++    };
++    let mut edges = vec![];
++    crate::resolve_with_sites(
++        &mut inv,
++        |r| {
++            if r.kind == "CONSTRUCTS" {
++                edges.push(r);
++            }
++        },
++        full.then_some(&sink),
++    );
++    assert!(inv.failures.is_empty(), "{:?}", inv.failures);
++    (edges, sites.into_inner())
++}
++
++#[test]
++fn named_literals_keep_only_their_type_tokens() {
++    let src = r#"package packing
++type Data[T any] struct{ Value T }
++type Label struct{}
++func wrap() any {
++    return &Data /* gap */ [Label]{Value: Label{}}
++}
++func empty() {
++    _ = []Label{}
++    _ = map[Label]Label{}
++    _ = struct{ Label Label }{}
++    _ = "Label{}"
++    // Data[Label]{}
++}
++"#;
++    for full in [false, true] {
++        let (edges, mut sites) = resolve_literals(full, &[("wrap.go", src)]);
++        assert_eq!(edges.len(), 2, "{edges:?}");
++        for (edge, name) in edges.iter().zip(["Data", "Label"]) {
++            assert!(edge.from_id.ends_with(":function:wrap"));
++            assert!(edge.to_id.ends_with(&format!(":type:{name}")));
++            assert_eq!(edge.resolution, "exact");
++            if full {
++                assert_eq!(edge.evidence[0].start_line, 5);
++                assert_eq!(edge.evidence[0].detail, name);
++            }
++        }
++        if full {
++            sites.sort();
++            assert_eq!(sites, [[4, 12, 4, 16], [4, 42, 4, 47]]);
++        }
++    }
++}
++
++#[test]
++fn literal_names_obey_lexical_scope() {
++    let src = r#"package packing
++func makeOne() {
++    _ = Label{}
++    {
++        type Label [2]int
++        _ = Label{1, 2}
++    }
++    _ = func() Label { return Label{} }
++}
++func generic[Label ~struct{}]() { _ = Label{} }
++type Box[T any] struct{}
++func (Box[Label]) empty() { _ = Label{} }
++"#;
++    for full in [false, true] {
++        let (edges, _) = resolve_literals(
++            full,
++            &[
++                ("pack.go", src),
++                ("types.go", "package packing\ntype Label struct{}\n"),
++            ],
++        );
++        assert_eq!(edges.len(), 2, "{edges:?}");
++        for (file, lines) in [("pack.go", &[6][..]), ("types.go", &[3, 8][..])] {
++            let target = format!("{file}:type:Label");
++            let edge = edges
++                .iter()
++                .find(|e| e.to_id.ends_with(&target))
++                .expect("visible type");
++            assert!(edge.from_id.ends_with(":function:makeOne"));
++            if full {
++                assert_eq!(
++                    edge.evidence
++                        .iter()
++                        .map(|e| e.start_line)
++                        .collect::<Vec<_>>(),
++                    lines
++                );
++            }
++        }
++    }
++}
++
++#[test]
++fn conversions_and_repeated_literals_share_one_bounded_edge() {
++    let src = r#"package packing
++type Buffer []byte
++func write(raw []byte) {
++    _ = Buffer(raw)
++    _ = Buffer{}
++    _ = []Buffer{
++        Buffer{}, Buffer{}, Buffer{}, Buffer{},
++        Buffer{}, Buffer{}, Buffer{}, Buffer{},
++    }
++}
++"#;
++    for full in [false, true] {
++        let (edges, sites) = resolve_literals(full, &[("buffer.go", src)]);
++        assert_eq!(edges.len(), 1, "{edges:?}");
++        let edge = &edges[0];
++        assert!(edge.from_id.ends_with(":function:write"));
++        assert!(edge.to_id.ends_with(":type:Buffer"));
++        if full {
++            assert_eq!(edge.evidence.len(), 8);
++            assert_eq!(edge.evidence[0].kind, "call_site");
++            assert_eq!(edge.evidence[1].start_line, 5);
++            assert!(edge.evidence[1..]
++                .iter()
++                .all(|e| e.kind == "composite_literal"));
++            assert_eq!(edge.evidence_dropped, 2);
++            assert_eq!(edge.warning_codes, ["EVIDENCE_TRUNCATED"]);
++            assert_eq!(sites.len(), 10, "{sites:?}");
++        }
++    }
++}
++
++#[test]
++fn literal_imports_require_one_visible_type() {
++    let src = r#"package packing
++import (
++    "parcels/version"
++    g /* declared alias */ "parcels/green"
++    . "parcels/one"
++    . "parcels/two"
++    _ "parcels/hidden"
++    missing "elsewhere/green"
++)
++var A, B = red.Label{}, g.Label{}
++func pack() {
++    _ = Singleton{}
++    _ = Collision{}
++    _ = hidden.Label{}
++    _ = missing.Label{}
++    _ = g.private{}
++    _ = Label{}
++    _ = g.TestOnly{}
++    _ = version.Label{}
++}
++func shadow(g int) { _ = g.Label{} }
++"#;
++    for full in [false, true] {
++        let (edges, _) = resolve_literals(
++            full,
++            &[
++                ("pack.go", src),
++                (
++                    "other_test.go",
++                    "package packing_test\ntype Label struct{}\n",
++                ),
++                ("version/label.go", "package red\ntype Label struct{}\n"),
++                (
++                    "green/label.go",
++                    "package green\ntype Label struct{}\ntype private struct{}\n",
++                ),
++                (
++                    "green/label_test.go",
++                    "package green\ntype TestOnly struct{}\n",
++                ),
++                (
++                    "one/name.go",
++                    "package one\ntype Singleton struct{}\ntype Collision struct{}\n",
++                ),
++                ("two/name.go", "package two\ntype Collision struct{}\n"),
++                ("hidden/label.go", "package hidden\ntype Label struct{}\n"),
++            ],
++        );
++        assert_eq!(edges.len(), 3, "{edges:?}");
++        for (owner, target) in [
++            (":function:pack", "one/name.go:type:Singleton"),
++            ("file:pack.go", "green/label.go:type:Label"),
++            ("file:pack.go", "version/label.go:type:Label"),
++        ] {
++            assert!(
++                edges.iter().any(|edge| edge.from_id.ends_with(owner)
++                    && edge.to_id.ends_with(target)
++                    && edge.resolution == "import_resolved"),
++                "{owner} -> {target} missing from {edges:?}"
++            );
++        }
++    }
++}
+diff --git a/rust/graph-core/src/edges/full_go/dispatch.rs b/rust/graph-core/src/edges/full_go/dispatch.rs
+index 26d19f36c..d2e99bbf2 100644
+--- a/rust/graph-core/src/edges/full_go/dispatch.rs
++++ b/rust/graph-core/src/edges/full_go/dispatch.rs
+@@ -42,12 +42,12 @@ impl<'a> Index<'a> {
+                                     part.merge(saved);
+                                 } else {
+                                     let mut local = Dispatch::default();
+-                                    local.scan(f, spans);
++                                    local.scan(f, spans, inv.full);
+                                     *slot = Some(local.clone());
+                                     part.merge(local);
+                                 }
+                             } else {
+-                                part.scan(f, spans);
++                                part.scan(f, spans, inv.full);
+                             }
+                         }
+                         part
+@@ -58,6 +58,9 @@ impl<'a> Index<'a> {
+                 self.dispatch.merge(task.join().unwrap())
+             }
+         });
++        if !inv.full {
++            return;
++        }
+         for f in files {
+             for s in &f.symbols {
+                 let Some(plan) = self.dispatch.plans.get_mut(&s.id) else {
+diff --git a/rust/graph-core/src/syntax/go_dispatch.rs b/rust/graph-core/src/syntax/go_dispatch.rs
+index fbbfc89e1..e1c679d16 100644
+--- a/rust/graph-core/src/syntax/go_dispatch.rs
++++ b/rust/graph-core/src/syntax/go_dispatch.rs
+@@ -1,11 +1,14 @@
+ //! Go declaration and receiver facts. Only compact paths leave the syntax tree.
+ use super::*;
++pub(crate) mod literals;
+ pub(crate) mod sites;
+ use std::collections::{HashMap, HashSet};
+ 
+ #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
+ pub(crate) struct Dispatch {
+     pub dot_imports: HashMap<String, HashSet<String>>,
++    pub literal_imports: HashMap<String, literals::Imports>,
++    pub literals: HashMap<String, Vec<literals::Site>>,
+     pub package_types: HashSet<String>,
+     #[serde(with = "globals")]
+     pub globals: HashMap<(String, String, String), Option<(String, Receiver)>>,
+@@ -124,6 +127,8 @@ impl Dispatch {
+     pub(crate) fn merge(&mut self, part: Self) {
+         self.packages.extend(part.packages);
+         self.dot_imports.extend(part.dot_imports);
++        self.literal_imports.extend(part.literal_imports);
++        self.literals.extend(part.literals);
+         self.package_types.extend(part.package_types);
+         self.pointers.extend(part.pointers);
+         self.fields.extend(part.fields);
+@@ -141,7 +146,7 @@ impl Dispatch {
+         }
+     }
+ 
+-    pub(crate) fn scan(&mut self, f: &File, masks: &[(usize, usize)]) {
++    pub(crate) fn scan(&mut self, f: &File, masks: &[(usize, usize)], full: bool) {
+         let Ok(src) = std::str::from_utf8(&f.content) else {
+             return;
+         };
+@@ -186,18 +191,37 @@ impl Dispatch {
+                             specs.extend(spec.children());
+                             continue;
+                         }
+-                        if spec.ty() == b"import_spec"
+-                            && spec.field(b"name").is_some_and(|n| text(n) == ".")
+-                        {
+-                            if let Some(path) = spec.field(b"path") {
+-                                self.dot_imports.entry(f.path.clone()).or_default().insert(
+-                                    text(path).trim_matches(['"', char::from(96)]).to_owned(),
+-                                );
++                        if spec.ty() != b"import_spec" {
++                            continue;
++                        }
++                        let Some(path) = spec.field(b"path") else {
++                            continue;
++                        };
++                        let path = text(path).trim_matches(['"', char::from(96)]);
++                        match spec.field(b"name").map(text) {
++                            Some(".") => {
++                                self.dot_imports
++                                    .entry(f.path.clone())
++                                    .or_default()
++                                    .insert(path.into());
+                             }
++                            Some("_") => {}
++                            alias => self
++                                .literal_imports
++                                .entry(f.path.clone())
++                                .or_default()
++                                .add(alias, path),
+                         }
+                     }
+                 }
+-                b"var_declaration" => {
++                b"var_declaration" | b"const_declaration" => {
++                    let (_, sites) = plan(decl, decl, src, masks, false, false);
++                    if !sites.is_empty() {
++                        self.literals.entry(f.id.clone()).or_default().extend(sites);
++                    }
++                    if !full || decl.ty() != b"var_declaration" {
++                        continue;
++                    }
+                     let Some(pkg) = self.packages.get(&f.path) else {
+                         continue;
+                     };
+@@ -232,7 +256,7 @@ impl Dispatch {
+                             self.package_types.insert((*id).clone());
+                         }
+                         let generic = spec.field(b"type_parameters").is_some();
+-                        if spec.ty() != b"type_spec" {
++                        if !full || spec.ty() != b"type_spec" {
+                             continue;
+                         }
+                         let (Some(&id), Some(ty)) =
+@@ -324,6 +348,26 @@ impl Dispatch {
+                     let Some(&id) = by_offset.get(&decl.start()) else {
+                         continue;
+                     };
++                    if let Some(body) = decl.field(b"body") {
++                        let selectors = full && text(body).contains('.');
++                        let (p, sites) = plan(
++                            decl,
++                            body,
++                            src,
++                            masks,
++                            selectors,
++                            f.call_exclusions.validation().is_some(),
++                        );
++                        if !sites.is_empty() {
++                            self.literals.insert(id.clone(), sites);
++                        }
++                        if selectors && !p.incomplete {
++                            self.plans.insert(id.clone(), p);
++                        }
++                    }
++                    if !full {
++                        continue;
++                    }
+                     if decl
+                         .field(b"receiver")
+                         .and_then(|r| r.children().into_iter().find_map(|p| p.field(b"type")))
+@@ -334,18 +378,6 @@ impl Dispatch {
+                     if let Some(t) = single_result(decl) {
+                         self.results.insert(id.clone(), dispatch_type(t, src));
+                     }
+-                    if let Some(body) = decl.field(b"body").filter(|n| text(*n).contains('.')) {
+-                        let p = plan(
+-                            decl,
+-                            body,
+-                            src,
+-                            masks,
+-                            f.call_exclusions.validation().is_some(),
+-                        );
+-                        if !p.incomplete {
+-                            self.plans.insert(id.clone(), p);
+-                        }
+-                    }
+                 }
+                 _ => {}
+             }
+@@ -357,7 +389,8 @@ impl Dispatch {
+ struct Scope<'a> {
+     parent: Option<&'a Scope<'a>>,
+     values: HashMap<String, Receiver>,
+-    shadow: HashSet<String>,
++    // A local type has a declaration offset. Type parameters have no symbol.
++    shadow: HashMap<String, Option<usize>>,
+ }
+ 
+ impl Scope<'_> {
+@@ -365,7 +398,7 @@ impl Scope<'_> {
+         self.values.get(name).or_else(|| self.parent?.get(name))
+     }
+     fn shadows(&self, name: &str) -> bool {
+-        self.shadow.contains(name) || self.parent.is_some_and(|scope| scope.shadows(name))
++        self.shadow.contains_key(name) || self.parent.is_some_and(|scope| scope.shadows(name))
+     }
+     fn bind(&mut self, name: &str, mut p: Receiver) {
+         if self.values.contains_key(name)
+@@ -419,8 +452,16 @@ fn variables(n: Node, src: &str, bindings: &Scope) -> Vec<(Node, Receiver)> {
+         .collect()
+ }
+ 
+-fn plan(decl: Node, body: Node, src: &str, masks: &[(usize, usize)], measured: bool) -> Plan {
++fn plan(
++    decl: Node,
++    body: Node,
++    src: &str,
++    masks: &[(usize, usize)],
++    selectors: bool,
++    measured: bool,
++) -> (Plan, Vec<literals::Site>) {
+     let mut plan = Plan::default();
++    let mut literals = Vec::new();
+     let mut incomplete = false;
+     scan_scope::<false>(
+         decl,
+@@ -428,7 +469,11 @@ fn plan(decl: Node, body: Node, src: &str, masks: &[(usize, usize)], measured: b
+         src,
+         None,
+         &mut |callee, bindings, call| {
+-            if call && callee.ty() == b"selector_expression" {
++            if !call {
++                if let Some(site) = literals::site(callee, src, bindings) {
++                    literals.push(site);
++                }
++            } else if selectors && callee.ty() == b"selector_expression" {
+                 record_selector(callee, src, masks, bindings, &mut plan, measured);
+             }
+         },
+@@ -436,7 +481,7 @@ fn plan(decl: Node, body: Node, src: &str, masks: &[(usize, usize)], measured: b
+         0,
+     );
+     plan.incomplete = incomplete;
+-    plan
++    (plan, literals)
+ }
+ 
+ // Keep only facts needed to verify tokens selected by the resolver.
+@@ -524,9 +569,11 @@ fn scan_scope<const FIELDS: bool>(
+         let mut stack = vec![recv];
+         while let Some(n) = stack.pop() {
+             if n.ty() == b"type_arguments" {
+-                bindings
+-                    .shadow
+-                    .extend(children(n).into_iter().map(|arg| text(arg).to_string()));
++                bindings.shadow.extend(
++                    children(n)
++                        .into_iter()
++                        .map(|arg| (text(arg).to_string(), None)),
++                );
+             } else {
+                 stack.extend(n.children());
+             }
+@@ -544,7 +591,7 @@ fn scan_scope<const FIELDS: bool>(
+         for p in list.children() {
+             for n in p.children().into_iter().filter(|c| c.ty() == b"identifier") {
+                 if list.ty() == b"type_parameter_list" {
+-                    bindings.shadow.insert(text(n).into());
++                    bindings.shadow.insert(text(n).into(), None);
+                     continue;
+                 }
+                 let root = p
+@@ -618,7 +665,7 @@ fn scan_scope<const FIELDS: bool>(
+             }
+             b"type_spec" | b"type_alias" => {
+                 if let Some(name) = n.field(b"name") {
+-                    bindings.shadow.insert(text(name).into());
++                    bindings.shadow.insert(text(name).into(), Some(n.start()));
+                 }
+             }
+             b"var_spec" | b"const_spec" | b"short_var_declaration" => {
+@@ -641,6 +688,7 @@ fn scan_scope<const FIELDS: bool>(
+                 }
+             }
+             b"selector_expression" if FIELDS => visit_call(n, &bindings, false),
++            b"composite_literal" if !FIELDS => visit_call(n, &bindings, false),
+             b"call_expression" => {
+                 if let Some(callee) = n.field(b"function") {
+                     visit_call(callee, &bindings, true);
+diff --git a/rust/graph-core/src/syntax/go_dispatch/literals.rs b/rust/graph-core/src/syntax/go_dispatch/literals.rs
+new file mode 100644
+index 000000000..46af1a754
+--- /dev/null
++++ b/rust/graph-core/src/syntax/go_dispatch/literals.rs
+@@ -0,0 +1,78 @@
++//! Keep only the written type of a composite literal. The element types in
++//! []T{}, map[K]T{} and anonymous structs are not constructed by those braces.
++use super::*;
++
++#[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
++pub(crate) struct Imports {
++    named: HashMap<String, Option<String>>,
++    implicit: HashSet<String>,
++}
++
++impl Imports {
++    pub(super) fn add(&mut self, alias: Option<&str>, path: &str) {
++        if let Some(alias) = alias {
++            self.named
++                .entry(alias.into())
++                .and_modify(|entry| *entry = None)
++                .or_insert_with(|| Some(path.into()));
++        } else {
++            self.implicit.insert(path.into());
++        }
++    }
++
++    pub(crate) fn matches(&self, qualifier: &str, path: &str, package: &str) -> bool {
++        match self.named.get(qualifier) {
++            Some(bound) => bound.as_deref() == Some(path),
++            None => qualifier == package && self.implicit.contains(path),
++        }
++    }
++}
++
++#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
++pub(crate) struct Site {
++    pub qualifier: Option<String>,
++    pub name: String,
++    pub local: Option<usize>,
++    pub offset: usize,
++    pub line: usize,
++}
++
++pub(super) fn site(literal: Node, src: &str, bindings: &Scope) -> Option<Site> {
++    let ty = literal.field(b"type")?;
++    let ty = if ty.ty() == b"generic_type" {
++        ty.field(b"type")?
++    } else {
++        ty
++    };
++    let (qualifier, name) = match ty.ty() {
++        b"type_identifier" => (None, ty),
++        b"qualified_type" => (Some(ty.field(b"package")?), ty.field(b"name")?),
++        _ => return None,
++    };
++    let text = |n: Node| &src[n.start()..n.end()];
++    let root = text(qualifier.unwrap_or(name));
++    let mut local = None;
++    let mut scope = Some(bindings);
++    while let Some(current) = scope {
++        if current.values.contains_key(root) {
++            return None;
++        }
++        if let Some(offset) = current.shadow.get(root) {
++            // A local type can never be a package qualifier. A type parameter
++            // has no concrete declaration to which this use can be bound.
++            if qualifier.is_some() {
++                return None;
++            }
++            local = Some((*offset)?);
++            break;
++        }
++        scope = current.parent;
++    }
++    Some(Site {
++        qualifier: qualifier.map(|n| text(n).into()),
++        name: text(name).into(),
++        local,
++        offset: name.start(),
++        line: unsafe { ts_node_start_point(name).row as usize + 1 },
++    })
++}
+diff --git a/internal/sem/testdata/go-composites/despatch/batch.go b/internal/sem/testdata/go-composites/despatch/batch.go
+new file mode 100644
+index 000000000..711d42e39
+--- /dev/null
++++ b/internal/sem/testdata/go-composites/despatch/batch.go
+@@ -0,0 +1,3 @@
++package despatch
++
++type Batch[T any] struct{ First T }
+diff --git a/internal/sem/testdata/go-composites/despatch/pack.go b/internal/sem/testdata/go-composites/despatch/pack.go
+new file mode 100644
+index 000000000..9d58fa26b
+--- /dev/null
++++ b/internal/sem/testdata/go-composites/despatch/pack.go
+@@ -0,0 +1,22 @@
++package despatch
++
++import goods "parcels/stock"
++
++type Item struct{ Weight int }
++
++var Initial = goods.Item{Weight: 1}
++
++func Weigh() int {
++	p := Item{Weight: 6}
++	return p.Weight
++}
++
++func (Item) Pack() any {
++	return &Batch[goods.Item]{First: goods.Item{Weight: Weigh()}}
++}
++
++func Empty() any {
++	// Item{} and goods.Item{} do not occur in expressions here.
++	_ = "Batch[Item]{}"
++	return []Item{}
++}
+diff --git a/internal/sem/testdata/go-composites/go.mod b/internal/sem/testdata/go-composites/go.mod
+new file mode 100644
+index 000000000..56f55728a
+--- /dev/null
++++ b/internal/sem/testdata/go-composites/go.mod
+@@ -0,0 +1,3 @@
++module parcels
++
++go 1.24
+diff --git a/internal/sem/testdata/go-composites/stock/item.go b/internal/sem/testdata/go-composites/stock/item.go
+new file mode 100644
+index 000000000..1de0e2c20
+--- /dev/null
++++ b/internal/sem/testdata/go-composites/stock/item.go
+@@ -0,0 +1,3 @@
++package stock
++
++type Item struct{ Weight int }
+diff --git a/internal/corpus/testdata/cases/go-composite-literal.golden b/internal/corpus/testdata/cases/go-composite-literal.golden
+index f2d9b6c36..de9a46ad8 100644
+--- a/internal/corpus/testdata/cases/go-composite-literal.golden
++++ b/internal/corpus/testdata/cases/go-composite-literal.golden
+@@ -1 +1 @@
+-stats files=2 parsed=2 symbols=7 relations=13 partial_failures=0 completeness=ok
++stats files=2 parsed=2 symbols=7 relations=16 partial_failures=0 completeness=ok
+@@ -11,0 +12,3 @@ symbol Go:s.go:function:Lit 15-20 "func Lit() int"
++CONSTRUCTS Go:s.go:function:Lit -> Go:s.go:type:Opts exact 0.92 file/symbol
++CONSTRUCTS Go:s.go:function:Lit -> Go:s.go:type:Store exact 0.92 file/symbol
++CONSTRUCTS Go:s.go:function:NewStore -> Go:s.go:type:Store exact 0.92 file/symbol
+@@ -25 +28 @@ USES_TYPE Go:s.go:function:NewStore -> Go:s.go:type:Store exact 0.85 file/symbol
+-records sha256 fbdd9b07ae3898dd26ecfeb1913ad45baaa0c8acb3f1cfa882fb20c71abf5ba0
++records sha256 00920fa3ae8c05d134f7afe6b01e6e54ca9dfa94f7e709cad51c55c757443edd
+diff --git a/internal/corpus/testdata/corpus/case-0041.golden b/internal/corpus/testdata/corpus/case-0041.golden
+index 2a8b75a2b..f88d7d6fe 100644
+--- a/internal/corpus/testdata/corpus/case-0041.golden
++++ b/internal/corpus/testdata/corpus/case-0041.golden
+@@ -1 +1 @@
+-stats files=5 parsed=5 symbols=52 relations=134 partial_failures=0 completeness=ok
++stats files=5 parsed=5 symbols=52 relations=135 partial_failures=0 completeness=ok
+@@ -59,0 +60 @@ symbol Swift:a.swift:method:SwArg.name 11-11 "func name() -> String" qualified "
++CONSTRUCTS Go:a.go:function:GoRun -> Go:a.go:type:GoRet exact 0.92 file/symbol
+@@ -194 +195 @@ USES_TYPE Swift:a.swift:method:SwImpl.run -> Swift:a.swift:struct:SwRet exact 0.
+-records sha256 991e497f78a41e0ac15c62636493b5dca6b1b0e8ac9be02c55b3bcc286b2b8bc
++records sha256 0d2186e92db55ca0f790221c36faa6dc881480024def975c5c99887045306e7c
+diff --git a/internal/corpus/testdata/corpus/case-0735.golden b/internal/corpus/testdata/corpus/case-0735.golden
+index 64dace2f3..ea71d9a82 100644
+--- a/internal/corpus/testdata/corpus/case-0735.golden
++++ b/internal/corpus/testdata/corpus/case-0735.golden
+@@ -1 +1 @@
+-stats files=4 parsed=4 symbols=14 relations=31 partial_failures=0 completeness=ok
++stats files=4 parsed=4 symbols=14 relations=33 partial_failures=0 completeness=ok
+@@ -23,0 +24 @@ CALLS file:svc.go -> Go:svc.go:function:NewService exact 0.8 file/symbol
++CONSTRUCTS Go:svc.go:function:NewService -> Go:svc.go:type:Service exact 0.92 file/symbol
+@@ -25,0 +27 @@ CONSTRUCTS file:app.js -> JavaScript:svc.js:class:Service import_resolved 0.8 mo
++CONSTRUCTS file:svc.go -> Go:svc.go:type:Service exact 0.92 file/symbol
+@@ -52 +54 @@ USES_TYPE file:svc.go -> Go:svc.go:type:Service exact 0.9 file/symbol
+-records sha256 e21d4d2811bfae5c8344f2b7ce8589cede2c3b634335f5543c060ec3a0dd6bdd
++records sha256 e934c9cfdd76ef4bc5710dbd76edba0e284c5bbbfabee1ad25f50b513884dac4
+diff --git a/internal/corpus/testdata/corpus/case-0752.golden b/internal/corpus/testdata/corpus/case-0752.golden
+index 9a5ffe4b8..368523fb5 100644
+--- a/internal/corpus/testdata/corpus/case-0752.golden
++++ b/internal/corpus/testdata/corpus/case-0752.golden
+@@ -1 +1 @@
+-stats files=3 parsed=3 symbols=17 relations=41 partial_failures=0 completeness=ok
++stats files=3 parsed=3 symbols=17 relations=44 partial_failures=0 completeness=ok
+@@ -29,0 +30,3 @@ CALLS Go:svc/svc.go:method:Server.Run -> Go:svc/svc.go:method:Logger.Log type_in
++CONSTRUCTS Go:svc/svc.go:function:NewGreeter -> Go:svc/svc.go:type:Greeter exact 0.92 file/symbol
++CONSTRUCTS Go:svc/svc.go:function:ViaLit -> Go:svc/svc.go:type:Greeter exact 0.92 file/symbol
++CONSTRUCTS Go:svc/svc.go:function:ViaVarLit -> Go:svc/svc.go:type:Greeter exact 0.92 file/symbol
+@@ -64 +67 @@ USES_TYPE Go:svc/svc.go:type:Server -> Go:svc/svc.go:type:Logger exact 0.85 file
+-records sha256 e4582a6d2b0508031414617aba695b3b60f2203a7e36faec5286f9dffcb7e7f7
++records sha256 a84ab3760a5fd17c055f35f6f38747d7fc9fd9bb8794dbd97cc313765f66f888
+diff --git a/internal/corpus/testdata/corpus/case-0753.golden b/internal/corpus/testdata/corpus/case-0753.golden
+index cc9964d07..b97c07e0a 100644
+--- a/internal/corpus/testdata/corpus/case-0753.golden
++++ b/internal/corpus/testdata/corpus/case-0753.golden
+@@ -1 +1 @@
+-stats files=2 parsed=2 symbols=6 relations=11 partial_failures=0 completeness=ok
++stats files=2 parsed=2 symbols=6 relations=12 partial_failures=0 completeness=ok
+@@ -13,0 +14 @@ CALLS Go:svc/svc.go:function:ViaVar -> Go:svc/svc.go:method:Greeter.Greet type_i
++CONSTRUCTS Go:svc/svc.go:function:ViaLit -> Go:svc/svc.go:type:Greeter exact 0.92 file/symbol
+@@ -22 +23 @@ USES_TYPE Go:svc/svc.go:method:Greeter.Greet -> Go:svc/svc.go:type:Greeter exact
+-records sha256 cae71b44f44d2918c9694e0ebdd1bf2ea25d3407da75fad3662afa5e7f6bf073
++records sha256 00b1e4e566892b1c1a9135a8fe8c480ba5e85d2e526ffc56a8210449d3f4e14a
+diff --git a/internal/corpus/testdata/corpus/case-0774.golden b/internal/corpus/testdata/corpus/case-0774.golden
+index cb5b0fd29..9cea7fd68 100644
+--- a/internal/corpus/testdata/corpus/case-0774.golden
++++ b/internal/corpus/testdata/corpus/case-0774.golden
+@@ -1 +1 @@
+-stats files=3 parsed=3 symbols=8 relations=17 partial_failures=0 completeness=ok
++stats files=3 parsed=3 symbols=8 relations=18 partial_failures=0 completeness=ok
+@@ -17,0 +18 @@ CALLS Go:app/app.go:function:Shadow -> Go:store/store.go:function:Load import_re
++CONSTRUCTS Go:app/app.go:function:Shadow -> Go:app/app.go:type:Local exact 0.92 file/symbol
+@@ -31 +32 @@ USES_TYPE Go:app/app.go:method:Local.Save -> Go:app/app.go:type:Local exact 0.85
+-records sha256 af8f6ff2d22084ca77068b39ebf56afcc202ee29b64b56a42ec29ae726745eba
++records sha256 2b99e4c242d4f67445e4f8d4e72b4725facc4e1c834b33baabcbb07571671b0b
+diff --git a/internal/corpus/testdata/corpus/case-0812.golden b/internal/corpus/testdata/corpus/case-0812.golden
+index 9c4ac89d3..743b81b9e 100644
+--- a/internal/corpus/testdata/corpus/case-0812.golden
++++ b/internal/corpus/testdata/corpus/case-0812.golden
+@@ -1 +1 @@
+-stats files=3 parsed=3 symbols=9 relations=22 partial_failures=0 completeness=ok
++stats files=3 parsed=3 symbols=9 relations=24 partial_failures=0 completeness=ok
+@@ -20,0 +21,2 @@ CALLS Go:app/app.go:function:UseVar -> Go:pkg/base.go:method:Base.Ping type_infe
++CONSTRUCTS Go:pkg/base.go:function:NewBaseErr -> Go:pkg/base.go:type:Base exact 0.92 file/symbol
++CONSTRUCTS Go:pkg/base.go:function:NewBase -> Go:pkg/base.go:type:Base exact 0.92 file/symbol
+@@ -37 +39 @@ USES_TYPE Go:pkg/base.go:method:Base.Ping -> Go:pkg/base.go:type:Base exact 0.85
+-records sha256 289db2aba4ce45a8d71d40bea084349d82fe69cee632881471005d3a495222a8
++records sha256 5913bdba2797007b0a18925843c9954a2d4274ddf1adc3d5c713fb5db60ae93f
+diff --git a/internal/corpus/testdata/corpus/case-0814.golden b/internal/corpus/testdata/corpus/case-0814.golden
+index 97cfa6814..7623ae2e7 100644
+--- a/internal/corpus/testdata/corpus/case-0814.golden
++++ b/internal/corpus/testdata/corpus/case-0814.golden
+@@ -1 +1 @@
+-stats files=4 parsed=4 symbols=8 relations=21 partial_failures=0 completeness=ok
++stats files=4 parsed=4 symbols=8 relations=22 partial_failures=0 completeness=ok
+@@ -17,0 +18 @@ CALLS Go:cmd/main.go:function:run -> Go:app/services/impl.go:method:service.Comm
++CONSTRUCTS Go:app/services/iface.go:function:New -> Go:app/services/impl.go:type:service package 0.8 module/symbol
+@@ -36 +37 @@ USES_TYPE Go:cmd/main.go:function:run -> Go:app/services/iface.go:type:Service i
+-records sha256 3e66999f3b467896198217cd4080f2cb3c3fa7fea001576968eb480fde4a5acc
++records sha256 9a128ea3d4b361eed80c0aec8ba5207948ec34d5ecf38bafbb52b1042041041c
+diff --git a/internal/corpus/testdata/corpus/case-0815.golden b/internal/corpus/testdata/corpus/case-0815.golden
+index 268b944db..3890f1461 100644
+--- a/internal/corpus/testdata/corpus/case-0815.golden
++++ b/internal/corpus/testdata/corpus/case-0815.golden
+@@ -1 +1 @@
+-stats files=3 parsed=3 symbols=10 relations=21 partial_failures=0 completeness=ok
++stats files=3 parsed=3 symbols=10 relations=24 partial_failures=0 completeness=ok
+@@ -19,0 +20,3 @@ CALLS Go:app/a.go:function:Same -> Go:app/a.go:method:L.M type_inferred 0.77 fil
++CONSTRUCTS Go:app/a.go:function:Cross -> Go:pkg/t.go:type:T import_resolved 0.84 module/symbol
++CONSTRUCTS Go:app/a.go:function:Ptr -> Go:pkg/t.go:type:T import_resolved 0.84 module/symbol
++CONSTRUCTS Go:app/a.go:function:Same -> Go:app/a.go:type:L exact 0.92 file/symbol
+@@ -37 +40 @@ USES_TYPE Go:pkg/t.go:method:T.P -> Go:pkg/t.go:type:T exact 0.85 file/symbol
+-records sha256 bf666d4ef6c6a55cfc179de22491a3b0a3951dab80c9c57a92eb58272f79f72f
++records sha256 de74c3cf4c8735a2bbd2662fb396211ff122b7bcfae55171b2dc6deb53a392e6
+diff --git a/internal/corpus/testdata/corpus/case-1311.golden b/internal/corpus/testdata/corpus/case-1311.golden
+index 719c0640b..ae8d59eaa 100644
+--- a/internal/corpus/testdata/corpus/case-1311.golden
++++ b/internal/corpus/testdata/corpus/case-1311.golden
+@@ -1 +1 @@
+-stats files=16 parsed=16 symbols=52 relations=114 partial_failures=0 completeness=ok
++stats files=16 parsed=16 symbols=52 relations=115 partial_failures=0 completeness=ok
+@@ -81,0 +82 @@ CONSTRUCTS Dart:dart/lib/main.dart:function:main -> Dart:dart/lib/widgets.dart:c
++CONSTRUCTS Go:go/util/util.go:function:NewStore -> Go:go/util/util.go:type:Store exact 0.92 file/symbol
+@@ -185 +186 @@ WRITES_FIELD Java:java/com/ex/Circle.java:method:Circle.Circle -> Java:java/com/
+-records sha256 3b54d1b60cd561f9fa90e3864455fa21a0f50b4dabea8d57fe8c455906539292
++records sha256 bed3dbf45ca4aa0dcbd2e3b31c6199e3ea83a128809bdb3f3bf2b8464f92c532
+diff --git a/internal/corpus/testdata/corpus/case-1312.golden b/internal/corpus/testdata/corpus/case-1312.golden
+index adee34378..ac51f354c 100644
+--- a/internal/corpus/testdata/corpus/case-1312.golden
++++ b/internal/corpus/testdata/corpus/case-1312.golden
+@@ -1 +1 @@
+-stats files=7 parsed=7 symbols=34 relations=70 partial_failures=0 completeness=ok
++stats files=7 parsed=7 symbols=34 relations=72 partial_failures=0 completeness=ok
+@@ -50,0 +51,2 @@ CONSTRUCTS Dart:dart/w.dart:function:run -> Dart:dart/w.dart:class:Button exact
++CONSTRUCTS Go:go/s.go:function:NewStore -> Go:go/s.go:type:Store exact 0.92 file/symbol
++CONSTRUCTS Go:go/s.go:function:Use -> Go:go/s.go:type:Store exact 0.92 file/symbol
+@@ -114 +116 @@ WRITES_FIELD Java:java/Circle.java:method:Circle.Circle -> Java:java/Circle.java
+-records sha256 137eca5a5949e710f6399f0b6ca8de10d8ff18fa4c9f5af3a20a636d55f077a8
++records sha256 7d5a244e02a6170d9ea80faa49cdef7530b04c938e8e3a2121b7fab5ebdc3ff7
+diff --git a/internal/corpus/testdata/corpus/case-1460.golden b/internal/corpus/testdata/corpus/case-1460.golden
+index 54daeb968..fd526a31a 100644
+--- a/internal/corpus/testdata/corpus/case-1460.golden
++++ b/internal/corpus/testdata/corpus/case-1460.golden
+@@ -1 +1 @@
+-stats files=5 parsed=5 symbols=11 relations=21 partial_failures=0 completeness=ok
++stats files=5 parsed=5 symbols=11 relations=23 partial_failures=0 completeness=ok
+@@ -21,0 +22,2 @@ CALLS Go:worker/worker.go:function:Run -> Go:worker/worker.go:function:newClient
++CONSTRUCTS Go:server/client.go:function:newClient -> Go:server/client.go:type:client exact 0.92 file/symbol
++CONSTRUCTS Go:worker/worker.go:function:newClient -> Go:worker/worker.go:type:client exact 0.92 file/symbol
+@@ -40 +42 @@ USES_TYPE Go:worker/worker.go:function:newClient -> Go:worker/worker.go:type:cli
+-records sha256 0326dccc4fc897d0f0a14538d6db4e0373de9e1a72ea4239f5e927dbc66a495d
++records sha256 8c068276a906ba8743ca401a8d35d0cfaab67ed9ca9c247c193a991e9a907bc2
+diff --git a/internal/corpus/testdata/corpus/case-1468.golden b/internal/corpus/testdata/corpus/case-1468.golden
+index 621a5f356..d9eceef5a 100644
+--- a/internal/corpus/testdata/corpus/case-1468.golden
++++ b/internal/corpus/testdata/corpus/case-1468.golden
+@@ -1 +1 @@
+-stats files=2 parsed=2 symbols=10 relations=24 partial_failures=0 completeness=ok
++stats files=2 parsed=2 symbols=10 relations=25 partial_failures=0 completeness=ok
+@@ -18,0 +19 @@ CALLS Go:stack.go:method:Stack.Push -> Go:stack.go:method:Stack.grow type_inferr
++CONSTRUCTS Go:stack.go:function:use -> Go:stack.go:type:Queue exact 0.92 file/symbol
+@@ -39 +40 @@ USES_TYPE Go:stack.go:method:Stack.grow -> Go:stack.go:type:Stack exact 0.85 fil
+-records sha256 3ce1d9a859daff8c7e44a082b73ede6c3849810db54508a0f9fe39e7bf9dbcd1
++records sha256 0d1079724723628e16160965fe470dc1133b5a09e097af76c077bc6fd3610b0c
+diff --git a/internal/corpus/testdata/corpus/case-1469.golden b/internal/corpus/testdata/corpus/case-1469.golden
+index 9a044372b..d385a0380 100644
+--- a/internal/corpus/testdata/corpus/case-1469.golden
++++ b/internal/corpus/testdata/corpus/case-1469.golden
+@@ -1 +1 @@
+-stats files=2 parsed=2 symbols=6 relations=13 partial_failures=0 completeness=ok
++stats files=2 parsed=2 symbols=6 relations=14 partial_failures=0 completeness=ok
+@@ -12,0 +13 @@ CALLS Go:plain.go:method:Stack.Push -> Go:plain.go:method:Stack.grow type_inferr
++CONSTRUCTS Go:plain.go:function:use -> Go:plain.go:type:Stack exact 0.92 file/symbol
+@@ -24 +25 @@ USES_TYPE Go:plain.go:method:Stack.grow -> Go:plain.go:type:Stack exact 0.85 fil
+-records sha256 8d674216142bcc33f9b2660012e3ff53dee3db2b7a7c8602ef2f612501697b5a
++records sha256 69b9fa97d9e5c60ff821fab5e102532349365d1ee14d8578845ed6b6f6af55c5
+diff --git a/internal/corpus/testdata/corpus/case-1470.golden b/internal/corpus/testdata/corpus/case-1470.golden
+index d709bfb85..a68b63534 100644
+--- a/internal/corpus/testdata/corpus/case-1470.golden
++++ b/internal/corpus/testdata/corpus/case-1470.golden
+@@ -1 +1 @@
+-stats files=2 parsed=2 symbols=7 relations=16 partial_failures=0 completeness=ok
++stats files=2 parsed=2 symbols=7 relations=17 partial_failures=0 completeness=ok
+@@ -13,0 +14 @@ CALLS Go:server.go:method:Server.Start -> Go:server.go:method:Base.Hello type_in
++CONSTRUCTS Go:server.go:function:run -> Go:server.go:type:Server exact 0.92 file/symbol
+@@ -28 +29 @@ USES_TYPE Go:server.go:method:Server.Start -> Go:server.go:type:Server exact 0.8
+-records sha256 7b9bc5b1ac3e58fcd423f88de135b76ddfc5821c181b938e9b031be54be767b5
++records sha256 7d886794f6698c1600cebaa511a55b4e2d8cf4d8ddaaf631c78ec1ff898e5f7e
+diff --git a/internal/corpus/testdata/corpus/case-1570.golden b/internal/corpus/testdata/corpus/case-1570.golden
+index 0a3058892..19ba74e30 100644
+--- a/internal/corpus/testdata/corpus/case-1570.golden
++++ b/internal/corpus/testdata/corpus/case-1570.golden
+@@ -1 +1 @@
+-stats files=2 parsed=2 symbols=4 relations=7 partial_failures=0 completeness=ok
++stats files=2 parsed=2 symbols=4 relations=8 partial_failures=0 completeness=ok
+@@ -8,0 +9 @@ symbol Go:w.go:function:build 5-8 "func build() Widget"
++CONSTRUCTS Go:w.go:function:build -> Go:w.go:type:Widget exact 0.92 file/symbol
+@@ -16 +17 @@ USES_TYPE Go:w.go:function:build -> Go:w.go:type:Widget exact 0.85 file/symbol
+-records sha256 2a2fbf865f888621fb3a4cf5f64673a812e9b392b77d70d8ed9754867a0fbb01
++records sha256 53ac9c24f4915a904a80cdd1145ee9640cd4a24969be1233401ddaed03636f3f
+diff --git a/internal/corpus/testdata/corpus/case-1655.golden b/internal/corpus/testdata/corpus/case-1655.golden
+index 81daaee83..86777bc2d 100644
+--- a/internal/corpus/testdata/corpus/case-1655.golden
++++ b/internal/corpus/testdata/corpus/case-1655.golden
+@@ -1 +1 @@
+-stats files=4 parsed=4 symbols=23 relations=70 partial_failures=0 completeness=ok
++stats files=4 parsed=4 symbols=23 relations=71 partial_failures=0 completeness=ok
+@@ -44,0 +45 @@ CALLS Go:worker.go:method:Worker.Recheck -> Go:worker.go:method:Fake.ImageContai
++CONSTRUCTS Go:remote_calls.go:function:local -> Go:worker.go:type:Worker package 0.8 module/symbol
+@@ -100 +101 @@ USES_TYPE Go:worker.go:type:Worker -> Go:worker.go:type:API exact 0.85 file/symb
+-records sha256 ab758e96b3a04a9ea2f0c26a0805a74d792e8c0b6f2a92c18ff4f8b689ae5a51
++records sha256 109d9d41f4440e1e53381f49e9e89d9848f387c2ff67b050d06a677405c1d897
+diff --git a/internal/corpus/testdata/corpus/case-1686.golden b/internal/corpus/testdata/corpus/case-1686.golden
+index 7601e9d18..44e871d49 100644
+--- a/internal/corpus/testdata/corpus/case-1686.golden
++++ b/internal/corpus/testdata/corpus/case-1686.golden
+@@ -1 +1 @@
+-stats files=3 parsed=3 symbols=12 relations=35 partial_failures=0 completeness=ok
++stats files=3 parsed=3 symbols=12 relations=36 partial_failures=0 completeness=ok
+@@ -22,0 +23 @@ CALLS Go:handler.go:function:shadow -> Go:server.go:method:Server.Start type_inf
++CONSTRUCTS Go:server.go:function:other -> Go:server.go:type:Client exact 0.92 file/symbol
+@@ -53 +54 @@ USES_TYPE Go:server.go:method:Server.Stop -> Go:server.go:type:Server exact 0.85
+-records sha256 22ce6d1b10e50aec2058f9e7554a243c70c45c24e3d87286cb9dde8dd5934d5e
++records sha256 1d8b269efb914b0289a7efd796f214fed593d833037b91e6857b3a7886f7ac3e
+diff --git a/internal/corpus/testdata/corpus/case-1687.golden b/internal/corpus/testdata/corpus/case-1687.golden
+index 9464f4df2..e659a85dc 100644
+--- a/internal/corpus/testdata/corpus/case-1687.golden
++++ b/internal/corpus/testdata/corpus/case-1687.golden
+@@ -1 +1 @@
+-stats files=3 parsed=3 symbols=11 relations=32 partial_failures=0 completeness=ok
++stats files=3 parsed=3 symbols=11 relations=33 partial_failures=0 completeness=ok
+@@ -21,0 +22 @@ CALLS Go:handler.go:function:shadow -> Go:server.go:method:Client.Start type_inf
++CONSTRUCTS Go:server.go:function:other -> Go:server.go:type:Client exact 0.92 file/symbol
+@@ -49 +50 @@ USES_TYPE Go:server.go:method:Server.Stop -> Go:server.go:type:Server exact 0.85
+-records sha256 013ce9d76c185b989231b1a01a0cfffc98091e8acfa259d4f3645e8b3cfe0abc
++records sha256 e406989003ace2397ae25c2010b6994ff9a049e10242595c232750458b9c46f4
+diff --git a/internal/corpus/testdata/corpus/case-1690.golden b/internal/corpus/testdata/corpus/case-1690.golden
+index 4f81c8a07..a99fc7000 100644
+--- a/internal/corpus/testdata/corpus/case-1690.golden
++++ b/internal/corpus/testdata/corpus/case-1690.golden
+@@ -1 +1 @@
+-stats files=2 parsed=2 symbols=9 relations=21 partial_failures=0 completeness=ok
++stats files=2 parsed=2 symbols=9 relations=23 partial_failures=0 completeness=ok
+@@ -16,0 +17,2 @@ CALLS Go:stack.go:method:Stack.Push -> Go:stack.go:method:Stack.grow type_inferr
++CONSTRUCTS Go:stack.go:function:NewStack -> Go:stack.go:type:Stack exact 0.92 file/symbol
++CONSTRUCTS Go:stack.go:function:use -> Go:stack.go:type:Queue exact 0.92 file/symbol
+@@ -35 +37 @@ USES_TYPE Go:stack.go:method:Stack.grow -> Go:stack.go:type:Stack exact 0.85 fil
+-records sha256 246f66380a324913b08232eb87788dea1c19b3ecb1bc7de8a29d8ca462eb7ecc
++records sha256 ee3cb41252e88ef91e0242d32022ef00f8679bc5e8a6141bdc1d4e44bc87b743
+diff --git a/internal/corpus/testdata/corpus/case-1691.golden b/internal/corpus/testdata/corpus/case-1691.golden
+index 45bd3178d..93b36472b 100644
+--- a/internal/corpus/testdata/corpus/case-1691.golden
++++ b/internal/corpus/testdata/corpus/case-1691.golden
+@@ -1 +1 @@
+-stats files=2 parsed=2 symbols=8 relations=21 partial_failures=0 completeness=ok
++stats files=2 parsed=2 symbols=8 relations=22 partial_failures=0 completeness=ok
+@@ -15,0 +16 @@ CALLS Go:server.go:method:Server.Start -> Go:server.go:method:Base.Hello type_in
++CONSTRUCTS Go:server.go:function:run -> Go:server.go:type:Server exact 0.92 file/symbol
+@@ -34 +35 @@ USES_TYPE Go:server.go:method:Server.Start -> Go:server.go:type:Server exact 0.8
+-records sha256 7011c347ee8ee6c9234ca459f929d29c8f0c7811639074e2f2754e82fe0b3b92
++records sha256 572882f5c32e76e5b11fac39737232f212422e1c48ab3245550d9eeb3d898901
+diff --git a/internal/sem/testdata/fixtures/go-basic.ndjson.golden b/internal/sem/testdata/fixtures/go-basic.ndjson.golden
+index 4121a41cb..ff1efcc03 100644
+--- a/internal/sem/testdata/fixtures/go-basic.ndjson.golden
++++ b/internal/sem/testdata/fixtures/go-basic.ndjson.golden
+@@ -1 +1 @@
+-{"schema_version":"1.6","provider":"entire-graph","provider_version":"0.0.0-test","identity_revision":"55","repo_root":"<repo>","repo_key":"local/go-basic","commit":"","tree":"","languages":["Go"],"language_tiers":{"Go":"semantic"},"capabilities":["ndjson","stable-symbol-id-v1","local-only","partial-failures"],"schema_features":["boundary_source_locations","completeness_breakdown","completeness_health","language_versions","partial_failure_effect_scope","relation_evidence","relation_evidence_dropped","relation_provenance","relation_resolution","relation_scope","relation_target_kind","tests_file_source"],"language_versions":{"go-tree-sitter":"github.com/smacker/go-tree-sitter"},"profile":"full","profile_limits":{"evidence":"full","call_resolution":"full"},"relation_set":["ACCESSES","ASYNC_CALLS","CALLS","CONFIGURES","CONSTRUCTS","CONTAINS","DATA_FLOWS","DEFINES","EMITS","EXTENDS","FILE_CHANGES_WITH","HANDLES_GRAPHQL","HANDLES_GRPC","HANDLES_ROUTE","HANDLES_TOOL","HANDLES_TRPC","HTTP_CALLS","IMPLEMENTS","IMPORTS","INHERITS","LISTENS_ON","OVERRIDES","PARAM_TYPE","READS_FIELD","RESOURCE_DEPENDS_ON","RETURNS_TYPE","SIMILAR_TO","TESTS","USES_TYPE","WRITES_FIELD","X-ENTIRE:REFERENCES"],"skipped_relation_families":[],"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[],"stats":{"files":2,"parsed_files":2,"symbols":6,"relations":16,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":2,"symbols":6}},"relations":{"CALLS":3,"CONTAINS":2,"DEFINES":6,"HANDLES_ROUTE":1,"IMPORTS":2,"READS_FIELD":1,"USES_TYPE":1},"health":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
++{"schema_version":"1.6","provider":"entire-graph","provider_version":"0.0.0-test","identity_revision":"60","repo_root":"<repo>","repo_key":"local/go-basic","commit":"","tree":"","languages":["Go"],"language_tiers":{"Go":"semantic"},"capabilities":["ndjson","stable-symbol-id-v1","local-only","partial-failures"],"schema_features":["boundary_source_locations","completeness_breakdown","completeness_health","language_versions","partial_failure_effect_scope","relation_evidence","relation_evidence_dropped","relation_provenance","relation_resolution","relation_scope","relation_target_kind","tests_file_source"],"language_versions":{"go-tree-sitter":"github.com/smacker/go-tree-sitter"},"profile":"full","profile_limits":{"evidence":"full","call_resolution":"full"},"relation_set":["ACCESSES","ASYNC_CALLS","CALLS","CONFIGURES","CONSTRUCTS","CONTAINS","DATA_FLOWS","DEFINES","EMITS","EXTENDS","FILE_CHANGES_WITH","HANDLES_GRAPHQL","HANDLES_GRPC","HANDLES_ROUTE","HANDLES_TOOL","HANDLES_TRPC","HTTP_CALLS","IMPLEMENTS","IMPORTS","INHERITS","LISTENS_ON","OVERRIDES","PARAM_TYPE","READS_FIELD","RESOURCE_DEPENDS_ON","RETURNS_TYPE","SIMILAR_TO","TESTS","USES_TYPE","WRITES_FIELD","X-ENTIRE:REFERENCES"],"skipped_relation_families":[],"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[],"stats":{"files":2,"parsed_files":2,"symbols":6,"relations":17,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":2,"symbols":6}},"relations":{"CALLS":3,"CONSTRUCTS":1,"CONTAINS":2,"DEFINES":6,"HANDLES_ROUTE":1,"IMPORTS":2,"READS_FIELD":1,"USES_TYPE":1},"health":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
+@@ -16,0 +17 @@
++{"record_type":"relation","from_id":"local/go-basic:Go:auth.go:function:CheckToken","to_id":"local/go-basic:Go:auth.go:type:Token","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"auth.go","start_line":17,"end_line":17,"detail":"Token"}],"warning_codes":[],"provenance":"EXTRACTED"}
+diff --git a/internal/sem/testdata/fixtures/go-fields.ndjson.golden b/internal/sem/testdata/fixtures/go-fields.ndjson.golden
+index 5bbd98705..a5d92e442 100644
+--- a/internal/sem/testdata/fixtures/go-fields.ndjson.golden
++++ b/internal/sem/testdata/fixtures/go-fields.ndjson.golden
+@@ -1 +1 @@
+-{"schema_version":"1.6","provider":"entire-graph","provider_version":"0.0.0-test","identity_revision":"55","repo_root":"<repo>","repo_key":"local/go-fields","commit":"","tree":"","languages":["Go"],"language_tiers":{"Go":"semantic"},"capabilities":["ndjson","stable-symbol-id-v1","local-only","partial-failures"],"schema_features":["boundary_source_locations","completeness_breakdown","completeness_health","language_versions","partial_failure_effect_scope","relation_evidence","relation_evidence_dropped","relation_provenance","relation_resolution","relation_scope","relation_target_kind","tests_file_source"],"language_versions":{"go-tree-sitter":"github.com/smacker/go-tree-sitter"},"profile":"full","profile_limits":{"evidence":"full","call_resolution":"full"},"relation_set":["ACCESSES","ASYNC_CALLS","CALLS","CONFIGURES","CONSTRUCTS","CONTAINS","DATA_FLOWS","DEFINES","EMITS","EXTENDS","FILE_CHANGES_WITH","HANDLES_GRAPHQL","HANDLES_GRPC","HANDLES_ROUTE","HANDLES_TOOL","HANDLES_TRPC","HTTP_CALLS","IMPLEMENTS","IMPORTS","INHERITS","LISTENS_ON","OVERRIDES","PARAM_TYPE","READS_FIELD","RESOURCE_DEPENDS_ON","RETURNS_TYPE","SIMILAR_TO","TESTS","USES_TYPE","WRITES_FIELD","X-ENTIRE:REFERENCES"],"skipped_relation_families":[],"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[],"stats":{"files":1,"parsed_files":1,"symbols":6,"relations":15,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":1,"symbols":6}},"relations":{"CONTAINS":4,"DEFINES":6,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2,"WRITES_FIELD":1},"health":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
++{"schema_version":"1.6","provider":"entire-graph","provider_version":"0.0.0-test","identity_revision":"60","repo_root":"<repo>","repo_key":"local/go-fields","commit":"","tree":"","languages":["Go"],"language_tiers":{"Go":"semantic"},"capabilities":["ndjson","stable-symbol-id-v1","local-only","partial-failures"],"schema_features":["boundary_source_locations","completeness_breakdown","completeness_health","language_versions","partial_failure_effect_scope","relation_evidence","relation_evidence_dropped","relation_provenance","relation_resolution","relation_scope","relation_target_kind","tests_file_source"],"language_versions":{"go-tree-sitter":"github.com/smacker/go-tree-sitter"},"profile":"full","profile_limits":{"evidence":"full","call_resolution":"full"},"relation_set":["ACCESSES","ASYNC_CALLS","CALLS","CONFIGURES","CONSTRUCTS","CONTAINS","DATA_FLOWS","DEFINES","EMITS","EXTENDS","FILE_CHANGES_WITH","HANDLES_GRAPHQL","HANDLES_GRPC","HANDLES_ROUTE","HANDLES_TOOL","HANDLES_TRPC","HTTP_CALLS","IMPLEMENTS","IMPORTS","INHERITS","LISTENS_ON","OVERRIDES","PARAM_TYPE","READS_FIELD","RESOURCE_DEPENDS_ON","RETURNS_TYPE","SIMILAR_TO","TESTS","USES_TYPE","WRITES_FIELD","X-ENTIRE:REFERENCES"],"skipped_relation_families":[],"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[],"stats":{"files":1,"parsed_files":1,"symbols":6,"relations":16,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":1,"symbols":6}},"relations":{"CONSTRUCTS":1,"CONTAINS":4,"DEFINES":6,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2,"WRITES_FIELD":1},"health":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
+@@ -8,0 +9 @@
++{"record_type":"relation","from_id":"local/go-fields:Go:account.go:function:Open","to_id":"local/go-fields:Go:account.go:type:Account","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"account.go","start_line":14,"end_line":14,"detail":"Account"}],"warning_codes":[],"provenance":"EXTRACTED"}
+diff --git a/internal/sem/testdata/fixtures/go-types.ndjson.golden b/internal/sem/testdata/fixtures/go-types.ndjson.golden
+index 62f34aba7..d339980e7 100644
+--- a/internal/sem/testdata/fixtures/go-types.ndjson.golden
++++ b/internal/sem/testdata/fixtures/go-types.ndjson.golden
+@@ -1 +1 @@
+-{"schema_version":"1.6","provider":"entire-graph","provider_version":"0.0.0-test","identity_revision":"55","repo_root":"<repo>","repo_key":"local/go-types","commit":"","tree":"","languages":["Go"],"language_tiers":{"Go":"semantic"},"capabilities":["ndjson","stable-symbol-id-v1","local-only","partial-failures"],"schema_features":["boundary_source_locations","completeness_breakdown","completeness_health","language_versions","partial_failure_effect_scope","relation_evidence","relation_evidence_dropped","relation_provenance","relation_resolution","relation_scope","relation_target_kind","tests_file_source"],"language_versions":{"go-tree-sitter":"github.com/smacker/go-tree-sitter"},"profile":"full","profile_limits":{"evidence":"full","call_resolution":"full"},"relation_set":["ACCESSES","ASYNC_CALLS","CALLS","CONFIGURES","CONSTRUCTS","CONTAINS","DATA_FLOWS","DEFINES","EMITS","EXTENDS","FILE_CHANGES_WITH","HANDLES_GRAPHQL","HANDLES_GRPC","HANDLES_ROUTE","HANDLES_TOOL","HANDLES_TRPC","HTTP_CALLS","IMPLEMENTS","IMPORTS","INHERITS","LISTENS_ON","OVERRIDES","PARAM_TYPE","READS_FIELD","RESOURCE_DEPENDS_ON","RETURNS_TYPE","SIMILAR_TO","TESTS","USES_TYPE","WRITES_FIELD","X-ENTIRE:REFERENCES"],"skipped_relation_families":[],"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[],"stats":{"files":1,"parsed_files":1,"symbols":6,"relations":13,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":1,"symbols":6}},"relations":{"CONTAINS":2,"DEFINES":6,"PARAM_TYPE":1,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2},"health":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
++{"schema_version":"1.6","provider":"entire-graph","provider_version":"0.0.0-test","identity_revision":"60","repo_root":"<repo>","repo_key":"local/go-types","commit":"","tree":"","languages":["Go"],"language_tiers":{"Go":"semantic"},"capabilities":["ndjson","stable-symbol-id-v1","local-only","partial-failures"],"schema_features":["boundary_source_locations","completeness_breakdown","completeness_health","language_versions","partial_failure_effect_scope","relation_evidence","relation_evidence_dropped","relation_provenance","relation_resolution","relation_scope","relation_target_kind","tests_file_source"],"language_versions":{"go-tree-sitter":"github.com/smacker/go-tree-sitter"},"profile":"full","profile_limits":{"evidence":"full","call_resolution":"full"},"relation_set":["ACCESSES","ASYNC_CALLS","CALLS","CONFIGURES","CONSTRUCTS","CONTAINS","DATA_FLOWS","DEFINES","EMITS","EXTENDS","FILE_CHANGES_WITH","HANDLES_GRAPHQL","HANDLES_GRPC","HANDLES_ROUTE","HANDLES_TOOL","HANDLES_TRPC","HTTP_CALLS","IMPLEMENTS","IMPORTS","INHERITS","LISTENS_ON","OVERRIDES","PARAM_TYPE","READS_FIELD","RESOURCE_DEPENDS_ON","RETURNS_TYPE","SIMILAR_TO","TESTS","USES_TYPE","WRITES_FIELD","X-ENTIRE:REFERENCES"],"skipped_relation_families":[],"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[],"stats":{"files":1,"parsed_files":1,"symbols":6,"relations":14,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":1,"symbols":6}},"relations":{"CONSTRUCTS":1,"CONTAINS":2,"DEFINES":6,"PARAM_TYPE":1,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2},"health":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
+@@ -8,0 +9 @@
++{"record_type":"relation","from_id":"local/go-types:Go:shop.go:function:Checkout","to_id":"local/go-types:Go:shop.go:type:Receipt","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"shop.go","start_line":13,"end_line":13,"detail":"Receipt"}],"warning_codes":[],"provenance":"EXTRACTED"}
+diff --git a/internal/sem/testdata/fixtures/quality_coverage.json b/internal/sem/testdata/fixtures/quality_coverage.json
+index d6acc853d..18bcf95f0 100644
+--- a/internal/sem/testdata/fixtures/quality_coverage.json
++++ b/internal/sem/testdata/fixtures/quality_coverage.json
+@@ -53 +53 @@
+-    "CONSTRUCTS": 3,
++    "CONSTRUCTS": 6,
+diff --git a/internal/sem/testdata/rust-mixed.ndjson.golden b/internal/sem/testdata/rust-mixed.ndjson.golden
+index 709100cee..55047b81d 100644
+--- a/internal/sem/testdata/rust-mixed.ndjson.golden
++++ b/internal/sem/testdata/rust-mixed.ndjson.golden
+@@ -1139,0 +1140 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/legacy.go:method:Holder.Get","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/legacy.go","start_line":16,"end_line":16,"detail":"Primary"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -1141,0 +1143 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/model/item.go:function:NewItem","to_id":"local/fixture:Go:dispatch/model/item.go:type:Item","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/model/item.go","start_line":4,"end_line":4,"detail":"Item"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -1152,0 +1155 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/shadow/decl.go:function:new","to_id":"local/fixture:Go:dispatch/shadow/decl.go:type:Product","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/shadow/decl.go","start_line":4,"end_line":4,"detail":"Product"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -1200,0 +1204,10 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:BadLiteral","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":25,"end_line":25,"detail":"Backup"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:Literal","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":15,"end_line":15,"detail":"Primary"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiLocal","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":4,"end_line":4,"detail":"Backup"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiLocal","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":4,"end_line":4,"detail":"Primary"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiShadow","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":6,"end_line":6,"detail":"Backup"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiShort","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":5,"end_line":5,"detail":"Backup"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiShort","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":5,"end_line":5,"detail":"Primary"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:ViaAddress","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":12,"end_line":12,"detail":"Backup"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:file:dispatch/use.go","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":2,"end_line":2,"detail":"Backup"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:file:dispatch/use.go","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/use.go","start_line":2,"end_line":2,"detail":"Primary"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -1209,0 +1223,6 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:CommentedReceivers","to_id":"local/fixture:Go:dispatch/worker.go:type:Mutable","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/worker.go","start_line":16,"end_line":16,"detail":"Mutable"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:CommentedReceivers","to_id":"local/fixture:Go:dispatch/worker.go:type:Plain","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/worker.go","start_line":16,"end_line":16,"detail":"Plain"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:NewFoo","to_id":"local/fixture:Go:dispatch/worker.go:type:Foo","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/worker.go","start_line":33,"end_line":33,"detail":"Foo"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:NewPrimary","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/worker.go","start_line":28,"end_line":28,"detail":"Primary"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:Pair","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/worker.go","start_line":30,"end_line":30,"detail":"Primary"}],"warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:method:Primary.Next","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"dispatch/worker.go","start_line":21,"end_line":21,"detail":"Primary"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -1245,0 +1265 @@
++{"record_type":"relation","from_id":"local/fixture:Go:middleware/bind.go:function:shadow","to_id":"local/fixture:Go:middleware/bind.go:type:Other","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"middleware/bind.go","start_line":40,"end_line":40,"detail":"Other"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -1566 +1586 @@
+-{"record_type":"summary","languages":["C++","F#","Go","Go Module","Kotlin","Markdown","Python","Rust","SQL","TypeScript","Vue"],"language_tiers":{"C++":"semantic","F#":"semantic","Go":"semantic","Go Module":"inventory-only","Kotlin":"semantic","Markdown":"semantic","Python":"semantic","Rust":"semantic","SQL":"semantic","TypeScript":"semantic","Vue":"semantic"},"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"},{"code":"W_GO_GRAMMAR_GAP","severity":"warning","file_path":"dispatch/new_expr.go","effect_on_semantic_completeness":"the file is valid Go (go/parser accepts it) that the bundled tree-sitter Go grammar cannot fully parse; symbols and relations inside the construct the grammar could not parse may be missing, and the rest of the file was extracted from the grammar's recovered tree","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 5 column 53 near \"2\"; go/parser accepts the file"},{"code":"W_GO_GRAMMAR_GAP","severity":"warning","file_path":"gap/values.go","effect_on_semantic_completeness":"the file is valid Go (go/parser accepts it) that the bundled tree-sitter Go grammar cannot fully parse; symbols and relations inside the construct the grammar could not parse may be missing, and the rest of the file was extracted from the grammar's recovered tree","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 8 column 19 near \"0\"; go/parser accepts the file"}],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"Invalid.kt","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 17 near \"fun run(): Int { return 1 } fun bad(\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"bad.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 28 near \",\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"bad_index.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t@by_id\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.vue","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 9 near \"function broken( {\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"dispatch/recovery.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 4 column 1 near \"func Broken( {\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed.py","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: missing ) at line 1 column 12 near \"def broken(:\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_0.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"LOCALITY REGIONAL BY TABLE IN PRIMARY\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_1.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"LOCALITY GLOBAL extra\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_10.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 22 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_11.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 21 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_12.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_13.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 38 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_14.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 23 near \"other\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_15.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"BY id\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_16.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"1\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_17.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"invalid index hint at byte 15"},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_18.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 19 near \"@\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_19.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_2.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 13 near \"@\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_3.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_4.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_5.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: missing keyword_null at line 1 column 26 near \"COMMENT ON INDEX t@idx IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_6.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 1 near \"COMMENT ON CONSTRAINT users_pkey ON users IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_7.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 1 near \"COMMENT ON POLICY tenant_scope ON users IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_8.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 21 near \"a\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_9.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"unrelated_3.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 13 near \"'a' FROM\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"unrelated_4.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 34 near \"b\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.vue","effect_on_semantic_completeness":"component inventory retained, but script declarations and relations are unavailable","effect_scope":"file","detail":"Vue script language is not supported"}],"stats":{"files":103,"parsed_files":103,"symbols":394,"relations":1050,"partial_failures":29,"completeness_level":"unsafe"},"completeness":{"languages":{"C++":{"files":1,"symbols":1},"F#":{"files":2,"symbols":4},"Go":{"files":28,"symbols":239},"Go Module":{"files":2,"symbols":2},"Kotlin":{"files":4,"symbols":10},"Markdown":{"files":1,"symbols":5},"Python":{"files":16,"symbols":102},"Rust":{"files":1,"symbols":3},"SQL":{"files":43,"symbols":13},"TypeScript":{"files":1,"symbols":3},"Vue":{"files":4,"symbols":12}},"relations":{"CALLS":156,"CONSTRUCTS":26,"CONTAINS":139,"DATA_FLOWS":17,"DEFINES":394,"EMITS":1,"EXTENDS":6,"HANDLES_GRAPHQL":2,"IMPLEMENTS":15,"IMPORTS":20,"INHERITS":6,"PARAM_TYPE":68,"READS_FIELD":7,"RETURNS_TYPE":10,"SIMILAR_TO":43,"USES_TYPE":129,"X-ENTIRE:REFERENCES":11},"health":{"source_files":100,"flagged_files":29,"flagged_percentage":29,"intentional_skipped_files":0,"threshold_percentage":5,"status":"unsafe","languages":{"C++":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"F#":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":28,"flagged_files":1,"flagged_percentage":3.5714285714285716,"intentional_skipped_files":0},"Kotlin":{"source_files":4,"flagged_files":1,"flagged_percentage":25,"intentional_skipped_files":0},"Python":{"source_files":16,"flagged_files":1,"flagged_percentage":6.25,"intentional_skipped_files":0},"Rust":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"SQL":{"source_files":43,"flagged_files":24,"flagged_percentage":55.81395348837209,"intentional_skipped_files":0},"TypeScript":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Vue":{"source_files":4,"flagged_files":2,"flagged_percentage":50,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["C++","F#","Go","Go Module","Kotlin","Markdown","Python","Rust","SQL","TypeScript","Vue"],"language_tiers":{"C++":"semantic","F#":"semantic","Go":"semantic","Go Module":"inventory-only","Kotlin":"semantic","Markdown":"semantic","Python":"semantic","Rust":"semantic","SQL":"semantic","TypeScript":"semantic","Vue":"semantic"},"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"},{"code":"W_GO_GRAMMAR_GAP","severity":"warning","file_path":"dispatch/new_expr.go","effect_on_semantic_completeness":"the file is valid Go (go/parser accepts it) that the bundled tree-sitter Go grammar cannot fully parse; symbols and relations inside the construct the grammar could not parse may be missing, and the rest of the file was extracted from the grammar's recovered tree","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 5 column 53 near \"2\"; go/parser accepts the file"},{"code":"W_GO_GRAMMAR_GAP","severity":"warning","file_path":"gap/values.go","effect_on_semantic_completeness":"the file is valid Go (go/parser accepts it) that the bundled tree-sitter Go grammar cannot fully parse; symbols and relations inside the construct the grammar could not parse may be missing, and the rest of the file was extracted from the grammar's recovered tree","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 8 column 19 near \"0\"; go/parser accepts the file"}],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"Invalid.kt","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 17 near \"fun run(): Int { return 1 } fun bad(\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"bad.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 28 near \",\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"bad_index.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t@by_id\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.vue","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 9 near \"function broken( {\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"dispatch/recovery.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 4 column 1 near \"func Broken( {\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed.py","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: missing ) at line 1 column 12 near \"def broken(:\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_0.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"LOCALITY REGIONAL BY TABLE IN PRIMARY\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_1.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"LOCALITY GLOBAL extra\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_10.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 22 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_11.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 21 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_12.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_13.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 38 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_14.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 23 near \"other\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_15.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"BY id\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_16.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"1\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_17.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"invalid index hint at byte 15"},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_18.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 19 near \"@\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_19.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_2.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 13 near \"@\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_3.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_4.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_5.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: missing keyword_null at line 1 column 26 near \"COMMENT ON INDEX t@idx IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_6.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 1 near \"COMMENT ON CONSTRAINT users_pkey ON users IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_7.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 1 near \"COMMENT ON POLICY tenant_scope ON users IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_8.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 21 near \"a\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_9.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"unrelated_3.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 13 near \"'a' FROM\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"unrelated_4.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 34 near \"b\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.vue","effect_on_semantic_completeness":"component inventory retained, but script declarations and relations are unavailable","effect_scope":"file","detail":"Vue script language is not supported"}],"stats":{"files":103,"parsed_files":103,"symbols":394,"relations":1070,"partial_failures":29,"completeness_level":"unsafe"},"completeness":{"languages":{"C++":{"files":1,"symbols":1},"F#":{"files":2,"symbols":4},"Go":{"files":28,"symbols":239},"Go Module":{"files":2,"symbols":2},"Kotlin":{"files":4,"symbols":10},"Markdown":{"files":1,"symbols":5},"Python":{"files":16,"symbols":102},"Rust":{"files":1,"symbols":3},"SQL":{"files":43,"symbols":13},"TypeScript":{"files":1,"symbols":3},"Vue":{"files":4,"symbols":12}},"relations":{"CALLS":156,"CONSTRUCTS":46,"CONTAINS":139,"DATA_FLOWS":17,"DEFINES":394,"EMITS":1,"EXTENDS":6,"HANDLES_GRAPHQL":2,"IMPLEMENTS":15,"IMPORTS":20,"INHERITS":6,"PARAM_TYPE":68,"READS_FIELD":7,"RETURNS_TYPE":10,"SIMILAR_TO":43,"USES_TYPE":129,"X-ENTIRE:REFERENCES":11},"health":{"source_files":100,"flagged_files":29,"flagged_percentage":29,"intentional_skipped_files":0,"threshold_percentage":5,"status":"unsafe","languages":{"C++":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"F#":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":28,"flagged_files":1,"flagged_percentage":3.5714285714285716,"intentional_skipped_files":0},"Kotlin":{"source_files":4,"flagged_files":1,"flagged_percentage":25,"intentional_skipped_files":0},"Python":{"source_files":16,"flagged_files":1,"flagged_percentage":6.25,"intentional_skipped_files":0},"Rust":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"SQL":{"source_files":43,"flagged_files":24,"flagged_percentage":55.81395348837209,"intentional_skipped_files":0},"TypeScript":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Vue":{"source_files":4,"flagged_files":2,"flagged_percentage":50,"intentional_skipped_files":0}}}}}
+diff --git a/internal/sem/testdata/rust-provider.ndjson.golden b/internal/sem/testdata/rust-provider.ndjson.golden
+index 69f275ae5..c4b37a7c4 100644
+--- a/internal/sem/testdata/rust-provider.ndjson.golden
++++ b/internal/sem/testdata/rust-provider.ndjson.golden
+@@ -54,0 +55 @@
++{"record_type":"relation","from_id":"local/fixture:Go:a.go:function:NewThing","to_id":"local/fixture:Go:a.go:type:Thing","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"a.go","start_line":4,"end_line":4,"detail":"Thing"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -69 +70 @@
+-{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":17,"parsed_files":17,"symbols":16,"relations":34,"partial_failures":2,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":2},"Go":{"files":6,"symbols":7},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":1,"symbols":1},"TypeScript":{"files":4,"symbols":5}},"relations":{"CALLS":4,"CONSTRUCTS":1,"CONTAINS":4,"DATA_FLOWS":2,"DEFINES":16,"IMPORTS":3,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2},"health":{"source_files":13,"flagged_files":2,"flagged_percentage":15.384615384615385,"intentional_skipped_files":0,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":6,"flagged_files":1,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0},"Python":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":17,"parsed_files":17,"symbols":16,"relations":35,"partial_failures":2,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":2},"Go":{"files":6,"symbols":7},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":1,"symbols":1},"TypeScript":{"files":4,"symbols":5}},"relations":{"CALLS":4,"CONSTRUCTS":2,"CONTAINS":4,"DATA_FLOWS":2,"DEFINES":16,"IMPORTS":3,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2},"health":{"source_files":13,"flagged_files":2,"flagged_percentage":15.384615384615385,"intentional_skipped_files":0,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":6,"flagged_files":1,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0},"Python":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
+diff --git a/internal/sem/testdata/streams/TestRustMixedLanguageWorkerOrder/fast/fast.ndjson b/internal/sem/testdata/streams/TestRustMixedLanguageWorkerOrder/fast/fast.ndjson
+index 6d10c1d85..8ba5f3ed7 100644
+--- a/internal/sem/testdata/streams/TestRustMixedLanguageWorkerOrder/fast/fast.ndjson
++++ b/internal/sem/testdata/streams/TestRustMixedLanguageWorkerOrder/fast/fast.ndjson
+@@ -131,0 +132 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/legacy.go:method:Holder.Get","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -145,0 +147 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/model/item.go:function:NewItem","to_id":"local/fixture:Go:dispatch/model/item.go:type:Item","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -148,0 +151 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/shadow/decl.go:function:new","to_id":"local/fixture:Go:dispatch/shadow/decl.go:type:Product","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -151,0 +155 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:BadLiteral","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -152,0 +157 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:Literal","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -153,0 +159,5 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiLocal","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiLocal","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiShadow","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiShort","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:MultiShort","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -156,0 +167,7 @@
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/use.go:function:ViaAddress","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:CommentedReceivers","to_id":"local/fixture:Go:dispatch/worker.go:type:Mutable","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:CommentedReceivers","to_id":"local/fixture:Go:dispatch/worker.go:type:Plain","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:NewFoo","to_id":"local/fixture:Go:dispatch/worker.go:type:Foo","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:NewPrimary","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:function:Pair","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:Go:dispatch/worker.go:method:Primary.Next","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -184,0 +202 @@
++{"record_type":"relation","from_id":"local/fixture:Go:middleware/bind.go:function:shadow","to_id":"local/fixture:Go:middleware/bind.go:type:Other","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -501,0 +520,2 @@
++{"record_type":"relation","from_id":"local/fixture:file:dispatch/use.go","to_id":"local/fixture:Go:dispatch/worker.go:type:Backup","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
++{"record_type":"relation","from_id":"local/fixture:file:dispatch/use.go","to_id":"local/fixture:Go:dispatch/worker.go:type:Primary","type":"CONSTRUCTS","confidence":0.8,"reason":"Go composite literal names the constructed type","relation_scope":"module","resolution":"package","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -721 +741 @@
+-{"record_type":"summary","languages":["C++","F#","Go","Go Module","Kotlin","Markdown","Python","Rust","SQL","TypeScript","Vue"],"language_tiers":{"C++":"semantic","F#":"semantic","Go":"semantic","Go Module":"inventory-only","Kotlin":"semantic","Markdown":"semantic","Python":"semantic","Rust":"semantic","SQL":"semantic","TypeScript":"semantic","Vue":"semantic"},"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"},{"code":"W_GO_GRAMMAR_GAP","severity":"warning","file_path":"dispatch/new_expr.go","effect_on_semantic_completeness":"the file is valid Go (go/parser accepts it) that the bundled tree-sitter Go grammar cannot fully parse; symbols and relations inside the construct the grammar could not parse may be missing, and the rest of the file was extracted from the grammar's recovered tree","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 5 column 53 near \"2\"; go/parser accepts the file"},{"code":"W_GO_GRAMMAR_GAP","severity":"warning","file_path":"gap/values.go","effect_on_semantic_completeness":"the file is valid Go (go/parser accepts it) that the bundled tree-sitter Go grammar cannot fully parse; symbols and relations inside the construct the grammar could not parse may be missing, and the rest of the file was extracted from the grammar's recovered tree","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 8 column 19 near \"0\"; go/parser accepts the file"}],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"Invalid.kt","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 17 near \"fun run(): Int { return 1 } fun bad(\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"bad.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 28 near \",\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"bad_index.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t@by_id\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.vue","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 9 near \"function broken( {\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"dispatch/recovery.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 4 column 1 near \"func Broken( {\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed.py","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: missing ) at line 1 column 12 near \"def broken(:\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_0.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"LOCALITY REGIONAL BY TABLE IN PRIMARY\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_1.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"LOCALITY GLOBAL extra\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_10.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 22 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_11.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 21 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_12.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_13.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 38 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_14.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 23 near \"other\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_15.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"BY id\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_16.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"1\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_17.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"invalid index hint at byte 15"},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_18.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 19 near \"@\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_19.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_2.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 13 near \"@\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_3.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_4.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_5.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: missing keyword_null at line 1 column 26 near \"COMMENT ON INDEX t@idx IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_6.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 1 near \"COMMENT ON CONSTRAINT users_pkey ON users IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_7.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 1 near \"COMMENT ON POLICY tenant_scope ON users IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_8.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 21 near \"a\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_9.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"unrelated_3.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 13 near \"'a' FROM\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"unrelated_4.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 34 near \"b\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.vue","effect_on_semantic_completeness":"component inventory retained, but script declarations and relations are unavailable","effect_scope":"file","detail":"Vue script language is not supported"}],"stats":{"files":103,"parsed_files":103,"symbols":394,"relations":605,"partial_failures":29,"completeness_level":"unsafe"},"completeness":{"languages":{"C++":{"files":1,"symbols":1},"F#":{"files":2,"symbols":4},"Go":{"files":28,"symbols":239},"Go Module":{"files":2,"symbols":2},"Kotlin":{"files":4,"symbols":10},"Markdown":{"files":1,"symbols":5},"Python":{"files":16,"symbols":102},"Rust":{"files":1,"symbols":3},"SQL":{"files":43,"symbols":13},"TypeScript":{"files":1,"symbols":3},"Vue":{"files":4,"symbols":12}},"relations":{"CALLS":26,"CONSTRUCTS":26,"CONTAINS":139,"DEFINES":394,"IMPORTS":20},"health":{"source_files":100,"flagged_files":29,"flagged_percentage":29,"intentional_skipped_files":0,"threshold_percentage":5,"status":"unsafe","languages":{"C++":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"F#":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":28,"flagged_files":1,"flagged_percentage":3.5714285714285716,"intentional_skipped_files":0},"Kotlin":{"source_files":4,"flagged_files":1,"flagged_percentage":25,"intentional_skipped_files":0},"Python":{"source_files":16,"flagged_files":1,"flagged_percentage":6.25,"intentional_skipped_files":0},"Rust":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"SQL":{"source_files":43,"flagged_files":24,"flagged_percentage":55.81395348837209,"intentional_skipped_files":0},"TypeScript":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Vue":{"source_files":4,"flagged_files":2,"flagged_percentage":50,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["C++","F#","Go","Go Module","Kotlin","Markdown","Python","Rust","SQL","TypeScript","Vue"],"language_tiers":{"C++":"semantic","F#":"semantic","Go":"semantic","Go Module":"inventory-only","Kotlin":"semantic","Markdown":"semantic","Python":"semantic","Rust":"semantic","SQL":"semantic","TypeScript":"semantic","Vue":"semantic"},"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"},{"code":"W_GO_GRAMMAR_GAP","severity":"warning","file_path":"dispatch/new_expr.go","effect_on_semantic_completeness":"the file is valid Go (go/parser accepts it) that the bundled tree-sitter Go grammar cannot fully parse; symbols and relations inside the construct the grammar could not parse may be missing, and the rest of the file was extracted from the grammar's recovered tree","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 5 column 53 near \"2\"; go/parser accepts the file"},{"code":"W_GO_GRAMMAR_GAP","severity":"warning","file_path":"gap/values.go","effect_on_semantic_completeness":"the file is valid Go (go/parser accepts it) that the bundled tree-sitter Go grammar cannot fully parse; symbols and relations inside the construct the grammar could not parse may be missing, and the rest of the file was extracted from the grammar's recovered tree","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 8 column 19 near \"0\"; go/parser accepts the file"}],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"Invalid.kt","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 17 near \"fun run(): Int { return 1 } fun bad(\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"bad.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 28 near \",\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"bad_index.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t@by_id\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.vue","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 9 near \"function broken( {\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"dispatch/recovery.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 4 column 1 near \"func Broken( {\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed.py","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: missing ) at line 1 column 12 near \"def broken(:\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_0.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"LOCALITY REGIONAL BY TABLE IN PRIMARY\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_1.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"LOCALITY GLOBAL extra\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_10.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 22 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_11.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 21 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_12.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 25 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_13.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 38 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_14.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 23 near \"other\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_15.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"BY id\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_16.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"1\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_17.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"invalid index hint at byte 15"},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_18.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 19 near \"@\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_19.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_2.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 13 near \"@\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_3.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_4.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 12 near \"t\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_5.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: missing keyword_null at line 1 column 26 near \"COMMENT ON INDEX t@idx IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_6.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 1 near \"COMMENT ON CONSTRAINT users_pkey ON users IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_7.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 1 near \"COMMENT ON POLICY tenant_scope ON users IS ;\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_8.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 21 near \"a\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"malformed_9.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 24 near \"enabled\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"unrelated_3.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 13 near \"'a' FROM\""},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"unrelated_4.sql","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 1 column 34 near \"b\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.vue","effect_on_semantic_completeness":"component inventory retained, but script declarations and relations are unavailable","effect_scope":"file","detail":"Vue script language is not supported"}],"stats":{"files":103,"parsed_files":103,"symbols":394,"relations":625,"partial_failures":29,"completeness_level":"unsafe"},"completeness":{"languages":{"C++":{"files":1,"symbols":1},"F#":{"files":2,"symbols":4},"Go":{"files":28,"symbols":239},"Go Module":{"files":2,"symbols":2},"Kotlin":{"files":4,"symbols":10},"Markdown":{"files":1,"symbols":5},"Python":{"files":16,"symbols":102},"Rust":{"files":1,"symbols":3},"SQL":{"files":43,"symbols":13},"TypeScript":{"files":1,"symbols":3},"Vue":{"files":4,"symbols":12}},"relations":{"CALLS":26,"CONSTRUCTS":46,"CONTAINS":139,"DEFINES":394,"IMPORTS":20},"health":{"source_files":100,"flagged_files":29,"flagged_percentage":29,"intentional_skipped_files":0,"threshold_percentage":5,"status":"unsafe","languages":{"C++":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"F#":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":28,"flagged_files":1,"flagged_percentage":3.5714285714285716,"intentional_skipped_files":0},"Kotlin":{"source_files":4,"flagged_files":1,"flagged_percentage":25,"intentional_skipped_files":0},"Python":{"source_files":16,"flagged_files":1,"flagged_percentage":6.25,"intentional_skipped_files":0},"Rust":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"SQL":{"source_files":43,"flagged_files":24,"flagged_percentage":55.81395348837209,"intentional_skipped_files":0},"TypeScript":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Vue":{"source_files":4,"flagged_files":2,"flagged_percentage":50,"intentional_skipped_files":0}}}}}
+diff --git a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/file-limit/fast.ndjson b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/file-limit/fast.ndjson
+index a1a69376b..ae5df4d3e 100644
+--- a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/file-limit/fast.ndjson
++++ b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/file-limit/fast.ndjson
+@@ -5,0 +6 @@
++{"record_type":"relation","from_id":"local/fixture:Go:a.go:function:NewThing","to_id":"local/fixture:Go:a.go:type:Thing","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -14 +15 @@
+-{"record_type":"summary","languages":["Go"],"language_tiers":{"Go":"semantic"},"warnings":[{"code":"W_FILE_LIMIT","severity":"warning","effect_on_semantic_completeness":"snapshot lists only the first files of this repository; symbols and relations in the remainder are absent","effect_scope":"snapshot","detail":"repository lists 18 files, above the 3-file limit (ENTIRE_GRAPH_MAX_FILES overrides it); the listing was truncated in sorted path order"}],"partial_failures":[],"stats":{"files":3,"parsed_files":3,"symbols":5,"relations":8,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":3,"symbols":5}},"relations":{"CALLS":1,"CONTAINS":1,"DEFINES":5,"IMPORTS":1},"health":{"source_files":3,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":3,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["Go"],"language_tiers":{"Go":"semantic"},"warnings":[{"code":"W_FILE_LIMIT","severity":"warning","effect_on_semantic_completeness":"snapshot lists only the first files of this repository; symbols and relations in the remainder are absent","effect_scope":"snapshot","detail":"repository lists 18 files, above the 3-file limit (ENTIRE_GRAPH_MAX_FILES overrides it); the listing was truncated in sorted path order"}],"partial_failures":[],"stats":{"files":3,"parsed_files":3,"symbols":5,"relations":9,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":3,"symbols":5}},"relations":{"CALLS":1,"CONSTRUCTS":1,"CONTAINS":1,"DEFINES":5,"IMPORTS":1},"health":{"source_files":3,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":3,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
+diff --git a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/head/fast.ndjson b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/head/fast.ndjson
+index 50322a4e3..cf2ed5762 100644
+--- a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/head/fast.ndjson
++++ b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/head/fast.ndjson
+@@ -18,0 +19 @@
++{"record_type":"relation","from_id":"local/fixture:Go:a.go:function:NewThing","to_id":"local/fixture:Go:a.go:type:Thing","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -43 +44 @@
+-{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":17,"parsed_files":17,"symbols":15,"relations":24,"partial_failures":2,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":1},"Go":{"files":6,"symbols":7},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":1,"symbols":1},"TypeScript":{"files":4,"symbols":5}},"relations":{"CALLS":2,"CONSTRUCTS":1,"CONTAINS":3,"DEFINES":15,"IMPORTS":3},"health":{"source_files":13,"flagged_files":2,"flagged_percentage":15.384615384615385,"intentional_skipped_files":0,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":6,"flagged_files":1,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0},"Python":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":17,"parsed_files":17,"symbols":15,"relations":25,"partial_failures":2,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":1},"Go":{"files":6,"symbols":7},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":1,"symbols":1},"TypeScript":{"files":4,"symbols":5}},"relations":{"CALLS":2,"CONSTRUCTS":2,"CONTAINS":3,"DEFINES":15,"IMPORTS":3},"health":{"source_files":13,"flagged_files":2,"flagged_percentage":15.384615384615385,"intentional_skipped_files":0,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":6,"flagged_files":1,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0},"Python":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
+diff --git a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/policy/fast.ndjson b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/policy/fast.ndjson
+index 0cea14867..45030c644 100644
+--- a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/policy/fast.ndjson
++++ b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/policy/fast.ndjson
+@@ -18,0 +19 @@
++{"record_type":"relation","from_id":"local/fixture:Go:a.go:function:NewThing","to_id":"local/fixture:Go:a.go:type:Thing","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -42 +43 @@
+-{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":16,"parsed_files":16,"symbols":14,"relations":23,"partial_failures":2,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":1},"Go":{"files":5,"symbols":6},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":1,"symbols":1},"TypeScript":{"files":4,"symbols":5}},"relations":{"CALLS":2,"CONSTRUCTS":1,"CONTAINS":3,"DEFINES":14,"IMPORTS":3},"health":{"source_files":12,"flagged_files":2,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":5,"flagged_files":1,"flagged_percentage":20,"intentional_skipped_files":0},"Python":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":16,"parsed_files":16,"symbols":14,"relations":24,"partial_failures":2,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":1},"Go":{"files":5,"symbols":6},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":1,"symbols":1},"TypeScript":{"files":4,"symbols":5}},"relations":{"CALLS":2,"CONSTRUCTS":2,"CONTAINS":3,"DEFINES":14,"IMPORTS":3},"health":{"source_files":12,"flagged_files":2,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":5,"flagged_files":1,"flagged_percentage":20,"intentional_skipped_files":0},"Python":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
+diff --git a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/worktree/fast.ndjson b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/worktree/fast.ndjson
+index eb37db8dc..1cbd68df3 100644
+--- a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/worktree/fast.ndjson
++++ b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/fast/worktree/fast.ndjson
+@@ -20,0 +21 @@
++{"record_type":"relation","from_id":"local/fixture:Go:a.go:function:NewThing","to_id":"local/fixture:Go:a.go:type:Thing","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","warning_codes":[],"provenance":"EXTRACTED"}
+@@ -43 +44 @@
+-{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[{"code":"E_FILE_TOO_LARGE","severity":"warning","file_path":"big.ts","effect_on_semantic_completeness":"file record emitted but symbol parsing skipped","effect_scope":"file","detail":"file is 1716 bytes, above max parser input 512 bytes; content was never held in memory"},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":18,"parsed_files":17,"symbols":15,"relations":22,"partial_failures":3,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":1},"Go":{"files":6,"symbols":7},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":2,"symbols":2},"TypeScript":{"files":4,"symbols":4}},"relations":{"CALLS":1,"CONSTRUCTS":1,"CONTAINS":3,"DEFINES":15,"IMPORTS":2},"health":{"source_files":14,"flagged_files":2,"flagged_percentage":14.285714285714286,"intentional_skipped_files":1,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":6,"flagged_files":1,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0},"Python":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":1},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[{"code":"E_FILE_TOO_LARGE","severity":"warning","file_path":"big.ts","effect_on_semantic_completeness":"file record emitted but symbol parsing skipped","effect_scope":"file","detail":"file is 1716 bytes, above max parser input 512 bytes; content was never held in memory"},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":18,"parsed_files":17,"symbols":15,"relations":23,"partial_failures":3,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":1},"Go":{"files":6,"symbols":7},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":2,"symbols":2},"TypeScript":{"files":4,"symbols":4}},"relations":{"CALLS":1,"CONSTRUCTS":2,"CONTAINS":3,"DEFINES":15,"IMPORTS":2},"health":{"source_files":14,"flagged_files":2,"flagged_percentage":14.285714285714286,"intentional_skipped_files":1,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":6,"flagged_files":1,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0},"Python":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":1},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
+diff --git a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/file-limit/full.ndjson b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/file-limit/full.ndjson
+index e8f2a1b6e..97df9c4c0 100644
+--- a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/file-limit/full.ndjson
++++ b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/file-limit/full.ndjson
+@@ -6,0 +7 @@
++{"record_type":"relation","from_id":"local/fixture:Go:a.go:function:NewThing","to_id":"local/fixture:Go:a.go:type:Thing","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"a.go","start_line":4,"end_line":4,"detail":"Thing"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -19 +20 @@
+-{"record_type":"summary","languages":["Go"],"language_tiers":{"Go":"semantic"},"warnings":[{"code":"W_FILE_LIMIT","severity":"warning","effect_on_semantic_completeness":"snapshot lists only the first files of this repository; symbols and relations in the remainder are absent","effect_scope":"snapshot","detail":"repository lists 18 files, above the 3-file limit (ENTIRE_GRAPH_MAX_FILES overrides it); the listing was truncated in sorted path order"}],"partial_failures":[],"stats":{"files":3,"parsed_files":3,"symbols":5,"relations":12,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":3,"symbols":5}},"relations":{"CALLS":2,"CONTAINS":1,"DATA_FLOWS":1,"DEFINES":5,"IMPORTS":1,"RETURNS_TYPE":1,"USES_TYPE":1},"health":{"source_files":3,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":3,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["Go"],"language_tiers":{"Go":"semantic"},"warnings":[{"code":"W_FILE_LIMIT","severity":"warning","effect_on_semantic_completeness":"snapshot lists only the first files of this repository; symbols and relations in the remainder are absent","effect_scope":"snapshot","detail":"repository lists 18 files, above the 3-file limit (ENTIRE_GRAPH_MAX_FILES overrides it); the listing was truncated in sorted path order"}],"partial_failures":[],"stats":{"files":3,"parsed_files":3,"symbols":5,"relations":13,"partial_failures":0,"completeness_level":"ok"},"completeness":{"languages":{"Go":{"files":3,"symbols":5}},"relations":{"CALLS":2,"CONSTRUCTS":1,"CONTAINS":1,"DATA_FLOWS":1,"DEFINES":5,"IMPORTS":1,"RETURNS_TYPE":1,"USES_TYPE":1},"health":{"source_files":3,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0,"threshold_percentage":5,"status":"ok","languages":{"Go":{"source_files":3,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0}}}}}
+diff --git a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/policy/full.ndjson b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/policy/full.ndjson
+index ffa077b93..9f084b6c8 100644
+--- a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/policy/full.ndjson
++++ b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/policy/full.ndjson
+@@ -20,0 +21 @@
++{"record_type":"relation","from_id":"local/fixture:Go:a.go:function:NewThing","to_id":"local/fixture:Go:a.go:type:Thing","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"a.go","start_line":4,"end_line":4,"detail":"Thing"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -53 +54 @@
+-{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":16,"parsed_files":16,"symbols":15,"relations":33,"partial_failures":2,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":2},"Go":{"files":5,"symbols":6},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":1,"symbols":1},"TypeScript":{"files":4,"symbols":5}},"relations":{"CALLS":4,"CONSTRUCTS":1,"CONTAINS":4,"DATA_FLOWS":2,"DEFINES":15,"IMPORTS":3,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2},"health":{"source_files":12,"flagged_files":2,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":5,"flagged_files":1,"flagged_percentage":20,"intentional_skipped_files":0},"Python":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[],"partial_failures":[{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":16,"parsed_files":16,"symbols":15,"relations":34,"partial_failures":2,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":2},"Go":{"files":5,"symbols":6},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":1,"symbols":1},"TypeScript":{"files":4,"symbols":5}},"relations":{"CALLS":4,"CONSTRUCTS":2,"CONTAINS":4,"DATA_FLOWS":2,"DEFINES":15,"IMPORTS":3,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2},"health":{"source_files":12,"flagged_files":2,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":5,"flagged_files":1,"flagged_percentage":20,"intentional_skipped_files":0},"Python":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
+diff --git a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/worktree/full.ndjson b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/worktree/full.ndjson
+index 34ecb41a6..f26055525 100644
+--- a/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/worktree/full.ndjson
++++ b/internal/sem/testdata/streams/TestRustProviderWorkerOrder/full/worktree/full.ndjson
+@@ -22,0 +23 @@
++{"record_type":"relation","from_id":"local/fixture:Go:a.go:function:NewThing","to_id":"local/fixture:Go:a.go:type:Thing","type":"CONSTRUCTS","confidence":0.92,"reason":"Go composite literal names the constructed type","relation_scope":"file","resolution":"exact","target_kind":"symbol","evidence":[{"kind":"composite_literal","file_path":"a.go","start_line":4,"end_line":4,"detail":"Thing"}],"warning_codes":[],"provenance":"EXTRACTED"}
+@@ -53 +54 @@
+-{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[{"code":"E_FILE_TOO_LARGE","severity":"warning","file_path":"big.ts","effect_on_semantic_completeness":"file record emitted but symbol parsing skipped","effect_scope":"file","detail":"file is 1716 bytes, above max parser input 512 bytes; content was never held in memory"},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":18,"parsed_files":17,"symbols":16,"relations":31,"partial_failures":3,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":2},"Go":{"files":6,"symbols":7},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":2,"symbols":2},"TypeScript":{"files":4,"symbols":4}},"relations":{"CALLS":3,"CONSTRUCTS":1,"CONTAINS":4,"DATA_FLOWS":1,"DEFINES":16,"IMPORTS":2,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2},"health":{"source_files":14,"flagged_files":2,"flagged_percentage":14.285714285714286,"intentional_skipped_files":1,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":6,"flagged_files":1,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0},"Python":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":1},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}
++{"record_type":"summary","languages":["C","Go","Go Module","JSON","Python","TypeScript"],"language_tiers":{"C":"semantic","Go":"semantic","Go Module":"inventory-only","JSON":"inventory-only","Python":"semantic","TypeScript":"semantic"},"warnings":[{"code":"W_WORKTREE_SNAPSHOT","severity":"warning","effect_on_semantic_completeness":"snapshot records are read from the working tree; working-tree reads are never cached, so use --head for the cacheable, committed-tree baseline","effect_scope":"snapshot"}],"partial_failures":[{"code":"E_FILE_TOO_LARGE","severity":"warning","file_path":"big.ts","effect_on_semantic_completeness":"file record emitted but symbol parsing skipped","effect_scope":"file","detail":"file is 1716 bytes, above max parser input 512 bytes; content was never held in memory"},{"code":"E_PARSE_ERROR","severity":"warning","file_path":"broken.go","effect_on_semantic_completeness":"file parsed with syntax errors; semantic facts may be incomplete","effect_scope":"file","detail":"tree-sitter syntax error nodes present: error ERROR at line 2 column 1 near \"func Broken( {\""},{"code":"E_UNSUPPORTED_LANGUAGE","severity":"warning","file_path":"unsupported.for","effect_on_semantic_completeness":"file omitted because no parser is available","effect_scope":"file","detail":"unsupported source extension .for"}],"stats":{"files":18,"parsed_files":17,"symbols":16,"relations":32,"partial_failures":3,"completeness_level":"degraded"},"completeness":{"languages":{"C":{"files":1,"symbols":2},"Go":{"files":6,"symbols":7},"Go Module":{"files":1,"symbols":1},"JSON":{"files":4,"symbols":0},"Python":{"files":2,"symbols":2},"TypeScript":{"files":4,"symbols":4}},"relations":{"CALLS":3,"CONSTRUCTS":2,"CONTAINS":4,"DATA_FLOWS":1,"DEFINES":16,"IMPORTS":2,"READS_FIELD":1,"RETURNS_TYPE":1,"USES_TYPE":2},"health":{"source_files":14,"flagged_files":2,"flagged_percentage":14.285714285714286,"intentional_skipped_files":1,"threshold_percentage":5,"status":"degraded","languages":{"C":{"source_files":1,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"Go":{"source_files":6,"flagged_files":1,"flagged_percentage":16.666666666666668,"intentional_skipped_files":0},"Python":{"source_files":2,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":0},"TypeScript":{"source_files":4,"flagged_files":0,"flagged_percentage":0,"intentional_skipped_files":1},"Unsupported":{"source_files":1,"flagged_files":1,"flagged_percentage":100,"intentional_skipped_files":0}}}}}

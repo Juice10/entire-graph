@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "456d1a9e9859",
+  "session_id": "680b2c69-3149-454d-ac86-07dce96503f6",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T18:07:33.925491Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    ".gitignore"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon-high",
+  "turn_id": "7aef8b8502a7",
+  "previous_checkpoint_id": "923bd50e09b0",
+  "checkpoint_transcript_start": 97,
+  "transcript_lines_at_start": 97,
+  "session_token_usage": {
+    "input_tokens": 191491,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 3276147,
+    "output_tokens": 49611,
+    "api_call_count": 31
+  },
+  "redaction": {
+    "replacements": 17,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 21,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 1
+  }
+}

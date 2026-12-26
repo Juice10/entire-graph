@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "d09b22742066",
+  "strategy": "manual-commit",
+  "branch": "graph/3644-gdscript-typed-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3644-gdscript-typed-receivers.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d0/9b22742066/0/metadata.json",
+      "transcript": "/d0/9b22742066/0/full.jsonl",
+      "compact_transcript": "/d0/9b22742066/0/transcript.jsonl",
+      "content_hash": "/d0/9b22742066/0/content_hash.txt",
+      "prompt": "/d0/9b22742066/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 38,
+    "cache_creation_tokens": 34024,
+    "cache_read_tokens": 3156953,
+    "output_tokens": 11457,
+    "api_call_count": 19,
+    "subagent_tokens": {
+      "input_tokens": 19,
+      "cache_creation_tokens": 74132,
+      "cache_read_tokens": 476463,
+      "output_tokens": 11835,
+      "api_call_count": 10
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "53591b6dad288da123f0f837d522632956b6341a"
+  ]
+}

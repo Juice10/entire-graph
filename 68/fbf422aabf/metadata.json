@@ -1,0 +1,53 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "68fbf422aabf",
+  "strategy": "manual-commit",
+  "branch": "graph/3640-ruby-self-class-method",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/language-support.md",
+    "rust/graph-core/src/edges/full_calls/self_class.rs",
+    "rust/graph-core/src/syntax/ruby_scopes.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/68/fbf422aabf/0/metadata.json",
+      "transcript": "/68/fbf422aabf/0/full.jsonl",
+      "compact_transcript": "/68/fbf422aabf/0/transcript.jsonl",
+      "content_hash": "/68/fbf422aabf/0/content_hash.txt",
+      "prompt": "/68/fbf422aabf/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 42,
+    "cache_creation_tokens": 37240,
+    "cache_read_tokens": 3639264,
+    "output_tokens": 22683,
+    "api_call_count": 20,
+    "subagent_tokens": {
+      "input_tokens": 18,
+      "cache_creation_tokens": 53299,
+      "cache_read_tokens": 330290,
+      "output_tokens": 6618,
+      "api_call_count": 9
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "d704b3daf5d39d4e7b76a29172b785afb03848d8"
+  ]
+}

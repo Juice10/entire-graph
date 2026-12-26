@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "27100526b147",
+  "session_id": "01a2b29d-9203-79e0-a5fc-a35d8e53c4f3",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T15:47:58.17376Z",
+  "branch": "graph/3465-reuse-index",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/sem/search_store.go",
+    "internal/sem/search_store_shared_test.go"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "6db63669d580",
+  "checkpoint_transcript_start": 3932,
+  "transcript_lines_at_start": 3932,
+  "compact_transcript_start": 520,
+  "token_usage": {
+    "input_tokens": 59114,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 7309835,
+    "output_tokens": 17208,
+    "api_call_count": 34
+  },
+  "session_token_usage": {
+    "input_tokens": 774220,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 73042129,
+    "output_tokens": 168088,
+    "api_call_count": 481
+  },
+  "redaction": {
+    "replacements": 84,
+    "layers": {
+      "betterleaks": 194,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 4,
+      "credentialed_uri": 48,
+      "entropy": 30,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

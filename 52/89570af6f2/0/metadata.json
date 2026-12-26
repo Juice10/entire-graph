@@ -1,0 +1,64 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "5289570af6f2",
+  "session_id": "01a2b3db-2857-7430-bad7-6f852a2c01c8",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T19:59:40.166541Z",
+  "branch": "graph/3685-offline-git",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3685-offline-git.md",
+    "cmd/entire-graph/main_test.go",
+    "cmd/grammar-refresh/offline_git_test.go",
+    "cmd/graph-bench/main.go",
+    "cmd/graph-bench/main_test.go",
+    "cmd/graph-bench/offline_git_test.go",
+    "internal/agentsetup/claude_hook_windows_test.go",
+    "internal/agentsetup/offline_git_test.go",
+    "internal/cli/git_metadata_guard_windows_test.go",
+    "internal/corpus/offline_git_test.go",
+    "internal/gitutil/console_windows_test.go",
+    "internal/gitutil/offline_git_test.go",
+    "internal/sem/provider_gitdir_unc_windows_test.go",
+    "internal/testenv/offline_git.go",
+    "internal/testenv/offline_git_test.go",
+    "internal/testenv/run.go",
+    "mise.toml",
+    "tools/ci-bench/windows-production/settings.json",
+    "tools/ci-bench/windows-production/settings.linux-amd64.json",
+    "tools/mergebasecompare/offline_git_test.go",
+    "tools/releasescoping/offline_git_test.go"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 228818,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 16622124,
+    "output_tokens": 47931,
+    "api_call_count": 123
+  },
+  "session_token_usage": {
+    "input_tokens": 228818,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 16622124,
+    "output_tokens": 47931,
+    "api_call_count": 123
+  },
+  "redaction": {
+    "replacements": 76,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 61,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

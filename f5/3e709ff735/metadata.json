@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "f53e709ff735",
+  "strategy": "manual-commit",
+  "branch": "graph/3635-zig-nested-type-lookup",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3635-zig-nested-type-lookup.md",
+    "docs/language-support.md",
+    "internal/corpus/corpus_test.go",
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/cases/zig-path-scopes.fixture",
+    "internal/corpus/testdata/cases/zig-path-scopes.golden",
+    "rust/graph-core/src/edges/full_calls/receivers.rs",
+    "rust/graph-core/src/edges/signature.rs",
+    "rust/graph-core/src/edges/type_imports.rs",
+    "rust/graph-core/src/edges/type_imports/tests.rs",
+    "rust/graph-core/src/edges/zig_paths.rs",
+    "rust/graph-core/src/syntax/zig_paths.rs",
+    "tools/mergebasecompare/intended-removals.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f5/3e709ff735/0/metadata.json",
+      "transcript": "/f5/3e709ff735/0/full.jsonl",
+      "compact_transcript": "/f5/3e709ff735/0/transcript.jsonl",
+      "content_hash": "/f5/3e709ff735/0/content_hash.txt",
+      "prompt": "/f5/3e709ff735/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "06e465d2420f18edc43c3b1af6d45b49c672c26a"
+  ]
+}

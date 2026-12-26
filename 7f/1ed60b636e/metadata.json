@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "7f1ed60b636e",
+  "strategy": "manual-commit",
+  "branch": "graph/3491-import-cycles",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3491-import-cycles.md",
+    "internal/corpus/testdata/corpus/case-1734.calls",
+    "internal/identity/revisions/languages/bash",
+    "rust/graph-core/src/edges/import_forms.rs",
+    "rust/graph-core/src/edges/imports.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/7f/1ed60b636e/0/metadata.json",
+      "transcript": "/7f/1ed60b636e/0/full.jsonl",
+      "compact_transcript": "/7f/1ed60b636e/0/transcript.jsonl",
+      "content_hash": "/7f/1ed60b636e/0/content_hash.txt",
+      "prompt": "/7f/1ed60b636e/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 145693,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6898383,
+    "output_tokens": 25271,
+    "api_call_count": 81
+  },
+  "redaction": {
+    "replacements": 20,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 7,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "6e485618401421e44c255a6576ed4a2e36bfcfa4"
+  ]
+}

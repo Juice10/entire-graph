@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "87b1b16914e6",
+  "strategy": "manual-commit",
+  "branch": "graph/3638-ts-const-alias",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3638-ts-const-alias.md",
+    "internal/identity/revisions/languages/javascript",
+    "internal/identity/revisions/languages/typescript"
+  ],
+  "sessions": [
+    {
+      "metadata": "/87/b1b16914e6/0/metadata.json",
+      "transcript": "/87/b1b16914e6/0/full.jsonl",
+      "compact_transcript": "/87/b1b16914e6/0/transcript.jsonl",
+      "content_hash": "/87/b1b16914e6/0/content_hash.txt",
+      "prompt": "/87/b1b16914e6/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 138,
+    "cache_creation_tokens": 167273,
+    "cache_read_tokens": 8533705,
+    "output_tokens": 50994,
+    "api_call_count": 68
+  },
+  "redaction": {
+    "replacements": 14,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 14,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "0a58dfb061ba474cc864a74a369fa930cf718a56"
+  ]
+}

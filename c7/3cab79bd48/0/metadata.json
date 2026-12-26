@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "c73cab79bd48",
+  "session_id": "9ef327f7-d6fd-4287-95a3-ee4de62eabc6",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T19:18:27.926714Z",
+  "branch": "graph/3641-bash-script-dir-paths",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/languages/bash"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "a11f5dfa280c",
+  "previous_checkpoint_id": "95e5dfa0af32",
+  "checkpoint_transcript_start": 411,
+  "transcript_lines_at_start": 411,
+  "compact_transcript_start": 64,
+  "session_token_usage": {
+    "input_tokens": 121,
+    "cache_creation_tokens": 89986,
+    "cache_read_tokens": 4051744,
+    "output_tokens": 20739,
+    "api_call_count": 59
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 1
+  }
+}

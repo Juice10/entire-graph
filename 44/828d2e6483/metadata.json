@@ -1,0 +1,62 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "44828d2e6483",
+  "strategy": "manual-commit",
+  "branch": "codex/3679-python-reexports",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "changelog.d/fixed/3642-ocaml-qualified-same-file.md",
+    "docs/language-support.md",
+    "internal/corpus/corpus_test.go",
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/cases/ocaml-same-file-module.fixture",
+    "internal/corpus/testdata/cases/ocaml-same-file-module.golden",
+    "internal/corpus/testdata/corpus/case-1572.golden",
+    "internal/corpus/testdata/corpus/case-1573.golden",
+    "internal/identity/revisions/languages/ocaml",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/ocaml.rs",
+    "rust/graph-core/src/edges/ocaml_tests.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/call_sites.rs",
+    "rust/graph-core/src/syntax/call_sites/ocaml.rs",
+    "rust/graph-core/src/syntax/module_sites.rs",
+    "rust/graph-core/src/syntax/ocaml_modules.rs",
+    "rust/graph-core/tests/ocaml_chains.rs",
+    "rust/graph-core/unwrap-allowlist.txt",
+    "tools/mergebasecompare/intended-removals.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/44/828d2e6483/0/metadata.json",
+      "transcript": "/44/828d2e6483/0/full.jsonl",
+      "compact_transcript": "/44/828d2e6483/0/transcript.jsonl",
+      "content_hash": "/44/828d2e6483/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 1279,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 442709,
+    "output_tokens": 410,
+    "api_call_count": 2
+  },
+  "redaction": {
+    "replacements": 282,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 267,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "0d7e3720ebe2d545270a735b97404ef967ca9cd1"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01XuqxbtNoxXbdTwULPwa3ev",
+  "agent_id": "a5c8e0f8b21b693d6",
+  "subagent_type": "general-purpose",
+  "task_description": "Cold check last commit 05bd79527",
+  "token_usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 28959,
+    "cache_read_tokens": 62494,
+    "output_tokens": 28,
+    "api_call_count": 3
+  },
+  "started_at": "2026-12-26T07:17:52.145821-08:00",
+  "completed_at": "2026-12-26T07:18:23.359392-08:00"
+}

@@ -2,7 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "d28ca501e30c",
   "strategy": "manual-commit",
-  "checkpoints_count": 4,
+  "checkpoints_count": 5,
   "files_touched": [
     "README.md",
     "changelog.d/fixed/3683-risk-repo-root.md",
@@ -36,14 +36,20 @@
       "transcript": "/d2/8ca501e30c/3/full.jsonl",
       "content_hash": "/d2/8ca501e30c/3/content_hash.txt",
       "prompt": ""
+    },
+    {
+      "metadata": "/d2/8ca501e30c/4/metadata.json",
+      "transcript": "/d2/8ca501e30c/4/full.jsonl",
+      "content_hash": "/d2/8ca501e30c/4/content_hash.txt",
+      "prompt": ""
     }
   ],
   "token_usage": {
-    "input_tokens": 1505841,
+    "input_tokens": 1582816,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 20814671,
-    "output_tokens": 116509,
-    "api_call_count": 120
+    "cache_read_tokens": 21313474,
+    "output_tokens": 124307,
+    "api_call_count": 131
   },
   "redaction": {
     "replacements": 19,

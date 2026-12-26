@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "adc57b83a783",
+  "session_id": "01a2b29e-5ffe-76f2-bb40-3ffc14436f45",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T14:12:54.004618Z",
+  "branch": "graph/3668-isolate-cargo",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/test.yml",
+    "changelog.d/fixed/3668-local-merge-base-builds.md",
+    "mise.toml",
+    "scripts/merge-base-compare.py",
+    "scripts/merge-base-compare_test.py",
+    "tools/mergebasecompare/README.md"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 172958,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 11836443,
+    "output_tokens": 36397,
+    "api_call_count": 103
+  },
+  "session_token_usage": {
+    "input_tokens": 172958,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 11836443,
+    "output_tokens": 36397,
+    "api_call_count": 103
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

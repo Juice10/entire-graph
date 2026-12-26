@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "ec6df6f6fa6c",
+  "session_id": "01a2b376-e926-7b20-8f82-b4dcfa9a1714",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T17:59:47.892538Z",
+  "branch": "graph/3500-java-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3500-java-receivers.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/languages/java",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java/overloads.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java/tests.rs",
+    "rust/graph-core/src/syntax/java_scopes.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 201840,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 11637801,
+    "output_tokens": 24153,
+    "api_call_count": 92
+  },
+  "session_token_usage": {
+    "input_tokens": 201840,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 11637801,
+    "output_tokens": 24153,
+    "api_call_count": 92
+  },
+  "redaction": {
+    "replacements": 25,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 12,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

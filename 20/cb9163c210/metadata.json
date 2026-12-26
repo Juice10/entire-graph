@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "20cb9163c210",
+  "strategy": "manual-commit",
+  "branch": "graph/3584-objective-cpp",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3584-objective-cpp.md",
+    "internal/identity/revisions/core",
+    "internal/identity/revisions/languages/objective-cpp",
+    "internal/sem/identity_keys.go",
+    "internal/sem/identity_keys_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/20/cb9163c210/0/metadata.json",
+      "transcript": "/20/cb9163c210/0/full.jsonl",
+      "compact_transcript": "/20/cb9163c210/0/transcript.jsonl",
+      "content_hash": "/20/cb9163c210/0/content_hash.txt",
+      "prompt": "/20/cb9163c210/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 197002,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8455275,
+    "output_tokens": 23195,
+    "api_call_count": 69
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "249f67b2d130c26b2ac46d6540425280a8e349f2"
+  ]
+}

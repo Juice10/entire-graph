@@ -1,0 +1,9 @@
+The trail still shows 4.5k lines added. What am I missing?
+
+---
+
+rust/graph-core/src/routes/go.rs is net 3600 new lines. That can't be right.
+
+---
+
+Ok, can't wait until you get this green. Must be only minutes now, given your high confidence.

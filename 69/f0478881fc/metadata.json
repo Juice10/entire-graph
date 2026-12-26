@@ -3,7 +3,7 @@
   "checkpoint_id": "69f0478881fc",
   "strategy": "manual-commit",
   "branch": "codex/antigravity-cursor-hooks",
-  "checkpoints_count": 5,
+  "checkpoints_count": 8,
   "files_touched": [
     ".gitignore"
   ],
@@ -14,19 +14,25 @@
       "compact_transcript": "/69/f0478881fc/0/transcript.jsonl",
       "content_hash": "/69/f0478881fc/0/content_hash.txt",
       "prompt": "/69/f0478881fc/0/prompt.txt"
+    },
+    {
+      "metadata": "/69/f0478881fc/1/metadata.json",
+      "transcript": "/69/f0478881fc/1/full.jsonl",
+      "content_hash": "/69/f0478881fc/1/content_hash.txt",
+      "prompt": "/69/f0478881fc/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 0,
+    "input_tokens": 896633,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 0,
-    "output_tokens": 0,
-    "api_call_count": 0
+    "cache_read_tokens": 909181,
+    "output_tokens": 2399,
+    "api_call_count": 4
   },
   "redaction": {
-    "replacements": 0,
+    "replacements": 1,
     "layers": {
-      "betterleaks": 0,
+      "betterleaks": 1,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 0,

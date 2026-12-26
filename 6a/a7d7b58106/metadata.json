@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612230615.337bc7084",
   "checkpoint_id": "6aa7d7b58106",
   "strategy": "manual-commit",
-  "branch": "graph/3641-bash-script-dir-paths",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "internal/identity/revisions/languages/bash"
   ],
@@ -14,17 +13,31 @@
       "compact_transcript": "/6a/a7d7b58106/0/transcript.jsonl",
       "content_hash": "/6a/a7d7b58106/0/content_hash.txt",
       "prompt": "/6a/a7d7b58106/0/prompt.txt"
+    },
+    {
+      "metadata": "/6a/a7d7b58106/1/metadata.json",
+      "transcript": "/6a/a7d7b58106/1/full.jsonl",
+      "compact_transcript": "/6a/a7d7b58106/1/transcript.jsonl",
+      "content_hash": "/6a/a7d7b58106/1/content_hash.txt",
+      "prompt": "/6a/a7d7b58106/1/prompt.txt"
     }
   ],
+  "token_usage": {
+    "input_tokens": 150,
+    "cache_creation_tokens": 221334,
+    "cache_read_tokens": 11166248,
+    "output_tokens": 84972,
+    "api_call_count": 75
+  },
   "redaction": {
-    "replacements": 0,
+    "replacements": 2,
     "layers": {
       "betterleaks": 0,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 0,
       "credentialed_uri": 0,
-      "entropy": 0,
+      "entropy": 2,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -32,5 +45,6 @@
   },
   "written_by_commits": [
     "6039f40d7db62419cad67553bb1f3a961bce5cf1"
-  ]
+  ],
+  "has_review": true
 }

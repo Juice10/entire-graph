@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "fbcb38a5271d",
   "strategy": "manual-commit",
-  "branch": "graph/3686-go-test-tiers",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "scripts/go-test-tiers.go",
     "tools/ci-bench/windows-production/tests/read_mise_tasks.go",
@@ -16,24 +15,31 @@
       "compact_transcript": "/fb/cb38a5271d/0/transcript.jsonl",
       "content_hash": "/fb/cb38a5271d/0/content_hash.txt",
       "prompt": "/fb/cb38a5271d/0/prompt.txt"
+    },
+    {
+      "metadata": "/fb/cb38a5271d/1/metadata.json",
+      "transcript": "/fb/cb38a5271d/1/full.jsonl",
+      "compact_transcript": "/fb/cb38a5271d/1/transcript.jsonl",
+      "content_hash": "/fb/cb38a5271d/1/content_hash.txt",
+      "prompt": "/fb/cb38a5271d/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 116381,
+    "input_tokens": 238801,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 2477114,
-    "output_tokens": 13391,
-    "api_call_count": 31
+    "cache_read_tokens": 5671501,
+    "output_tokens": 27308,
+    "api_call_count": 72
   },
   "redaction": {
-    "replacements": 24,
+    "replacements": 70,
     "layers": {
-      "betterleaks": 48,
+      "betterleaks": 96,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 1,
-      "credentialed_uri": 12,
-      "entropy": 11,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 44,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0

@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "fbcb38a5271d",
+  "strategy": "manual-commit",
+  "branch": "graph/3686-go-test-tiers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/go-test-tiers.go",
+    "tools/ci-bench/windows-production/tests/read_mise_tasks.go",
+    "tools/ci-bench/windows-production/tests/test_go_test_tiers.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/fb/cb38a5271d/0/metadata.json",
+      "transcript": "/fb/cb38a5271d/0/full.jsonl",
+      "compact_transcript": "/fb/cb38a5271d/0/transcript.jsonl",
+      "content_hash": "/fb/cb38a5271d/0/content_hash.txt",
+      "prompt": "/fb/cb38a5271d/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 116381,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 2477114,
+    "output_tokens": 13391,
+    "api_call_count": 31
+  },
+  "redaction": {
+    "replacements": 24,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 11,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "f8887647b394fba22430169424d3a51479942648"
+  ]
+}

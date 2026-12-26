@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "f33bd1d0bd9a",
+  "strategy": "manual-commit",
+  "branch": "graph/3639-csharp-nested-static-call",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3639-csharp-nested-static-call.md",
+    "internal/identity/revisions/languages/csharp"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f3/3bd1d0bd9a/0/metadata.json",
+      "transcript": "/f3/3bd1d0bd9a/0/full.jsonl",
+      "compact_transcript": "/f3/3bd1d0bd9a/0/transcript.jsonl",
+      "content_hash": "/f3/3bd1d0bd9a/0/content_hash.txt",
+      "prompt": "/f3/3bd1d0bd9a/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 3946,
+    "cache_read_tokens": 1281032,
+    "output_tokens": 2263,
+    "api_call_count": 5
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "a07af9e99667f24483ae9af3bdb533bd467db319"
+  ]
+}

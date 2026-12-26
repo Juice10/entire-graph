@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01SNrbKpQQefjgFM7oLmMqwZ",
+  "agent_id": "a59a94c2194380387",
+  "subagent_type": "general-purpose",
+  "task_description": "Cold review of fix diff",
+  "token_usage": {
+    "input_tokens": 30,
+    "cache_creation_tokens": 80025,
+    "cache_read_tokens": 743938,
+    "output_tokens": 142,
+    "api_call_count": 15
+  },
+  "started_at": "2026-12-26T12:32:50.75123-08:00",
+  "completed_at": "2026-12-26T12:35:32.581051-08:00"
+}

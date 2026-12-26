@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "aac2196e3b35",
+  "strategy": "manual-commit",
+  "branch": "graph/3639-csharp-nested-static-call",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/corpus_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/aa/c2196e3b35/0/metadata.json",
+      "transcript": "/aa/c2196e3b35/0/full.jsonl",
+      "compact_transcript": "/aa/c2196e3b35/0/transcript.jsonl",
+      "content_hash": "/aa/c2196e3b35/0/content_hash.txt",
+      "prompt": "/aa/c2196e3b35/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 2494,
+    "cache_read_tokens": 337084,
+    "output_tokens": 1112,
+    "api_call_count": 4
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "c90f015888c63ffb1468ebb44be73f9b276bb195"
+  ]
+}

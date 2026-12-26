@@ -18,27 +18,28 @@
     }
   ],
   "token_usage": {
-    "input_tokens": 9703,
+    "input_tokens": 10666,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 1245571,
-    "output_tokens": 1696,
-    "api_call_count": 14
+    "cache_read_tokens": 1688239,
+    "output_tokens": 1741,
+    "api_call_count": 17
   },
   "redaction": {
-    "replacements": 467,
+    "replacements": 484,
     "layers": {
       "betterleaks": 101,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 2,
       "credentialed_uri": 24,
-      "entropy": 436,
+      "entropy": 453,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
     }
   },
   "written_by_commits": [
-    "9831ce1b8416402752a3c59171ef6af2135acb6e"
+    "9831ce1b8416402752a3c59171ef6af2135acb6e",
+    "66052dc74c7b9574c4e7018a14cae45fe554b860"
   ]
 }

@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "1cd6c0c5e129",
+  "strategy": "manual-commit",
+  "branch": "graph/3501-go-composites",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/sem/go_composite_literals_test.go",
+    "internal/sem/testdata/go-composites/despatch/pack.go",
+    "rust/graph-core/src/edges/full_go.rs",
+    "rust/graph-core/src/edges/full_go/composites/tests.rs",
+    "rust/graph-core/src/syntax/go_dispatch.rs",
+    "rust/graph-core/src/syntax/go_dispatch/literals.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/1c/d6c0c5e129/0/metadata.json",
+      "transcript": "/1c/d6c0c5e129/0/full.jsonl",
+      "compact_transcript": "/1c/d6c0c5e129/0/transcript.jsonl",
+      "content_hash": "/1c/d6c0c5e129/0/content_hash.txt",
+      "prompt": "/1c/d6c0c5e129/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 470379,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 31108526,
+    "output_tokens": 85313,
+    "api_call_count": 203
+  },
+  "redaction": {
+    "replacements": 41,
+    "layers": {
+      "betterleaks": 96,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 15,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "f4d5b474a90ade9789e223362f7f2a036137a12b"
+  ]
+}

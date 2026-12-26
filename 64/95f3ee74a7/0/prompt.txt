@@ -1,0 +1,6 @@
+How can I make stop asking for approval for these normal commands?
+
+---
+
+1. Yes, and this doesn't need my approval either
+2. No. Why would you put this on the trail or PR? Who is the audience?

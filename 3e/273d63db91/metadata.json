@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "3e273d63db91",
+  "strategy": "manual-commit",
+  "branch": "graph/3473-skip-unrecognised-reads",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/sem/provider_parallel.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/3e/273d63db91/0/metadata.json",
+      "transcript": "/3e/273d63db91/0/full.jsonl",
+      "compact_transcript": "/3e/273d63db91/0/transcript.jsonl",
+      "content_hash": "/3e/273d63db91/0/content_hash.txt",
+      "prompt": "/3e/273d63db91/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 201400,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 11940871,
+    "output_tokens": 25590,
+    "api_call_count": 95
+  },
+  "redaction": {
+    "replacements": 23,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 10,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "0412449b650976621e767beb50c7f7087c472900"
+  ]
+}

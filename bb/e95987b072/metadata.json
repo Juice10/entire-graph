@@ -1,0 +1,61 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "bbe95987b072",
+  "strategy": "manual-commit",
+  "branch": "graph/3500-java-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "action/comment_test.py",
+    "action/testdata/mock_github.py",
+    "changelog.d/fixed/3640-ruby-self-class-method.md",
+    "docs/diagnostics.md",
+    "docs/language-support.md",
+    "internal/corpus/corpus_test.go",
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/cases/ruby-self-class-method.fixture",
+    "internal/corpus/testdata/cases/ruby-self-class-method.golden",
+    "internal/identity/revisions/languages/ruby",
+    "internal/sem/diagnostic_scope.go",
+    "internal/sem/rust_provider.go",
+    "rust/graph-core/src/edges/full_calls.rs",
+    "rust/graph-core/src/edges/full_calls/hierarchy.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/idioms.rs",
+    "rust/graph-core/src/edges/full_calls/self_class.rs",
+    "rust/graph-core/src/inventory.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/ruby_scopes.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/bb/e95987b072/0/metadata.json",
+      "transcript": "/bb/e95987b072/0/full.jsonl",
+      "compact_transcript": "/bb/e95987b072/0/transcript.jsonl",
+      "content_hash": "/bb/e95987b072/0/content_hash.txt",
+      "prompt": "/bb/e95987b072/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 123229,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 3445265,
+    "output_tokens": 11150,
+    "api_call_count": 45
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "d4209e50f1bd1d8e1402efe99985efdfad2d3081"
+  ]
+}

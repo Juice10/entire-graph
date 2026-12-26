@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "20cb9163c210",
   "strategy": "manual-commit",
-  "branch": "graph/3584-objective-cpp",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "changelog.d/added/3584-objective-cpp.md",
     "internal/identity/revisions/core",
@@ -18,30 +17,38 @@
       "compact_transcript": "/20/cb9163c210/0/transcript.jsonl",
       "content_hash": "/20/cb9163c210/0/content_hash.txt",
       "prompt": "/20/cb9163c210/0/prompt.txt"
+    },
+    {
+      "metadata": "/20/cb9163c210/1/metadata.json",
+      "transcript": "/20/cb9163c210/1/full.jsonl",
+      "compact_transcript": "/20/cb9163c210/1/transcript.jsonl",
+      "content_hash": "/20/cb9163c210/1/content_hash.txt",
+      "prompt": "/20/cb9163c210/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 197002,
+    "input_tokens": 409045,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 8455275,
-    "output_tokens": 23195,
-    "api_call_count": 69
+    "cache_read_tokens": 19591220,
+    "output_tokens": 51142,
+    "api_call_count": 147
   },
   "redaction": {
-    "replacements": 32,
+    "replacements": 124,
     "layers": {
-      "betterleaks": 96,
+      "betterleaks": 144,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 2,
-      "credentialed_uri": 24,
-      "entropy": 6,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 85,
       "key_context": 0,
-      "provider_token": 0,
+      "provider_token": 1,
       "shell_stdin": 0
     }
   },
   "written_by_commits": [
     "249f67b2d130c26b2ac46d6540425280a8e349f2"
-  ]
+  ],
+  "has_review": true
 }

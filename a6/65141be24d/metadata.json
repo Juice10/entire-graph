@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "a665141be24d",
+  "strategy": "manual-commit",
+  "branch": "graph/3642-ocaml-qualified-same-file",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/language-support.md",
+    "rust/graph-core/src/edges/ocaml.rs",
+    "rust/graph-core/src/syntax/call_sites/ocaml.rs",
+    "rust/graph-core/src/syntax/ocaml_modules.rs",
+    "rust/graph-core/tests/ocaml_chains.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/a6/65141be24d/0/metadata.json",
+      "transcript": "/a6/65141be24d/0/full.jsonl",
+      "compact_transcript": "/a6/65141be24d/0/transcript.jsonl",
+      "content_hash": "/a6/65141be24d/0/content_hash.txt",
+      "prompt": "/a6/65141be24d/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 223,
+    "cache_creation_tokens": 254214,
+    "cache_read_tokens": 19819647,
+    "output_tokens": 113612,
+    "api_call_count": 110
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "2a2a1d08e40876a609f13d321c2e5bbd2c8b05b7"
+  ]
+}

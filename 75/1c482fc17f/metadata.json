@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "751c482fc17f",
+  "strategy": "manual-commit",
+  "branch": "graph/3685-offline-git",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/bench/offline_git_test.go",
+    "internal/filedigest/offline_git_test.go",
+    "internal/groundtruth/offline_git_test.go",
+    "internal/identity/offline_git_test.go",
+    "internal/membudget/offline_git_test.go",
+    "internal/physicalcpu/offline_git_test.go",
+    "internal/redact/offline_git_test.go",
+    "internal/termsafe/offline_git_test.go",
+    "internal/testenv/offline_git.go",
+    "internal/testenv/offline_git_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/75/1c482fc17f/0/metadata.json",
+      "transcript": "/75/1c482fc17f/0/full.jsonl",
+      "compact_transcript": "/75/1c482fc17f/0/transcript.jsonl",
+      "content_hash": "/75/1c482fc17f/0/content_hash.txt",
+      "prompt": "/75/1c482fc17f/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 125059,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 2549048,
+    "output_tokens": 12430,
+    "api_call_count": 31
+  },
+  "redaction": {
+    "replacements": 42,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 29,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "32847d86e6bde9ee6f51c72e20cb6fec93b6a91e"
+  ]
+}

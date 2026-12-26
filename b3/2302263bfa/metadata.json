@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "b32302263bfa",
+  "strategy": "manual-commit",
+  "branch": "codex/3679-python-reexports",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "rust/graph-core/src/edges/full_calls.rs",
+    "rust/graph-core/src/edges/members.rs",
+    "rust/graph-core/src/edges/modules.rs",
+    "rust/graph-core/src/syntax/python_scopes.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/b3/2302263bfa/0/metadata.json",
+      "transcript": "/b3/2302263bfa/0/full.jsonl",
+      "compact_transcript": "/b3/2302263bfa/0/transcript.jsonl",
+      "content_hash": "/b3/2302263bfa/0/content_hash.txt",
+      "prompt": "/b3/2302263bfa/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 14479,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1808527,
+    "output_tokens": 3533,
+    "api_call_count": 26
+  },
+  "redaction": {
+    "replacements": 433,
+    "layers": {
+      "betterleaks": 101,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 402,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "a62620d30dde8496f3d7c9f1f05800d32aad9eaa"
+  ]
+}

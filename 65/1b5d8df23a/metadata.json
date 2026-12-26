@@ -3,11 +3,27 @@
   "checkpoint_id": "651b5d8df23a",
   "strategy": "manual-commit",
   "branch": "graph/3500-java-receivers",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "changelog.d/fixed/3500-java-receivers.md",
+    "docs/language-support.md",
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/corpus/case-0020.golden",
+    "internal/corpus/testdata/corpus/case-0798.golden",
+    "internal/corpus/testdata/corpus/case-0861.golden",
+    "internal/corpus/testdata/corpus/case-1523.golden",
+    "internal/corpus/testdata/corpus/case-1525.golden",
+    "internal/corpus/testdata/corpus/case-1527.golden",
+    "internal/corpus/testdata/corpus/case-1560.golden",
+    "internal/identity/revisions/languages/java",
+    "internal/sem/java_test.go",
+    "internal/sem/testdata/streams/TestJavaReceiverWorkerOrder/full/full.ndjson",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared.rs",
     "rust/graph-core/src/edges/full_calls/receivers/declared/java.rs",
-    "rust/graph-core/src/edges/full_calls/receivers/declared/java/tests.rs"
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java/overloads.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java/tests.rs",
+    "rust/graph-core/src/syntax/java_scopes.rs"
   ],
   "sessions": [
     {
@@ -16,24 +32,31 @@
       "compact_transcript": "/65/1b5d8df23a/0/transcript.jsonl",
       "content_hash": "/65/1b5d8df23a/0/content_hash.txt",
       "prompt": "/65/1b5d8df23a/0/prompt.txt"
+    },
+    {
+      "metadata": "/65/1b5d8df23a/1/metadata.json",
+      "transcript": "/65/1b5d8df23a/1/full.jsonl",
+      "compact_transcript": "/65/1b5d8df23a/1/transcript.jsonl",
+      "content_hash": "/65/1b5d8df23a/1/content_hash.txt",
+      "prompt": "/65/1b5d8df23a/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 1265,
+    "input_tokens": 180948,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 452931,
-    "output_tokens": 757,
-    "api_call_count": 2
+    "cache_read_tokens": 7895048,
+    "output_tokens": 20244,
+    "api_call_count": 66
   },
   "redaction": {
-    "replacements": 40,
+    "replacements": 63,
     "layers": {
-      "betterleaks": 96,
+      "betterleaks": 144,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 2,
-      "credentialed_uri": 24,
-      "entropy": 14,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 24,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0

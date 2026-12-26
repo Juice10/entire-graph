@@ -1,0 +1,62 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "651b5d8df23a",
+  "session_id": "01a2b329-1411-7203-82c2-d5f3209c0294",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T16:33:32.479561Z",
+  "branch": "graph/3500-java-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3500-java-receivers.md",
+    "docs/language-support.md",
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/corpus/case-0020.golden",
+    "internal/corpus/testdata/corpus/case-0798.golden",
+    "internal/corpus/testdata/corpus/case-0861.golden",
+    "internal/corpus/testdata/corpus/case-1523.golden",
+    "internal/corpus/testdata/corpus/case-1525.golden",
+    "internal/corpus/testdata/corpus/case-1527.golden",
+    "internal/corpus/testdata/corpus/case-1560.golden",
+    "internal/identity/revisions/languages/java",
+    "internal/sem/java_test.go",
+    "internal/sem/testdata/streams/TestJavaReceiverWorkerOrder/full/full.ndjson",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java/overloads.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java/tests.rs",
+    "rust/graph-core/src/syntax/java_scopes.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 179683,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 7442117,
+    "output_tokens": 19487,
+    "api_call_count": 64
+  },
+  "session_token_usage": {
+    "input_tokens": 179683,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 7442117,
+    "output_tokens": 19487,
+    "api_call_count": 64
+  },
+  "redaction": {
+    "replacements": 23,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 10,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

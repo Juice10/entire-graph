@@ -1,0 +1,72 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "d3e4804775c4",
+  "strategy": "manual-commit",
+  "branch": "graph/3465-reuse-index",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3465-reuse-index.md",
+    "docs/operations.md",
+    "docs/search.md",
+    "docs/store-contract.md",
+    "docs/trust-and-security.md",
+    "internal/cli/help.go",
+    "internal/cli/index_stream_test.go",
+    "internal/cli/root.go",
+    "internal/sem/cache_stream_test.go",
+    "internal/sem/index_extraction.go",
+    "internal/sem/index_spool.go",
+    "internal/sem/index_stream.go",
+    "internal/sem/provider.go",
+    "internal/sem/provider_parallel.go",
+    "internal/sem/rust_encoding_test.go",
+    "internal/sem/rust_provider.go",
+    "internal/sem/search.go",
+    "internal/sem/search_cache.go",
+    "internal/sem/search_cache_test.go",
+    "internal/sem/search_cold_warm_parity_test.go",
+    "internal/sem/search_corpus_idf_git_test.go",
+    "internal/sem/search_grep_scope_test.go",
+    "internal/sem/search_needle.go",
+    "internal/sem/search_store.go",
+    "internal/sem/search_store_test.go",
+    "internal/sem/search_test.go",
+    "internal/sem/search_text.go",
+    "internal/sem/search_text_test.go",
+    "internal/sem/search_topk_continuity_test.go",
+    "scripts/benchmark-warm-index.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d3/e4804775c4/0/metadata.json",
+      "transcript": "/d3/e4804775c4/0/full.jsonl",
+      "compact_transcript": "/d3/e4804775c4/0/transcript.jsonl",
+      "content_hash": "/d3/e4804775c4/0/content_hash.txt",
+      "prompt": "/d3/e4804775c4/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 655238,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 52641250,
+    "output_tokens": 124290,
+    "api_call_count": 380
+  },
+  "redaction": {
+    "replacements": 50,
+    "layers": {
+      "betterleaks": 146,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 9,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "05272849b5d270248b4793bfb3ee969169b68dc5"
+  ]
+}

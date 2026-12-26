@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "e19d40168bfa",
   "strategy": "manual-commit",
-  "branch": "graph/3686-go-test-tiers",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     ".github/workflows/merge-base-compare.yml",
     ".gitignore",
@@ -215,24 +214,31 @@
       "compact_transcript": "/e1/9d40168bfa/0/transcript.jsonl",
       "content_hash": "/e1/9d40168bfa/0/content_hash.txt",
       "prompt": "/e1/9d40168bfa/0/prompt.txt"
+    },
+    {
+      "metadata": "/e1/9d40168bfa/1/metadata.json",
+      "transcript": "/e1/9d40168bfa/1/full.jsonl",
+      "compact_transcript": "/e1/9d40168bfa/1/transcript.jsonl",
+      "content_hash": "/e1/9d40168bfa/1/content_hash.txt",
+      "prompt": "/e1/9d40168bfa/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 88878,
+    "input_tokens": 206792,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 2151341,
-    "output_tokens": 10251,
-    "api_call_count": 29
+    "cache_read_tokens": 3998496,
+    "output_tokens": 20898,
+    "api_call_count": 52
   },
   "redaction": {
-    "replacements": 18,
+    "replacements": 68,
     "layers": {
-      "betterleaks": 48,
+      "betterleaks": 96,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 1,
-      "credentialed_uri": 12,
-      "entropy": 5,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 42,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -240,5 +246,6 @@
   },
   "written_by_commits": [
     "a146152000431b172bec99f3986f27cfe91e1083"
-  ]
+  ],
+  "has_review": true
 }

@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "0fa32ca8ff80",
+  "session_id": "5d468161-e7aa-4363-93a3-ae064f590d00",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T16:32:59.77219Z",
+  "branch": "graph/3639-csharp-nested-static-call",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3639-csharp-nested-static-call.md",
+    "internal/identity/revisions/languages/csharp"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "f89e6c273cfb",
+  "previous_checkpoint_id": "2ac3bcc8d070",
+  "checkpoint_transcript_start": 92,
+  "transcript_lines_at_start": 92,
+  "compact_transcript_start": 14,
+  "session_token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 36312,
+    "cache_read_tokens": 494910,
+    "output_tokens": 3881,
+    "api_call_count": 12
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

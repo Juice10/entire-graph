@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01ECUdF9r6obPsuoXykrR8ki",
+  "agent_id": "a4813dccfaa9b3198",
+  "subagent_type": "general-purpose",
+  "task_description": "Cold check of fix commit",
+  "token_usage": {
+    "input_tokens": 19,
+    "cache_creation_tokens": 87516,
+    "cache_read_tokens": 491169,
+    "output_tokens": 12892,
+    "api_call_count": 10
+  },
+  "started_at": "2026-12-26T06:20:16.27005-08:00",
+  "completed_at": "2026-12-26T06:22:34.101131-08:00"
+}

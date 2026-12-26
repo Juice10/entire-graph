@@ -1,0 +1,9 @@
+Hm, how does Entire CLI handle this for other agents?
+
+---
+
+Hm, how about 2 hooks files work?
+
+---
+
+Would any of the existing files in this repo work on Windows?

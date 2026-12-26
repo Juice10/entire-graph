@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "baee64dd12a9",
+  "strategy": "manual-commit",
+  "branch": "graph/3635-zig-nested-type-lookup",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/cases/zig-path-scopes.fixture",
+    "internal/corpus/testdata/cases/zig-path-scopes.golden",
+    "rust/graph-core/src/edges/type_imports/tests.rs",
+    "rust/graph-core/src/edges/zig_paths.rs",
+    "rust/graph-core/src/syntax/zig_paths.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ba/ee64dd12a9/0/metadata.json",
+      "transcript": "/ba/ee64dd12a9/0/full.jsonl",
+      "compact_transcript": "/ba/ee64dd12a9/0/transcript.jsonl",
+      "content_hash": "/ba/ee64dd12a9/0/content_hash.txt",
+      "prompt": "/ba/ee64dd12a9/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "db54c35a6af0cf969e83f3602c14a8357a860bfe"
+  ]
+}

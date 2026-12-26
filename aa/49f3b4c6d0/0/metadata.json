@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "aa49f3b4c6d0",
+  "session_id": "059c6322-d321-43da-a84f-d96f7497fdb3",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T20:23:49.550141Z",
+  "branch": "graph/3643-zig-typed-receivers",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "internal/identity/revisions/languages/zig"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "b04031d3b42d",
+  "previous_checkpoint_id": "7e61c7233936",
+  "checkpoint_transcript_start": 1244,
+  "transcript_lines_at_start": 1244,
+  "compact_transcript_start": 181,
+  "session_token_usage": {
+    "input_tokens": 339,
+    "cache_creation_tokens": 332869,
+    "cache_read_tokens": 37516276,
+    "output_tokens": 148314,
+    "api_call_count": 169,
+    "subagent_tokens": {
+      "input_tokens": 27,
+      "cache_creation_tokens": 91850,
+      "cache_read_tokens": 793570,
+      "output_tokens": 11850,
+      "api_call_count": 14
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 4,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}

@@ -19,11 +19,19 @@
     }
   ],
   "token_usage": {
-    "input_tokens": 26,
-    "cache_creation_tokens": 10323,
-    "cache_read_tokens": 1709582,
-    "output_tokens": 5462,
-    "api_call_count": 13
+    "input_tokens": 8,
+    "cache_creation_tokens": 2610,
+    "cache_read_tokens": 550632,
+    "output_tokens": 1502,
+    "api_call_count": 4,
+    "subagent_tokens": {
+      "input_tokens": 9,
+      "cache_creation_tokens": 55160,
+      "cache_read_tokens": 133213,
+      "output_tokens": 322,
+      "api_call_count": 5
+    },
+    "subagent_tokens_complete": true
   },
   "redaction": {
     "replacements": 2,
@@ -40,6 +48,7 @@
     }
   },
   "written_by_commits": [
-    "c5d54453b1e360af21f74d029734ddac2b0e01c8"
+    "c5d54453b1e360af21f74d029734ddac2b0e01c8",
+    "7dff04305bc6fce5a73cf022707547e1c1804806"
   ]
 }

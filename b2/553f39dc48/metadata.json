@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "b2553f39dc48",
+  "strategy": "manual-commit",
+  "branch": "graph/3644-gdscript-typed-receivers",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "rust/graph-core/src/fallback/scripts.rs",
+    "rust/graph-core/src/fallback/scripts/game.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/b2/553f39dc48/0/metadata.json",
+      "transcript": "/b2/553f39dc48/0/full.jsonl",
+      "compact_transcript": "/b2/553f39dc48/0/transcript.jsonl",
+      "content_hash": "/b2/553f39dc48/0/content_hash.txt",
+      "prompt": "/b2/553f39dc48/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 9510,
+    "cache_read_tokens": 959886,
+    "output_tokens": 6460,
+    "api_call_count": 5,
+    "subagent_tokens": {
+      "input_tokens": 22,
+      "cache_creation_tokens": 54954,
+      "cache_read_tokens": 474640,
+      "output_tokens": 5246,
+      "api_call_count": 11
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "31be1f22c6149b5018362d8dae0c9fe19fac7265"
+  ]
+}

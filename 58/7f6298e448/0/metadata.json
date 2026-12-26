@@ -1,0 +1,62 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "587f6298e448",
+  "session_id": "01a2b3d0-9b22-72d3-b68c-6bed605d6472",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T19:36:42.325939Z",
+  "branch": "graph/3500-java-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3641-bash-own-directory-scripts.md",
+    "docs/language-support.md",
+    "internal/corpus/corpus_test.go",
+    "internal/corpus/testdata/cases/bash-own-directory-scripts.fixture",
+    "internal/corpus/testdata/cases/bash-own-directory-scripts.golden",
+    "internal/corpus/testdata/corpus/case-0374.golden",
+    "internal/corpus/testdata/corpus/case-0445.golden",
+    "internal/corpus/testdata/corpus/case-0450.golden",
+    "internal/corpus/testdata/corpus/case-0663.golden",
+    "internal/identity/revisions/languages/bash",
+    "rust/graph-core/src/edges/imports.rs",
+    "rust/graph-core/src/edges/module_calls.rs",
+    "rust/graph-core/src/edges/modules.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/bash_scopes.rs",
+    "rust/graph-core/src/syntax/module_sites.rs",
+    "tools/mergebasecompare/intended-removals.txt"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "bbe95987b072",
+  "checkpoint_transcript_start": 392,
+  "transcript_lines_at_start": 392,
+  "compact_transcript_start": 54,
+  "token_usage": {
+    "input_tokens": 39834,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 4180170,
+    "output_tokens": 9571,
+    "api_call_count": 30
+  },
+  "session_token_usage": {
+    "input_tokens": 163063,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 7625435,
+    "output_tokens": 20721,
+    "api_call_count": 75
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

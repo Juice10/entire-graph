@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01GuBiWH8qQxJ4qf4EVgyTtb",
+  "agent_id": "af7519cae486f5232",
+  "subagent_type": "general-purpose",
+  "task_description": "Cold check of trail 3635 fix",
+  "token_usage": {
+    "input_tokens": 30,
+    "cache_creation_tokens": 67559,
+    "cache_read_tokens": 716407,
+    "output_tokens": 6449,
+    "api_call_count": 15
+  },
+  "started_at": "2026-12-26T07:56:19.222162-08:00",
+  "completed_at": "2026-12-26T07:59:00.08426-08:00"
+}

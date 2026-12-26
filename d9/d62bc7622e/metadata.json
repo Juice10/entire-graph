@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "d9d62bc7622e",
   "strategy": "manual-commit",
-  "branch": "graph/3676-scala-constructs",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "changelog.d/fixed/3676-scala-class-constructs.md",
     "docs/rust-engine.md",
@@ -21,24 +20,31 @@
       "compact_transcript": "/d9/d62bc7622e/0/transcript.jsonl",
       "content_hash": "/d9/d62bc7622e/0/content_hash.txt",
       "prompt": ""
+    },
+    {
+      "metadata": "/d9/d62bc7622e/1/metadata.json",
+      "transcript": "/d9/d62bc7622e/1/full.jsonl",
+      "compact_transcript": "/d9/d62bc7622e/1/transcript.jsonl",
+      "content_hash": "/d9/d62bc7622e/1/content_hash.txt",
+      "prompt": "/d9/d62bc7622e/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 21604,
+    "input_tokens": 191224,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 4124627,
-    "output_tokens": 8003,
-    "api_call_count": 19
+    "cache_read_tokens": 10706458,
+    "output_tokens": 31270,
+    "api_call_count": 77
   },
   "redaction": {
-    "replacements": 74,
+    "replacements": 141,
     "layers": {
-      "betterleaks": 102,
+      "betterleaks": 150,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 2,
-      "credentialed_uri": 24,
-      "entropy": 42,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 96,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -47,5 +53,6 @@
   "written_by_commits": [
     "49ff5a2888ff17e461e66499bc9caa2522d66982",
     "1d3ef5ebb3f2369e37aee993490994f8210674cc"
-  ]
+  ],
+  "has_review": true
 }

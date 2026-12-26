@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "ed64de05bc3c",
+  "strategy": "manual-commit",
+  "branch": "graph/3644-gdscript-typed-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/language-support.md",
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/cases/gdscript-typed-receivers.fixture",
+    "internal/corpus/testdata/cases/gdscript-typed-receivers.golden",
+    "rust/graph-core/src/fallback/scripts.rs",
+    "rust/graph-core/src/fallback/scripts/game.rs",
+    "rust/graph-core/unwrap-allowlist.txt",
+    "tools/mergebasecompare/intended-removals.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ed/64de05bc3c/0/metadata.json",
+      "transcript": "/ed/64de05bc3c/0/full.jsonl",
+      "compact_transcript": "/ed/64de05bc3c/0/transcript.jsonl",
+      "content_hash": "/ed/64de05bc3c/0/content_hash.txt",
+      "prompt": "/ed/64de05bc3c/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 113,
+    "cache_creation_tokens": 138771,
+    "cache_read_tokens": 5900093,
+    "output_tokens": 37843,
+    "api_call_count": 57
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "529886eda2b86421668fb79f9c2ad48d18bf44c1"
+  ]
+}

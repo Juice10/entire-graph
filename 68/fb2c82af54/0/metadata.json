@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "68fb2c82af54",
+  "session_id": "01a2b383-2739-72a0-a6fc-c66d583be03f",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T18:08:28.898743Z",
+  "branch": "graph/3681-ci-fixture-state",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "action/comment_test.py",
+    "action/testdata/mock_github.py"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 95545,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 3190096,
+    "output_tokens": 11480,
+    "api_call_count": 47
+  },
+  "session_token_usage": {
+    "input_tokens": 95545,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 3190096,
+    "output_tokens": 11480,
+    "api_call_count": 47
+  },
+  "redaction": {
+    "replacements": 22,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 5,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

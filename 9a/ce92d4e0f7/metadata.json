@@ -2,7 +2,7 @@
   "cli_version": "0.14.1",
   "checkpoint_id": "9ace92d4e0f7",
   "strategy": "manual-commit",
-  "checkpoints_count": 2,
+  "checkpoints_count": 3,
   "files_touched": [
     ".github/workflows/test.yml",
     "tools/ci-bench/windows-production/README.md",
@@ -24,24 +24,31 @@
       "compact_transcript": "/9a/ce92d4e0f7/1/transcript.jsonl",
       "content_hash": "/9a/ce92d4e0f7/1/content_hash.txt",
       "prompt": "/9a/ce92d4e0f7/1/prompt.txt"
+    },
+    {
+      "metadata": "/9a/ce92d4e0f7/2/metadata.json",
+      "transcript": "/9a/ce92d4e0f7/2/full.jsonl",
+      "compact_transcript": "/9a/ce92d4e0f7/2/transcript.jsonl",
+      "content_hash": "/9a/ce92d4e0f7/2/content_hash.txt",
+      "prompt": "/9a/ce92d4e0f7/2/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 138,
-    "cache_creation_tokens": 216474,
-    "cache_read_tokens": 6213358,
-    "output_tokens": 49247,
-    "api_call_count": 68
+    "input_tokens": 178,
+    "cache_creation_tokens": 262461,
+    "cache_read_tokens": 7183592,
+    "output_tokens": 55202,
+    "api_call_count": 88
   },
   "redaction": {
-    "replacements": 17,
+    "replacements": 22,
     "layers": {
       "betterleaks": 0,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 0,
       "credentialed_uri": 0,
-      "entropy": 17,
+      "entropy": 22,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0

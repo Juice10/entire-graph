@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "d28ca501e30c",
+  "strategy": "manual-commit",
+  "branch": "codex/3683-risk-repo-root",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "README.md",
+    "changelog.d/fixed/3683-risk-repo-root.md",
+    "docs/commands.md",
+    "docs/risk-gate-action.md",
+    "internal/cli/help.go",
+    "internal/cli/range_repo_scope_test.go",
+    "internal/cli/risk.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d2/8ca501e30c/0/metadata.json",
+      "transcript": "/d2/8ca501e30c/0/full.jsonl",
+      "content_hash": "/d2/8ca501e30c/0/content_hash.txt",
+      "prompt": "/d2/8ca501e30c/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 1162167,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 17340635,
+    "output_tokens": 68267,
+    "api_call_count": 61
+  },
+  "redaction": {
+    "replacements": 3,
+    "layers": {
+      "betterleaks": 1,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "eac099eaa5bca9bdf2ebba987061a4f47a261116"
+  ]
+}

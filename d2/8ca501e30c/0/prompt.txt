@@ -1,0 +1,104 @@
+Make yourself familiar with Entire and review the Entire session history for this repo. Read all logs of the last 24h and understand how we work. Also review all docs and the codebase of this repo.
+
+---
+
+Fix GitHub issue #175 in `entireio/entire-graph`: `risk` accepts a subdirectory as `--repo` and passes a gate it should fail.
+
+You are the implementer. Work in this session, in a clone of the repository, with sub-agents as described below, and finish with one report.
+
+## What is wrong
+`diff`, `commit`, `checkpoint` and `relation-diff` refuse a `--repo` that is not the checkout root ("requires --repo to name the checkout root; subdirectories are not supported", exit 1). `risk` reads a commit range too, but has no such check. Given a subdirectory it compares changed symbols with root-relative paths against a snapshot with subtree-relative paths, finds no match, reports 0 callers and passes.
+
+## 1. Create the trail
+There is no trail yet. Create it with exactly this wording, and use its number wherever this prompt says `<N>`:
+
+```
+entire trail create --no-branch --type bug --priority high \
+  --title "risk refuses a --repo that is not the checkout root" \
+  --intent "What ships: risk applies the same rule as diff, commit, checkpoint and relation-diff. A --repo that names a subdirectory of the checkout is refused with the same message and exit code 1, before any snapshot is built. Run from inside a subdirectory with no --repo, risk reports on the whole checkout with root-relative paths, as diff does. Every command that reads a commit range goes through one shared check, and a test lists those commands so that a new one cannot miss it.
+
+Done when: (1) in a checkout where a changed function in sub/ has three callers, risk --max-dependents 2 exits 5 at the root, exits 5 from inside sub/ with no --repo, and exits 1 with the refusal message for --repo sub and for --repo . from inside sub/; (2) no invocation prints GATE: PASSED for that change; (3) one table-driven test covers every range command for the three spellings; (4) docs for risk and --repo state the rule; (5) output at the checkout root is unchanged.
+
+Fixes GitHub issue #175. Checked on main at 79410403." --json
+```
+
+Do not change the intent afterwards. If it is wrong or too wide, say so in a trail comment and in your report.
+
+## Use sub-agents to go faster
+You run the task and own the result. Start sub-agents for work that can run side by side, and wait for all of them before you move on.
+
+- **Step 2, in parallel:** build main once yourself, then start two sub-agents: one reproduces the cases below, one lists every command that reads a commit range or pairs a diff with a snapshot, and states for each whether it calls the shared root check. Each returns the exact commands and the output.
+- **Step 4:** one sub-agent writes the table-driven test while you make the change. A second updates the docs. Only one of you edits any given file; say which files each sub-agent owns.
+- **Before step 6:** start one reviewer sub-agent that gets only the trail number and the branch, not your reasoning. It re-runs the "Done when" checks and looks for a weakened test, a command left out of the table, and a spelling of the path that slips past the check (trailing slash, absolute path, symlink to a subdirectory, a linked worktree, a submodule). Fix what it finds before you open the pull request.
+- **Step 6:** while CI runs, do not wait idle; have a sub-agent reproduce any failing check locally as soon as it fails.
+
+Rules for sub-agents: give each a brief that stands alone (trail number, the main build's path, what to return). Every limit below applies to them. They use Entire Graph to navigate, as you do. They do not push, open pull requests, resolve findings or merge; you do. Check what a sub-agent reports before you rely on it. Stop every sub-agent you started before you write your report.
+
+## 2. Build current main and reproduce
+- `git fetch origin`, then confirm that `origin/main` is the commit GitHub reports for `main` (`gh api repos/entireio/entire-graph/commits/main --jq .sha`). Build that commit in a scratch directory outside the repository (`mise run build`). This is "the main build".
+- Write the fixture yourself: a Git repository with `go.mod`, `sub/s.go` holding `func S(a int) int`, and three callers `A`, `B`, `C` in other files. Commit. Change the signature of `S` and its callers, commit again. Give each run a private cache with `--cache-dir`.
+- Run `risk --base HEAD~1 --head HEAD --max-dependents 2` in the four ways below and record output and exit code. Check exit codes without a pipe.
+
+| Invocation | Seen at 79410403 | Expected |
+|---|---|---|
+| at the root | 3 direct callers, exit 5 | unchanged |
+| `--repo sub` from the root | 0 direct callers, "GATE: PASSED", exit 0 | refusal, exit 1 |
+| `--repo .` from inside `sub` | 0 direct callers, "GATE: PASSED", exit 0 | refusal, exit 1 |
+| no `--repo`, from inside `sub` | not measured | 3 direct callers, exit 5 |
+
+- Control: `diff --repo sub --base HEAD~1 --head HEAD` already refuses with exit 1.
+- If `risk` already refuses on current main, add a trail comment with the evidence and stop without changing code.
+
+## 3. Branch
+`entire trail link <N> --branch-action create --base main` with the branch name `codex/<N>-risk-repo-root`, then `entire trail checkout <N> --worktree`. Work only in that worktree.
+
+## 4. Implement
+- This is command behaviour, so the change is in Go under `internal/cli`. The existing check is `requireRangeRepoRoot` in `internal/cli/root.go`. Do not touch the Rust engine and do not change what a snapshot contains.
+- Call the existing check from `risk`, at the same point in the command as `diff` does. Do not write a second check and do not change its message.
+- If the listing in step 2 finds another range command without the check, add it there too and name it in the pull request.
+- Add one table-driven test that walks every range command through the three spellings (`--repo sub`, `--repo .` from inside `sub`, no `--repo` from inside `sub`) and asserts exit code and message. Add the gate test from "Done when" (1). The new tests must fail without the fix.
+- Do not make `risk` quietly resolve a subdirectory to the root, and do not scope it to the subtree. The other range commands refuse; `risk` does the same.
+- Find your way with Entire Graph itself, using the main build: `query --query "..."`, `def <symbol>`, `neighbors --symbol <symbol> --direction in`, `impact --symbol <symbol> --depth all`. Take flags from each command's `--help`. If the graph gives a wrong or empty answer, note it for the report under "Graph faults met" and fall back to a file read for that one question.
+- Output at the checkout root must equal what `main` gives. Keep existing golden output unchanged.
+- Update the docs the change makes untrue: the `risk` command doc, the place where `--repo` is described, and `CHANGELOG.md`.
+
+## 5. Check before every push
+- `mise run check` passes. Use whatever `mise.toml` defines now. The Rust tests are not needed unless you touched Rust, which you should not.
+- With a build of your branch, run `entire graph diff --base origin/main --head HEAD --json` and `entire graph risk --base origin/main --head HEAD`. Every changed entity must be one you meant to change. Put a short summary in the pull request description.
+
+## 6. Pull request and loop
+Commit, push, and run `entire trail ci-pr <N>`. Keep the hidden marker Entire puts in the pull request body. Put `Fixes #175` in the body. Then repeat until both are true:
+- every check on the pull request has passed (`gh pr checks`);
+- `entire trail finding list <N>` shows no open finding for the current head, and no review comment is unanswered.
+
+For a CI failure: read the log, reproduce it locally, fix the cause. Do not skip a test, loosen an assertion or regenerate a golden file to get green. For a finding: fix it, resolve it with `entire trail finding resolve`, and run `entire trail rerun-review` after the push. If a finding is wrong, reply with the evidence and leave it open. If the same failure survives three honest attempts, stop and report what you tried.
+
+After every push, confirm that the full CI run started. A branch that conflicts with `main` gets only a handful of checks and no test run; if you see that, merge `main` first.
+
+## 7. Merge
+Merge only when there are no open findings and every check is green on the current head. Run `entire trail merge <N> --dry-run` first. If it refuses, report the gate and stop. Never pass `--force` or `--yes`, never approve the trail, never switch on auto-merge. Do not comment on or close issue #175 yourself; the merge closes it.
+
+## Limits
+- Stay inside this trail. Note unrelated bugs in the report; fix one only if it blocks you.
+- Write every fixture yourself. Do not clone, fetch or search for any other project, and do not add test data you did not write.
+- Nothing you write (code, test names, commits, the pull request, trail comments, shell commands) names another product. Describe behaviour only.
+- No benchmark runs. No force-push to shared branches. Nothing outside the worktree.
+
+## Report
+Trail, branch, pull request, merged or not and why; what you implemented; the list of range commands and which had the check before; checks run with results; the semantic-diff summary; "Graph faults met"; anything left open; your session id (`entire session current --json`) and the output of `entire trail sessions <N>`.
+
+---
+
+What's the link to the trail?
+
+---
+
+The trail has no commits, no agent reviews, and CI/CD. What are you reviewing?
+
+---
+
+Still don't see any pushes, session log, or evals.
+
+---
+
+Skip these checks

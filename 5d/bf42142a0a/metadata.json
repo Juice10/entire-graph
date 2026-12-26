@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "5dbf42142a0a",
   "strategy": "manual-commit",
-  "branch": "graph/3620-namespace-ownership",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     ".github/actions/graph-core/action.yml",
     "README.md",
@@ -58,24 +57,31 @@
       "compact_transcript": "/5d/bf42142a0a/0/transcript.jsonl",
       "content_hash": "/5d/bf42142a0a/0/content_hash.txt",
       "prompt": ""
+    },
+    {
+      "metadata": "/5d/bf42142a0a/1/metadata.json",
+      "transcript": "/5d/bf42142a0a/1/full.jsonl",
+      "compact_transcript": "/5d/bf42142a0a/1/transcript.jsonl",
+      "content_hash": "/5d/bf42142a0a/1/content_hash.txt",
+      "prompt": "/5d/bf42142a0a/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 204613,
+    "input_tokens": 312312,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 14678406,
-    "output_tokens": 48574,
-    "api_call_count": 114
+    "cache_read_tokens": 15897529,
+    "output_tokens": 56187,
+    "api_call_count": 132
   },
   "redaction": {
-    "replacements": 56,
+    "replacements": 82,
     "layers": {
-      "betterleaks": 150,
+      "betterleaks": 198,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 3,
-      "credentialed_uri": 36,
-      "entropy": 11,
+      "credential_value": 5,
+      "credentialed_uri": 48,
+      "entropy": 23,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0

@@ -1,0 +1,1 @@
+Don't wait for CI if you already see findings

@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "8ee92055e7f7",
+  "strategy": "manual-commit",
+  "branch": "graph/3643-zig-typed-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/languages/zig"
+  ],
+  "sessions": [
+    {
+      "metadata": "/8e/e92055e7f7/0/metadata.json",
+      "transcript": "/8e/e92055e7f7/0/full.jsonl",
+      "compact_transcript": "/8e/e92055e7f7/0/transcript.jsonl",
+      "content_hash": "/8e/e92055e7f7/0/content_hash.txt",
+      "prompt": "/8e/e92055e7f7/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 6076,
+    "cache_read_tokens": 528410,
+    "output_tokens": 2810,
+    "api_call_count": 10
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "4dc30010333302374d5044b25f5357fd3e512dbd"
+  ]
+}

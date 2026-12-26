@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "d923e8f552c3",
+  "session_id": "01a2b369-50db-7c81-baa0-67b3226dd126",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T17:45:14.557212Z",
+  "branch": "graph/3676-scala-constructs",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3676-scala-class-constructs.md",
+    "docs/rust-engine.md",
+    "internal/corpus/testdata/corpus/case-1087.gap",
+    "internal/identity/revisions/languages/scala",
+    "rust/graph-core/src/syntax/call_sites.rs",
+    "rust/graph-core/tests/testdata/scala-constructs/inline/Service.scala",
+    "rust/graph-core/tests/testdata/scala-constructs/multiline/Service.scala",
+    "tools/mergebasecompare/intended-removals.txt"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 169819,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6436448,
+    "output_tokens": 22109,
+    "api_call_count": 60
+  },
+  "session_token_usage": {
+    "input_tokens": 169819,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6436448,
+    "output_tokens": 22109,
+    "api_call_count": 60
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

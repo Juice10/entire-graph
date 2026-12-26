@@ -1,0 +1,87 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "2dc90203010a",
+  "strategy": "manual-commit",
+  "branch": "graph/3639-csharp-nested-static-call",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/actions/graph-core/action.yml",
+    "README.md",
+    "changelog.d/added/3464-parallel-parsing.md",
+    "changelog.d/fixed/3516-objective-c-headers.md",
+    "docs/benchmarks.md",
+    "internal/cli/argnorm.go",
+    "internal/cli/env.go",
+    "internal/cli/health.go",
+    "internal/cli/help.go",
+    "internal/cli/index.go",
+    "internal/cli/index_test.go",
+    "internal/cli/root.go",
+    "internal/corpus/corpus_test.go",
+    "internal/corpus/testdata/cases/objc-header-expressions.fixture",
+    "internal/corpus/testdata/cases/objc-header-expressions.golden",
+    "internal/corpus/testdata/cases/rust-inline-test-callers.fixture",
+    "internal/corpus/testdata/cases/rust-inline-test-callers.golden",
+    "internal/identity/revisions/languages/c",
+    "internal/identity/revisions/languages/cpp",
+    "internal/identity/revisions/languages/objective-c",
+    "internal/membudget/platform_linux_test.go",
+    "internal/membudget/testdata/linux_headroom.json",
+    "internal/physicalcpu/count.go",
+    "internal/physicalcpu/count_nocgo.go",
+    "internal/physicalcpu/count_test.go",
+    "internal/physicalcpu/physicalcpu.c",
+    "internal/sem/change_parser.go",
+    "internal/sem/change_parser_test.go",
+    "internal/sem/provider.go",
+    "internal/sem/provider_parallel.go",
+    "internal/sem/provider_parallel_test.go",
+    "internal/sem/rust_provider.go",
+    "rust/graph-core/build.rs",
+    "rust/graph-core/src/edges/full_calls.rs",
+    "rust/graph-core/src/inventory.rs",
+    "rust/graph-core/src/lib.rs",
+    "rust/graph-core/src/provider.rs",
+    "rust/graph-core/src/raw.rs",
+    "rust/graph-core/src/similarity.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/c_family.rs",
+    "rust/graph-core/src/syntax/c_family/macros.rs",
+    "rust/graph-core/worker_memory.c",
+    "scripts/bench-parse-workers.py",
+    "tools/mergebasecompare/intended-removals.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/2d/c90203010a/0/metadata.json",
+      "transcript": "/2d/c90203010a/0/full.jsonl",
+      "compact_transcript": "/2d/c90203010a/0/transcript.jsonl",
+      "content_hash": "/2d/c90203010a/0/content_hash.txt",
+      "prompt": "/2d/c90203010a/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 2134,
+    "cache_read_tokens": 218730,
+    "output_tokens": 749,
+    "api_call_count": 3
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "8638c5d274a3b2366baccba6c1c69704fc80b1fa"
+  ]
+}

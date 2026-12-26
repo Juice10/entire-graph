@@ -1,0 +1,82 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "64f64475d298",
+  "strategy": "manual-commit",
+  "branch": "graph/3640-ruby-self-class-method",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3635-zig-nested-type-lookup.md",
+    "docs/language-support.md",
+    "internal/corpus/corpus_test.go",
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/cases/zig-nested-type-lookup.fixture",
+    "internal/corpus/testdata/cases/zig-nested-type-lookup.golden",
+    "internal/corpus/testdata/cases/zig-path-scopes.fixture",
+    "internal/corpus/testdata/cases/zig-path-scopes.golden",
+    "internal/corpus/testdata/cases/zig-qualified-calls.fixture",
+    "internal/corpus/testdata/cases/zig-qualified-calls.golden",
+    "internal/corpus/testdata/corpus/case-1190.golden",
+    "internal/corpus/testdata/corpus/case-1192.golden",
+    "internal/corpus/testdata/corpus/case-1207.gap",
+    "internal/corpus/testdata/corpus/case-1207.golden",
+    "internal/corpus/testdata/corpus/case-1406.golden",
+    "internal/corpus/testdata/corpus/case-1574.golden",
+    "internal/corpus/testdata/corpus/case-1575.golden",
+    "internal/identity/revisions/languages/zig",
+    "internal/sem/provider_test.go",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/call_forms.rs",
+    "rust/graph-core/src/edges/full_calls.rs",
+    "rust/graph-core/src/edges/full_calls/receivers.rs",
+    "rust/graph-core/src/edges/members.rs",
+    "rust/graph-core/src/edges/scip.rs",
+    "rust/graph-core/src/edges/signature.rs",
+    "rust/graph-core/src/edges/type_imports.rs",
+    "rust/graph-core/src/edges/type_imports/tests.rs",
+    "rust/graph-core/src/edges/zig_paths.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/zig_paths.rs",
+    "tools/mergebasecompare/intended-removals.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/64/f64475d298/0/metadata.json",
+      "transcript": "/64/f64475d298/0/full.jsonl",
+      "compact_transcript": "/64/f64475d298/0/transcript.jsonl",
+      "content_hash": "/64/f64475d298/0/content_hash.txt",
+      "prompt": "/64/f64475d298/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 74,
+    "cache_creation_tokens": 33253,
+    "cache_read_tokens": 2495613,
+    "output_tokens": 12887,
+    "api_call_count": 36,
+    "subagent_tokens": {
+      "input_tokens": 16,
+      "cache_creation_tokens": 30638,
+      "cache_read_tokens": 245030,
+      "output_tokens": 1424,
+      "api_call_count": 8
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "9ceeb73b13fcb1905830feab61e492a858144da4"
+  ]
+}

@@ -1,0 +1,178 @@
+Never require or run mise run check locally, including through wrappers or when a trail lists it under Done when. Omit that command from quoted command examples in worker briefs. Use hosted CI for full verification. Keep targeted local checks and all existing approval gates.
+Latest binding user instruction for every job, including helpers. Only affected fixtures locally. NO repository-wide fixture comparisons, merge-base corpus runs, golden sweeps or broad fixture suites, even through wrappers. CI owns repository-wide comparisons. No local exception without prior explicit user approval. This overrides conflicting brief text and quoted local check examples. Do not resume interrupted comparisons or wait for them. No local race tests without prior explicit approval. Reuse existing verified results on unchanged inputs. Run only missing required targeted checks and non-fixture engine checks as applicable. Keep graph diff/risk scoped to changed entities and affected fixture checks. Push completed fixes promptly once targeted evidence and pre-push gates are satisfied. Record full-corpus verification as deferred to CI, never claim a pass.
+Trail #3619 in entireio/entire-graph. Change 489 branch graph/3619-ocaml-rec-siblings.
+Job Implement cold check only as independent helper. Read trail and exact local diff against merge base in existing dedicated worktree .entire/worktrees/trail-489-graph-3619-ocaml-rec-siblings. No implementer reasoning. Find missing tests or intent cases, lost edges, text shortcuts, stale docs/comments, dead code and unexplained expectations. Report evidence or clean verdict, model, head, Graph faults met, session and trail sessions. No edits, push, helper or trail mutations beyond worker session recording. No broad builds or suites. Finish all background work first.
+Rules for every worker
+Your launcher uses --model gpt-6.3-astra. User authorizes launcher ID as authoritative, verified by orchestrator. State "gpt-6.3-astra (launcher)" on your first line and in report. No independent model lookup needed. No substitution. Use installed help including entire agent-help trail and command --help. No sandbox or approval bypass, use configured automatic review. Work in separate worktrees only, leave primary checkout alone. Fetch origin, verify origin/main against GitHub and use only verified shared main build ~/.cache/graph-orch/main/<commit>/, building once if absent. All builds and test suites through ~/.cache/graph-orch/heavy.sh. Scratch builds outside repository. Never run mise run check. For product work use shared main graph query, def, neighbors --direction in, impact --depth all and context --task, note wrong/empty answers as Graph faults met and fall back to file read for just that question. Maintained engine rust/graph-core, internal/sem frozen for parsing/resolution. Use parsed structure only, no guessing edges. Preserve correct edges, for graph output changes compare affected fixtures only and declare intended removals per current main rules. Stay in lane, list shared files. Use own fixtures. Follow current main changelog, revision and expectations rules, regenerate only intended fixtures via generator, name each in PR. Before product pushes run locked engine build, mise run test:rust for engine changes, relevant Go tests, mise.toml formatters and linters, two byte-identical snapshots per fixture per profile syntax-only, fast and full. Read shard planner before Go test file changes. Check branch graph diff --base origin/main --head HEAD --json and risk --base origin/main --head HEAD for only intended changes.
+Keep sandbox, approvals and hooks enabled. Normal checkpoint sync authorized. No other projects or outside examples, no fetching private fixture sets. Use git fetch origin and verified shared main ~/.cache/graph-orch/main/<sha>/entire-graph and standalone-graph. Respect preexisting .codex/hooks.json in primary clone, do not copy it to product. Confirm Entire recording for your ID. Use installed help before commands. Avoid global config changes. If identity bump required isolate re-keying change with bump in final commit per current rules. Sync only for an actual conflict, failure fixed on main, or revision requirement after confirmed zero findings. No gratuitous sync. No force, auto-merge, approval or readiness. One job, then exit. If blocked give precise state and next action.
+Limits
+Only a dedicated merge worker may merge, after green checks and evals, no findings or unresolved/unanswered threads and recorded approval on that head. Never approve, auto-merge, force, change main directly, or change a trail title or intent. Stay within scope. Note unrelated bugs only. Describe behaviour only in commands and all writing. No naming, cloning, fetching, searching or measuring outside projects or products. Only self-written test data. No secrets in commands, output or logs. Work only in your own worktree, scratch and ~/.cache/graph-orch/. Only workers on a change attach their own sessions if missing and show output. Never attach orchestrator 01a2b0a4-1682-7a73-97f8-b3189a1dd0ed. Finish all background work before ending with the report.
+Verified current main quotes from #3491 publication worker follow. Verify on latest origin/main before use. User local checks govern, never run full mise run check locally.
+
+
+The following is the relevant section of the verified main AGENTS.md. The user’s local check list controlled this publication job.
+
+~~~~markdown
+## Working on entire-graph itself
+
+If your task is modifying this repository (not just using it), the build/test surface is in `mise.toml`:
+
+```sh
+mise run test:focus -- ./internal/sem TestRev2FinderLanguages   # one package and exact names
+mise run test:focus -- ./internal/corpus cases/swift corpus/case-0277
+mise run build   # Go CLI and Rust companion (needs CGO, C/C++, Cargo and Python)
+mise run test    # Go suite against the native companion
+mise run compare:merge-base   # corpus records of the working tree vs its merge base with origin/main
+```
+
+`check` runs the Go tests CI runs and no more: the plain suite (`test`), the
+one race test CI runs (`test:race:guard`, the sidecar/full-load equivalence
+guard) and the cache-encoder step without the jsonv2 experiment
+(`test:nojsonv2`). The whole suite under the race detector is the opt-in
+`mise run test:race`; it takes over 30 minutes on an 8-core machine. Run it
+when you change Go code that shares state across goroutines.
+
+For local iteration, pass one package and one or more literal Go test names to
+`test:focus`. It compiles once, checks the roots, shows available historical CI
+timings and reports the complete local log path. Use `--plan` before the package
+to preview without executing cases. Slash-separated subtests are checked at
+runtime. The corpus also accepts fixture paths without the `.fixture` suffix.
+Empty matches, missing cases and explicitly selected skips fail. After a
+timeout, keep the log and rerun just the unfinished or failed cases. A partial
+run cannot satisfy the full gate. Check docs-only work against the affected
+documents.
+
+Before pushing a parser or resolver change, run `mise run compare:merge-base`.
+It builds the merge base with `origin/main` and the working tree, replays the
+fixture corpus through both in every profile, and fails on a symbol or
+relation the merge base records and the working tree drops. CI runs the same
+check as `merge-base compare` on every pull request. A removal you intend goes
+into `tools/mergebasecompare/intended-removals.txt` with its reason, in the
+same change; see `tools/mergebasecompare/README.md`.
+
+Select by behavior. Go tests cover CLI output, caching, Git and the maintained
+Rust engine as well as explicit Go rollback. For a language change, include
+the affected fixtures and a control from another language. Review golden
+changes and rerun without `-update`. For a new expensive test, document the
+regression it catches and why a smaller fixture or lower-level assertion would
+miss it. Keep subprocess checks for crashes and real Git checks for repository
+behavior. See the [engine guide](docs/rust-engine.md#build-and-verify).
+
+For direct Go test commands on Unix, first run `mise run build:rust` and
+`export ENTIRE_GRAPH_RUST_BINARY="$PWD/standalone-graph"`. On Windows,
+use the absolute path with the `.exe` suffix.
+
+Contract rules that must not break: schema `1.x` is frozen and additive-only (`docs/adr/0001-ga-schema-contract.md`); the provider is **no-egress** (never add remote fetches, hosted API calls, telemetry, or runtime grammar downloads); `compound-v1` symbol IDs must stay stable across ordinary edits, and any parser change that RE-KEYS existing symbols, or otherwise changes what the engine emits for a language, must bump an identity revision in the same commit (see *Which identity revision to bump* below) — the record and search caches are keyed on the git tree of the source, which a parser edit does not change, so without the bump upgraded users keep being served the old symbols from a stale cache and the fix is invisible; unsupported/unparseable files must surface as machine-readable partial failures, never silent drops. The maintained parser and relation engine lives in `rust/graph-core`. The Go engine is frozen for explicit rollback. Go host logic lives under `internal/` (`sem` = graph/search, `cli` = hand-rolled dispatch, `gitutil` = git subprocess); `cmd/entire-graph/main.go` is a thin entry point. The plugin manifest (`entire-plugin.yml`) registers the subcommand `graph`, so users type `entire graph ...`. This project was **previously named `entire-sem`** — do not reintroduce the old name. **Entire Brain** (`entire-brain`) is the separate downstream consumer of this provider's NDJSON — not an old name for this project.
+
+### Which identity revision to bump
+
+Each language has its own identity revision, one small file per language
+under `internal/identity/revisions/languages/`, and
+`internal/identity/revisions/core` holds the core revision. The Go host embeds
+these files and the Rust engine reads them when it is built; never copy a
+value into code. A bump is one edit to one file, raising its counter by one:
+
+- A change in one language's extractor bumps that language's revision.
+- A change in shared reading or resolution code bumps core: identifier
+  reading, encodings, language routing, inventory-only records, resolution
+  used by several languages, the symbol id scheme. A language without a file
+  of its own is covered by core.
+- When in doubt, bump every affected language.
+
+Two branches that bump the same language edit the same line of the same file,
+so they conflict on merge; resolve it by raising the counter past both.
+
+A file whose extraction runs another language's extractor (a component's
+script block read as TypeScript, a Razor view's code read as C#) is keyed by
+that language's revision too, through `keyEmbeddedLanguages` in
+`internal/sem/identity_keys.go`. A change that makes one language's files go
+through another extractor adds the pair there in the same commit.
+
+A language that gains a semantic extractor gets its own file (named by
+`identity.Slug`, starting at `revision: 1`). `identity_revision` itself is
+derived from all these values; never edit it. A language bump discards the
+cached extractions of that language and the whole-repository caches of trees
+that hold it; a core bump discards every cache. Record why in the commit and
+the changelog fragment; `internal/identity/history.md` keeps the notes from
+before the split.
+
+The rule that makes this hold between releases: **a released engine's output
+for a language may change only together with that language's revision or the
+core revision; development builds are isolated by their binary.** A release
+keys its caches on the engine's name (`rust` or `go`), not on the companion's
+bytes, so a Rust change that alters any language's output without a bump
+would be served stale caches by users who upgrade. That cost is accepted:
+with the binary in release keys, every release would discard every cache and
+a bump of one language could not keep the others' caches. So every change
+that alters what the engine emits for a language bumps a revision, whether
+or not it re-keys symbols; the merge-base comparison on every pull request
+lists each corpus record a change adds, removes or alters, which is where a
+missing bump shows. A development build (version `dev`, `v0.0.0-ci`, or a
+`git describe` result away from a tag), a nightly, and any
+`ENTIRE_GRAPH_RUST_BINARY` companion also key on the binary's SHA-256, so
+only releases depend on the rule. The rule is stated in code at
+`writeCacheEngine` in `internal/sem/cache_key.go`; `mise run
+test:release-scoping` proves it with real release builds.
+
+For C++ member functions declared without a body, the ID includes a hash of
+the emitted `signature` even for a lone declaration. Inserting or reordering
+distinct overloads preserves existing IDs. Changing the emitted `signature`
+changes that declaration’s ID.
+
+### Changelog entries
+
+Do not edit `CHANGELOG.md`. A user-visible change adds one file,
+`changelog.d/<section>/<name>.md`, where `<section>` is `removed`, `added`,
+`changed`, `deprecated`, `fixed`, `security` or `documentation` and `<name>`
+starts with the trail or pull request number. The file holds the entry text
+without the leading `- `, wrapped as it should appear. `python3
+scripts/changelog.py check` validates it. A change users cannot see instead
+puts a line `Changelog: none` in the pull request description. The
+`changelog` check enforces both; `mise run changelog:release <version>`
+assembles the fragments at a release. Details are in
+[`changelog.d/README.md`](changelog.d/README.md).
+
+### Analyze every PR locally with Graph
+
+**Run and analyze a local Graph semantic diff for every PR review**, even
+when hosted Semantic Diff succeeds. Fetch the current target and PR commits.
+Compare their merge base with the exact PR head. Repeat after either ref moves.
+
+For open, same-repository PRs, use a trusted copy of the helper with Python 3,
+authenticated `gh` and the Graph plugin. Set `PR` to the GitHub PR number.
+
+- Review the published head with `python3 scripts/graph-evidence.py "$PR"`.
+- Before pushing, commit first and run
+  `python3 scripts/graph-evidence.py "$PR" --before-push`. Confirm the
+  reported head is the commit you intend to push. Verify the published head
+  again after the push.
+
+For other PRs, run `entire graph diff --repo . --base "$MERGE_BASE" --head "$HEAD_SHA" --json`
+with the resolved commit IDs. Use trusted tooling throughout. If the installed
+plugin lags the repository's parser, repeat the comparison with a local build
+from trusted `main`. Never build an untrusted PR to obtain the reviewer.
+
+Check the reported revisions. Inspect changed entities, signatures, moves,
+renames, dependent counts and their evidence. Trace consequential changes
+with Graph and verify them against source and tests. Compare the file list
+with Git, inspect warnings, and review unsupported or missing files directly.
+Summarize the semantic impact and any failures or coverage gaps for the user.
+Zero parsed entities alone cannot establish that nothing changed.
+
+Keep the Graph report local. **Never put Graph evidence in a trail description,
+even temporarily.** Do not post it as a comment or finding to feed an agent.
+Hosted Semantic Diff runs independently as one of eight ready-only project
+agents. Check its rationale for the current commit and distinguish Git-only
+results from local Graph analysis. Do not enable file runners.
+~~~~
+
+Updated limits: eight workers total, four concurrent heavy commands globally via unchanged heavy.sh interface. No timing claims during concurrent work. Never run concurrent writers to same build directory. No extra workers without slot reservation by orchestrator.
+Four-slot lock verified. Any authorized isolated timings require GRAPH_HEAVY_EXCLUSIVE=1 via heavy.sh plus explicit quiet window. No timings otherwise.
+Compatible source overlap allowed through approval by user. Language restrictions unchanged. No approvals. No merging PRs.
+Time matters. Settle current scope only. Use the verified shared baseline, reuse valid exact-input results, batch checks, avoid repeated audits or duplicate full-suite runs, and finish promptly. Do every required check. Do not keep repeating expensive checks for unrelated upstream changes. Reconfirm current main and overlaps before push. Report remaining gates concisely.
+Latest user mandate, ship minimum two trails/hour, aim four. Keep all human approvals, CI, automated review, findings and merge gates. Focus on the seven. For local pre-push checks run Rust suite when engine changes and affected fixture checks when graph output can change. Preserve repository requirements. Scope other local tests and paired snapshots to affected fixtures, use existing exact-head evidence, CI owns full platform coverage. One heavy request at a time per worker, no extra sweeps. Independent review is bounded to acceptance criteria and open findings using focused independent examples. Confirm only fix commits after first review. Prioritize immediate readiness activation on green CI before local work. No extended exploratory audits. If a verified, independently diagnosed flaky CI failure occurs, allow a single documented targeted retry of that failed job only, never hide a genuine regression.
+Latest user rule, per change: resolve ALL findings before checking conflicts with main. Check Entire findings --freshness any first. Until verified zero open findings, do not query mergeability or conflict status, run a trial merge, sync, rebase or merge main. If finding state is unavailable, defer conflict work. Fix all current issues, verify, reply and resolve with evidence. Never close a disputed item without grounds. If publication is needed to resolve findings, push the verified fixes first, then finish resolutions. Recheck zero on the current head before any conflict work. Baseline verification, required semantic comparisons, PR overlap checks, CI and agent monitoring remain distinct. Never delay finding fixes for conflict work. Only authorized sync workers may sync once clear.
+No local broad Go or race suites, golden sweeps or duplicate corpus sweeps. Select Go tests by affected behavior and literal names, paired snapshots only for affected fixtures. Preserve required Rust checks and affected fixture checks only. Reuse verified results. Report exact test scope and duration.
+User override for all jobs. No LOCAL race test of any kind without explicit user approval for that test. Includes targeted tests, guard, wrappers, flags, and scripts. CI is explicitly exempt. Normal pushes and required CI proceed under existing rules. Inspect task definitions before invoking wrappers. Never disable or bypass required checks. If blocked by a decision or approval, finish other safe independent steps immediately, report the exact gate and scope and exit promptly to release the slot. Never wait on the user.
+Never require or run mise run check locally, including through wrappers or when a trail lists it under Done when. Omit that command from quoted command examples in worker briefs. Use hosted CI for full verification. Keep targeted local checks and all existing approval gates.
+Latest binding user instruction for every job, including helpers. Only affected fixtures locally. NO repository-wide fixture comparisons, merge-base corpus runs, golden sweeps or broad fixture suites, even through wrappers. CI owns repository-wide comparisons. No local exception without prior explicit user approval. This overrides conflicting brief text and quoted local check examples. Do not resume interrupted comparisons or wait for them. No local race tests without prior explicit approval. Reuse existing verified results on unchanged inputs. Run only missing required targeted checks and non-fixture engine checks as applicable. Keep graph diff/risk scoped to changed entities and affected fixture checks. Push completed fixes promptly once targeted evidence and pre-push gates are satisfied. Record full-corpus verification as deferred to CI, never claim a pass.

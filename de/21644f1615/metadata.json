@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "de21644f1615",
   "strategy": "manual-commit",
-  "branch": "graph/3619-ocaml-rec-siblings",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "changelog.d/fixed/3619-ocaml-module-siblings.md",
     "docs/language-support.md",
@@ -23,24 +22,31 @@
       "compact_transcript": "/de/21644f1615/0/transcript.jsonl",
       "content_hash": "/de/21644f1615/0/content_hash.txt",
       "prompt": "/de/21644f1615/0/prompt.txt"
+    },
+    {
+      "metadata": "/de/21644f1615/1/metadata.json",
+      "transcript": "/de/21644f1615/1/full.jsonl",
+      "compact_transcript": "/de/21644f1615/1/transcript.jsonl",
+      "content_hash": "/de/21644f1615/1/content_hash.txt",
+      "prompt": "/de/21644f1615/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 195682,
+    "input_tokens": 314205,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 9932348,
-    "output_tokens": 24957,
-    "api_call_count": 80
+    "cache_read_tokens": 13442740,
+    "output_tokens": 33144,
+    "api_call_count": 125
   },
   "redaction": {
-    "replacements": 18,
+    "replacements": 66,
     "layers": {
-      "betterleaks": 50,
+      "betterleaks": 98,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 1,
-      "credentialed_uri": 12,
-      "entropy": 3,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 38,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -48,5 +54,6 @@
   },
   "written_by_commits": [
     "88791ab39ecb5f688a59e44fadeacbe4feb709e8"
-  ]
+  ],
+  "has_review": true
 }

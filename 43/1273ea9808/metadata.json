@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "431273ea9808",
+  "strategy": "manual-commit",
+  "branch": "graph/3640-ruby-self-class-method",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/languages/ruby"
+  ],
+  "sessions": [
+    {
+      "metadata": "/43/1273ea9808/0/metadata.json",
+      "transcript": "/43/1273ea9808/0/full.jsonl",
+      "compact_transcript": "/43/1273ea9808/0/transcript.jsonl",
+      "content_hash": "/43/1273ea9808/0/content_hash.txt",
+      "prompt": "/43/1273ea9808/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 14,
+    "cache_creation_tokens": 9125,
+    "cache_read_tokens": 1723257,
+    "output_tokens": 4879,
+    "api_call_count": 7,
+    "subagent_tokens": {
+      "input_tokens": 12,
+      "cache_creation_tokens": 31934,
+      "cache_read_tokens": 176912,
+      "output_tokens": 56,
+      "api_call_count": 6
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "36cbe306b537af630504143ca1a576348ee90731"
+  ]
+}

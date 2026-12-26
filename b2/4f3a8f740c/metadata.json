@@ -1,0 +1,37 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "b24f3a8f740c",
+  "strategy": "manual-commit",
+  "branch": "graph/3638-ts-const-alias",
+  "checkpoints_count": 10,
+  "files_touched": [
+    "internal/corpus/corpus_test.go",
+    "internal/corpus/testdata/calls.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/b2/4f3a8f740c/0/metadata.json",
+      "transcript": "/b2/4f3a8f740c/0/full.jsonl",
+      "compact_transcript": "/b2/4f3a8f740c/0/transcript.jsonl",
+      "content_hash": "/b2/4f3a8f740c/0/content_hash.txt",
+      "prompt": "/b2/4f3a8f740c/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "fdaa0e1969c886ba954e9011e300cc48f00718e8"
+  ]
+}

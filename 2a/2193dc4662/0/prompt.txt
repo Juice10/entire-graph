@@ -1,0 +1,25 @@
+# Sync worker — trail #3644, pull request #593, branch `graph/3644-gdscript-typed-receivers`
+
+State your model in the first line of your output and in the report. You must be Claude Opus 5.5 (`claude-opus-5-5`); if you are any other model, say so and stop.
+
+**The owner has approved this trail** on head `0e24a0db4`. Your one job is the sync with `main`, which the pull request conflicts with. Worktree: `/Users/thomi/Projects/entire-graph/.entire/worktrees/trail-475-graph-3644-gdscript-typed-receivers` (if it is not clean and at that head, stop and report). Never work in the primary checkout. Take command usage from `entire agent-help trail` and `--help`; project `gh/entireio`.
+
+## Steps, and nothing else
+1. `git fetch origin`. Revert the GDScript identity revision bump (the last commit).
+2. Merge `origin/main` once (a merge commit; never rebase, never force-push). Resolve conflicts by keeping both sides: in list files (`calls.txt`, `intended-removals.txt`, the generated unwrap allow-list via `python3 scripts/unwrap-allowlist.py update`) keep every entry of both; in code keep `main`'s changes and this branch's changes. If a code conflict is not mechanical, stop and report it; do not redesign.
+3. Set the corpus fixture count in `internal/corpus/corpus_test.go` to the number the inventory test names. **Always run that test** (`/Users/thomi/.cache/graph-orch/heavy.sh go test ./internal/corpus -run '^TestCorpusInventory$'`): the line can merge cleanly and still be wrong.
+4. Re-apply the GDScript revision bump as the last commit, alone.
+5. Push once. Tell nothing to anyone; do not merge the pull request, do not approve, no `--force`, no `--yes`.
+
+**No other local checks**: no builds beyond what the inventory test needs, no other tests, no race test, no `mise run check`, no comparison runs. CI is the test.
+
+## After the push
+- Confirm the full CI run started (`gh pr checks 593`) and wait for it to finish. A failure: read the log; if it is caused by the merge, fix it in one more push; otherwise report it.
+- **Agents: this is the important part.** The previous worker reported that the review agents never ran on `0e24a0db4` because the head conflicted. On your pushed head, read each of the eight agents' runs from the agent run list for this trail (not only the gate summary): Code review, Confidence Eval (Graph), Drift Eval (Graph), Risk Eval (Graph), Security review, Security Review (Graph), Slop, Trail Review (Graph). For each: did a run exist on **your head's commit**, its status, its finding count. If any did not run on your head, run `entire trail rerun-review 3644 --project gh/entireio` once and wait. If an agent posts a finding, do **not** fix it: report it verbatim (id, severity, text) and stop.
+- Attach your own session to the trail (`entire session attach`; `--force` only for your own session).
+
+## Limits
+Describe behaviour only: nothing you write or run names any outside product or project. No secrets printed or passed on a command line. Nothing outside your worktree and `~/.cache/graph-orch/`. Do not change the trail's title or intent.
+
+## Report (final message)
+Model, session id, old head, new head, what conflicted and how each was resolved, fixture count set, inventory test result, CI result on the new head, a table of the eight agents (ran on this head: yes/no, status, findings), open findings and threads, approvals gate state, anything a person must decide.

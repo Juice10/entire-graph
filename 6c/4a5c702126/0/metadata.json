@@ -1,0 +1,79 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "6c4a5c702126",
+  "session_id": "01a2b2c5-41a0-74b0-8f26-b5c7699933ac",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T15:58:09.693638Z",
+  "branch": "codex/3679-python-reexports",
+  "checkpoints_count": 2,
+  "save_step_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3679-python-reexports.md",
+    "internal/corpus/testdata/corpus/case-0022.golden",
+    "internal/corpus/testdata/corpus/case-0115.golden",
+    "internal/corpus/testdata/corpus/case-0390.golden",
+    "internal/corpus/testdata/corpus/case-0392.golden",
+    "internal/corpus/testdata/corpus/case-0397.golden",
+    "internal/corpus/testdata/corpus/case-0449.golden",
+    "internal/corpus/testdata/corpus/case-0648.golden",
+    "internal/corpus/testdata/corpus/case-0728.golden",
+    "internal/corpus/testdata/corpus/case-0796.golden",
+    "internal/corpus/testdata/corpus/case-1015.golden",
+    "internal/corpus/testdata/corpus/case-1359.golden",
+    "internal/corpus/testdata/corpus/case-1365.golden",
+    "internal/corpus/testdata/corpus/case-1374.golden",
+    "internal/corpus/testdata/corpus/case-1511.golden",
+    "internal/corpus/testdata/corpus/case-1584.golden",
+    "internal/corpus/testdata/corpus/case-1626.golden",
+    "internal/corpus/testdata/corpus/case-1637.golden",
+    "internal/identity/revisions/languages/python",
+    "internal/sem/analyze_test.go",
+    "internal/sem/provider_test.go",
+    "rust/graph-core/src/edges/full_calls.rs",
+    "rust/graph-core/src/edges/full_calls/python_calls.rs",
+    "rust/graph-core/src/edges/full_calls/receivers.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared.rs",
+    "rust/graph-core/src/edges/members.rs",
+    "rust/graph-core/src/edges/modules.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/python_scopes.rs",
+    "rust/graph-core/src/syntax/secondary.rs",
+    "tools/mergebasecompare/intended-removals.txt"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "1d84c98ed6d4",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 178486,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 21089495,
+    "output_tokens": 29525,
+    "api_call_count": 192
+  },
+  "session_token_usage": {
+    "input_tokens": 178486,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 21089495,
+    "output_tokens": 29525,
+    "api_call_count": 192
+  },
+  "redaction": {
+    "replacements": 232,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 219,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}

@@ -1,0 +1,9 @@
+Pull main. Is the worktree clean otherwise?
+
+---
+
+Implement trail 3679
+
+---
+
+Commit and push, link to trail 3679, mark ready and address all findings until clean.

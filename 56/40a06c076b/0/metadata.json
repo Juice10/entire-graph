@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "5640a06c076b",
+  "session_id": "01a2b369-2796-7f01-a165-2be207e56247",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T17:43:42.622008Z",
+  "branch": "graph/3584-objective-cpp",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "rust/graph-core/src/edges/full_calls/objc/objcpp.rs",
+    "rust/graph-core/src/syntax/c_family/objcpp.rs",
+    "rust/graph-core/src/syntax/c_family/objcpp/native.rs",
+    "rust/graph-core/src/syntax/c_family/objcpp/tests.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 171550,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6851905,
+    "output_tokens": 20972,
+    "api_call_count": 64
+  },
+  "session_token_usage": {
+    "input_tokens": 171550,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6851905,
+    "output_tokens": 20972,
+    "api_call_count": 64
+  },
+  "redaction": {
+    "replacements": 24,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 11,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "de21644f1615",
+  "strategy": "manual-commit",
+  "branch": "graph/3619-ocaml-rec-siblings",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3619-ocaml-module-siblings.md",
+    "docs/language-support.md",
+    "internal/corpus/corpus_test.go",
+    "internal/corpus/testdata/calls.txt",
+    "internal/identity/revisions/languages/ocaml",
+    "rust/graph-core/src/edges/ocaml.rs",
+    "rust/graph-core/src/edges/ocaml_tests.rs",
+    "rust/graph-core/src/syntax/call_sites/ocaml.rs",
+    "rust/graph-core/src/syntax/extra.rs",
+    "rust/graph-core/src/syntax/ocaml_modules.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/de/21644f1615/0/metadata.json",
+      "transcript": "/de/21644f1615/0/full.jsonl",
+      "compact_transcript": "/de/21644f1615/0/transcript.jsonl",
+      "content_hash": "/de/21644f1615/0/content_hash.txt",
+      "prompt": "/de/21644f1615/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 195682,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 9932348,
+    "output_tokens": 24957,
+    "api_call_count": 80
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "88791ab39ecb5f688a59e44fadeacbe4feb709e8"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "b030ae676408",
+  "strategy": "manual-commit",
+  "branch": "graph/3635-zig-nested-type-lookup",
+  "checkpoints_count": 3,
+  "files_touched": null,
+  "sessions": [
+    {
+      "metadata": "/b0/30ae676408/0/metadata.json",
+      "transcript": "/b0/30ae676408/0/full.jsonl",
+      "compact_transcript": "/b0/30ae676408/0/transcript.jsonl",
+      "content_hash": "/b0/30ae676408/0/content_hash.txt",
+      "prompt": "/b0/30ae676408/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 103,
+    "cache_creation_tokens": 72653,
+    "cache_read_tokens": 4207839,
+    "output_tokens": 20724,
+    "api_call_count": 51,
+    "subagent_tokens": {
+      "input_tokens": 5,
+      "cache_creation_tokens": 47045,
+      "cache_read_tokens": 58413,
+      "output_tokens": 378,
+      "api_call_count": 3
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

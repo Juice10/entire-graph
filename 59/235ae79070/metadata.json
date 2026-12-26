@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "59235ae79070",
   "strategy": "manual-commit",
-  "branch": "graph/3485-host-ownership",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "action/comment_test.py",
     "action/testdata/mock_github.py"
@@ -15,24 +14,31 @@
       "compact_transcript": "/59/235ae79070/0/transcript.jsonl",
       "content_hash": "/59/235ae79070/0/content_hash.txt",
       "prompt": "/59/235ae79070/0/prompt.txt"
+    },
+    {
+      "metadata": "/59/235ae79070/1/metadata.json",
+      "transcript": "/59/235ae79070/1/full.jsonl",
+      "compact_transcript": "/59/235ae79070/1/transcript.jsonl",
+      "content_hash": "/59/235ae79070/1/content_hash.txt",
+      "prompt": "/59/235ae79070/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 108672,
+    "input_tokens": 232574,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 3321456,
-    "output_tokens": 9052,
-    "api_call_count": 44
+    "cache_read_tokens": 5674733,
+    "output_tokens": 21304,
+    "api_call_count": 74
   },
   "redaction": {
-    "replacements": 22,
+    "replacements": 81,
     "layers": {
-      "betterleaks": 48,
+      "betterleaks": 96,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 3,
-      "credentialed_uri": 12,
-      "entropy": 7,
+      "credential_value": 4,
+      "credentialed_uri": 24,
+      "entropy": 53,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -40,5 +46,6 @@
   },
   "written_by_commits": [
     "061ba60fe0583e6faa3a5dbbed3c75e545fe2d7d"
-  ]
+  ],
+  "has_review": true
 }

@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "af2725f48f56",
+  "strategy": "manual-commit",
+  "branch": "graph/3489-path-scope",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/commands.md",
+    "internal/cli/argnorm.go",
+    "internal/cli/directory_scope.go",
+    "internal/cli/directory_scope_test.go",
+    "internal/cli/neighbors.go",
+    "internal/sem/directory_scope.go",
+    "internal/sem/rust_provider.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/af/2725f48f56/0/metadata.json",
+      "transcript": "/af/2725f48f56/0/full.jsonl",
+      "compact_transcript": "/af/2725f48f56/0/transcript.jsonl",
+      "content_hash": "/af/2725f48f56/0/content_hash.txt",
+      "prompt": "/af/2725f48f56/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 158556,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 5587831,
+    "output_tokens": 16377,
+    "api_call_count": 57
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "d136c02dba6c68f6a36a43b38d22695a35292413"
+  ]
+}

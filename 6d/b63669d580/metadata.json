@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "6db63669d580",
+  "strategy": "manual-commit",
+  "branch": "graph/3465-reuse-index",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/operations.md",
+    "scripts/benchmark-warm-index.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/6d/b63669d580/0/metadata.json",
+      "transcript": "/6d/b63669d580/0/full.jsonl",
+      "compact_transcript": "/6d/b63669d580/0/transcript.jsonl",
+      "content_hash": "/6d/b63669d580/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 59868,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 13091044,
+    "output_tokens": 26590,
+    "api_call_count": 67
+  },
+  "redaction": {
+    "replacements": 68,
+    "layers": {
+      "betterleaks": 146,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 27,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "1c9111ebd4227ab3f5e5fbdc90bd218e88cc3216"
+  ]
+}

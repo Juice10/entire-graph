@@ -1,0 +1,56 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "7a2d32b2a3e7",
+  "strategy": "manual-commit",
+  "branch": "graph/3680-ready-ci",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/merge-conflict-script.yml",
+    ".github/workflows/merge-conflict.yml",
+    ".github/workflows/ready-conflicts.yml",
+    ".github/workflows/test.yml",
+    "AGENTS.md",
+    "SECURITY.md",
+    "changelog.d/added/3655-merge-base-compare.md",
+    "changelog.d/changed/3680-ready-ci.md",
+    "docs/rust-engine.md",
+    "scripts/merge-conflict-check.py",
+    "scripts/ready-conflicts-test.py",
+    "tools/ci-bench/windows-production/README.md",
+    "tools/ci-bench/windows-production/tests/test_workflow_contract.py",
+    "tools/mergebasecompare/README.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/7a/2d32b2a3e7/0/metadata.json",
+      "transcript": "/7a/2d32b2a3e7/0/full.jsonl",
+      "compact_transcript": "/7a/2d32b2a3e7/0/transcript.jsonl",
+      "content_hash": "/7a/2d32b2a3e7/0/content_hash.txt",
+      "prompt": "/7a/2d32b2a3e7/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 173173,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 5072378,
+    "output_tokens": 23679,
+    "api_call_count": 49
+  },
+  "redaction": {
+    "replacements": 36,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 29,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "44ecd9e7f0988648b6cfaec8360fda8b33163a3d"
+  ]
+}

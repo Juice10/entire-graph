@@ -1,0 +1,38 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "6842f9871deb",
+  "strategy": "manual-commit",
+  "branch": "graph/3641-bash-script-dir-paths",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/language-support.md",
+    "rust/graph-core/src/edges/module_calls.rs",
+    "rust/graph-core/src/syntax/bash_scopes.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/68/42f9871deb/0/metadata.json",
+      "transcript": "/68/42f9871deb/0/full.jsonl",
+      "compact_transcript": "/68/42f9871deb/0/transcript.jsonl",
+      "content_hash": "/68/42f9871deb/0/content_hash.txt",
+      "prompt": "/68/42f9871deb/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "658e9c0be7fd49561c87575e619258bf5378d226"
+  ]
+}

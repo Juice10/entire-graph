@@ -1,0 +1,36 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "c10bb6fbff87",
+  "strategy": "manual-commit",
+  "branch": "graph/3640-ruby-self-class-method",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/languages/ruby"
+  ],
+  "sessions": [
+    {
+      "metadata": "/c1/0bb6fbff87/0/metadata.json",
+      "transcript": "/c1/0bb6fbff87/0/full.jsonl",
+      "compact_transcript": "/c1/0bb6fbff87/0/transcript.jsonl",
+      "content_hash": "/c1/0bb6fbff87/0/content_hash.txt",
+      "prompt": "/c1/0bb6fbff87/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 16,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "57c95231a1be3cac85352d48425ac1087056033c"
+  ]
+}

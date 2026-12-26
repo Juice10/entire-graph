@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "07c651655bb9",
+  "session_id": "83e78adc-7f71-43b0-913e-47901b9e7382",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T23:23:47.10777Z",
+  "branch": "fix/3687-go-routes-rust",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "rust/graph-core/src/routes/go.rs"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon-high",
+  "turn_id": "af07ba593df4",
+  "previous_checkpoint_id": "137be93a7b51",
+  "checkpoint_transcript_start": 1106,
+  "transcript_lines_at_start": 1106,
+  "token_usage": {
+    "input_tokens": 36707,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 2992410,
+    "output_tokens": 4837,
+    "api_call_count": 14
+  },
+  "session_token_usage": {
+    "input_tokens": 3850753,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 99998687,
+    "output_tokens": 575826,
+    "api_call_count": 427
+  },
+  "redaction": {
+    "replacements": 34,
+    "layers": {
+      "betterleaks": 1,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 33,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}

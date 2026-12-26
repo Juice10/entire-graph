@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "ff0ea4db83db",
+  "strategy": "manual-commit",
+  "branch": "graph/3643-zig-typed-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "rust/graph-core/src/edges/full_calls/receivers/zig.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ff/0ea4db83db/0/metadata.json",
+      "transcript": "/ff/0ea4db83db/0/full.jsonl",
+      "compact_transcript": "/ff/0ea4db83db/0/transcript.jsonl",
+      "content_hash": "/ff/0ea4db83db/0/content_hash.txt",
+      "prompt": "/ff/0ea4db83db/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 50,
+    "cache_creation_tokens": 27845,
+    "cache_read_tokens": 3392970,
+    "output_tokens": 9711,
+    "api_call_count": 24,
+    "subagent_tokens": {
+      "input_tokens": 18,
+      "cache_creation_tokens": 56867,
+      "cache_read_tokens": 365502,
+      "output_tokens": 1311,
+      "api_call_count": 9
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "bb23a0666ee3f1dd62b12d15684a67bfccb686bd"
+  ]
+}

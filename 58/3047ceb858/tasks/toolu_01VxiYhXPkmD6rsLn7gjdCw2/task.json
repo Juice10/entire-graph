@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01VxiYhXPkmD6rsLn7gjdCw2",
+  "agent_id": "a1795d5060ffacf4f",
+  "subagent_type": "general-purpose",
+  "task_description": "Cold review of trail 3643 diff",
+  "token_usage": {
+    "input_tokens": 27,
+    "cache_creation_tokens": 91850,
+    "cache_read_tokens": 793570,
+    "output_tokens": 11850,
+    "api_call_count": 14
+  },
+  "started_at": "2026-12-26T11:35:12.621071-08:00",
+  "completed_at": "2026-12-26T11:39:13.165634-08:00"
+}

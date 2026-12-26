@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "9aee4498f147",
+  "strategy": "manual-commit",
+  "branch": "graph/3584-objective-cpp",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "rust/graph-core/src/syntax/c_family/objcpp/native.rs",
+    "rust/graph-core/src/syntax/c_family/objcpp/tests.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/9a/ee4498f147/0/metadata.json",
+      "transcript": "/9a/ee4498f147/0/full.jsonl",
+      "compact_transcript": "/9a/ee4498f147/0/transcript.jsonl",
+      "content_hash": "/9a/ee4498f147/0/content_hash.txt",
+      "prompt": "/9a/ee4498f147/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 188765,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 21182490,
+    "output_tokens": 44810,
+    "api_call_count": 184
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "792e6e87edced56c65098baa96f480c26014b99e"
+  ]
+}

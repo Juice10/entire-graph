@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "2bf6f5480b59",
+  "strategy": "manual-commit",
+  "branch": "codex/3683-risk-repo-root",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/cli/range_repo_scope_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/2b/f6f5480b59/0/metadata.json",
+      "transcript": "/2b/f6f5480b59/0/full.jsonl",
+      "content_hash": "/2b/f6f5480b59/0/content_hash.txt",
+      "prompt": "/2b/f6f5480b59/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 222391,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 9918608,
+    "output_tokens": 22611,
+    "api_call_count": 24
+  },
+  "redaction": {
+    "replacements": 3,
+    "layers": {
+      "betterleaks": 1,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "fd3f27bbf0b60d74e8eef77e4e4dff3f50a42bfa"
+  ]
+}

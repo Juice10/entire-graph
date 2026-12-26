@@ -1,0 +1,5 @@
+I see a commit, but not session log. Where is it?
+
+---
+
+Yes. Also, I see CI running even though you did not mark the trail as Ready for Review. How is that even possible?

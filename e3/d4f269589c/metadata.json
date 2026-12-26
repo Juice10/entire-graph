@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "e3d4f269589c",
+  "strategy": "manual-commit",
+  "branch": "graph/3676-scala-constructs",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/testdata/corpus/case-1087.calls",
+    "rust/graph-core/src/edges.rs",
+    "tools/mergebasecompare/intended-removals/3676-scala-class-constructs.txt",
+    "tools/mergebasecompare/intended-removals/3684-before-fragments.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/e3/d4f269589c/0/metadata.json",
+      "transcript": "/e3/d4f269589c/0/full.jsonl",
+      "compact_transcript": "/e3/d4f269589c/0/transcript.jsonl",
+      "content_hash": "/e3/d4f269589c/0/content_hash.txt",
+      "prompt": "/e3/d4f269589c/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 120235,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 5416120,
+    "output_tokens": 17230,
+    "api_call_count": 72
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 5,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "ae9eeca137d87be0f1237a66b131ac90709daa7d"
+  ]
+}

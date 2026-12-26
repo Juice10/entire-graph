@@ -1,0 +1,64 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "ba850f372d00",
+  "session_id": "01a2b297-a2f6-7382-8859-461234deb3cf",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T14:19:24.729827Z",
+  "branch": "graph/3489-path-scope",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3489-path-scope.md",
+    "docs/commands.md",
+    "docs/search.md",
+    "internal/cli/directory_scope.go",
+    "internal/cli/directory_scope_test.go",
+    "internal/cli/health.go",
+    "internal/cli/help.go",
+    "internal/cli/lookup_snapshot.go",
+    "internal/cli/neighbors.go",
+    "internal/cli/next_steps.go",
+    "internal/cli/search.go",
+    "internal/cli/testdata/path-scope/api-old/legacy.py",
+    "internal/cli/testdata/path-scope/api/flowers.py",
+    "internal/cli/testdata/path-scope/api/worker/nest.py",
+    "internal/cli/testdata/path-scope/shared.py",
+    "internal/sem/directory_scope.go",
+    "internal/sem/directory_scope_test.go",
+    "internal/sem/search.go",
+    "internal/sem/search_literals.go",
+    "internal/sem/search_needle.go",
+    "internal/sem/skipped_paths.go"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 389831,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 23921557,
+    "output_tokens": 60029,
+    "api_call_count": 196
+  },
+  "session_token_usage": {
+    "input_tokens": 389831,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 23921557,
+    "output_tokens": 60029,
+    "api_call_count": 196
+  },
+  "redaction": {
+    "replacements": 34,
+    "layers": {
+      "betterleaks": 98,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 6,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

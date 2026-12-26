@@ -2,7 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "0c0a4e829fc7",
   "strategy": "manual-commit",
-  "checkpoints_count": 2,
+  "checkpoints_count": 3,
   "files_touched": [
     "changelog.d/fixed/3500-java-receivers.md",
     "docs/language-support.md",
@@ -24,24 +24,31 @@
       "compact_transcript": "/0c/0a4e829fc7/1/transcript.jsonl",
       "content_hash": "/0c/0a4e829fc7/1/content_hash.txt",
       "prompt": "/0c/0a4e829fc7/1/prompt.txt"
+    },
+    {
+      "metadata": "/0c/0a4e829fc7/2/metadata.json",
+      "transcript": "/0c/0a4e829fc7/2/full.jsonl",
+      "compact_transcript": "/0c/0a4e829fc7/2/transcript.jsonl",
+      "content_hash": "/0c/0a4e829fc7/2/content_hash.txt",
+      "prompt": "/0c/0a4e829fc7/2/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 403835,
+    "input_tokens": 469985,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 31594373,
-    "output_tokens": 90687,
-    "api_call_count": 183
+    "cache_read_tokens": 32016207,
+    "output_tokens": 93332,
+    "api_call_count": 193
   },
   "redaction": {
-    "replacements": 173,
+    "replacements": 193,
     "layers": {
-      "betterleaks": 144,
+      "betterleaks": 192,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 3,
-      "credentialed_uri": 36,
-      "entropy": 134,
+      "credential_value": 4,
+      "credentialed_uri": 48,
+      "entropy": 141,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0

@@ -1,0 +1,1 @@
+Fix all four in parallel, get the Trails clean and merge them when green.

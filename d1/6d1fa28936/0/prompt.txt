@@ -1,0 +1,24 @@
+# Sync worker — trail #3684, pull request #611, branch `graph/3684-fixture-merge-safe`
+
+State your model in the first line of your output and in the report. You must be Claude Opus 5.5 (`claude-opus-5-5`); if you are any other model, say so and stop.
+
+**The owner has approved this trail** on head `40e48949e`. Your one job is the sync with `main`, which the pull request conflicts with. Worktree: `/Users/thomi/Projects/entire-graph/.entire/worktrees/trail-493-graph-3684-fixture-merge-safe` (if it is not clean and at that head, stop and report). Never work in the primary checkout. Take command usage from `entire agent-help trail` and `--help`; project `gh/entireio`.
+
+This branch removes the stored fixture total from `internal/corpus/corpus_test.go`, replaces `internal/corpus/testdata/calls.txt` by one `NAME.calls` file beside each fixture, replaces `tools/mergebasecompare/intended-removals.txt` by the directory `tools/mergebasecompare/intended-removals/`, and drops the stored total from `rust/graph-core/unwrap-allowlist.txt`. `main` has since merged changes that still edited the old files.
+
+## Steps, and nothing else
+1. `git fetch origin`. Merge `origin/main` once (a merge commit; never rebase, never force-push).
+2. Resolve: in `corpus_test.go` keep this branch's form (no stored total) plus any unrelated change of `main`. Every block `main` added to `calls.txt` since this branch's base moves into the `NAME.calls` file beside its fixture, in this branch's format, and `calls.txt` stays deleted. Every line `main` added to `intended-removals.txt` moves into a file in `intended-removals/` (one file named for the trail it came from, or one `3684-…` file for all of them), and the old file stays deleted. Regenerate the unwrap allow-list with `python3 scripts/unwrap-allowlist.py update`. Nothing of `main`'s content may be lost: list in the report every block and line you moved and where it went.
+3. Run through the lock (`/Users/thomi/.cache/graph-orch/heavy.sh`): `go test ./internal/corpus -run '^TestCorpusInventory'`, the call-expectation tests for exactly the fixtures whose blocks you moved, the comparison tool's unit tests (not `TestRealBuildAgainstItself`), and `python3 scripts/unwrap-allowlist.py check`. Nothing else: no race test, no `mise run check`, no comparison run, no Rust suite.
+4. Push once. Do not merge the pull request, do not approve, no `--force`, no `--yes`.
+
+## After the push
+- Confirm the full CI run started (`gh pr checks 611`) and wait for it to finish. This is the first full CI run of this change. A failure caused by this change or the merge: fix it in one more push and say what it was. A failure that `main` itself has (check the latest `test` run on `main`): name it, do not fix it here.
+- Read each of the eight agents' runs on your pushed commit from the agent run list (Code review, Confidence Eval (Graph), Drift Eval (Graph), Risk Eval (Graph), Security review, Security Review (Graph), Slop, Trail Review (Graph)) and list every open finding from **any** reviewer (`entire trail finding list 3684 --project gh/entireio`), including repository automation reviewers. If none ran on your commit, `entire trail rerun-review 3684 --project gh/entireio` once and wait. A finding: do not fix it; report it verbatim (id, reviewer, severity, text) and stop.
+- Attach your own session to the trail (`entire session attach`; `--force` only for your own session).
+
+## Limits
+Describe behaviour only: nothing you write or run names any outside product or project. No secrets printed or passed on a command line. Nothing outside your worktree and `~/.cache/graph-orch/`. Do not change the trail's title or intent.
+
+## Report (final message)
+Model, session id, old head, new head, what conflicted and how each was resolved, the moved blocks and lines, test results, CI result on the new head (job counts), a table of the eight agents (ran on this commit: yes/no, status, findings), open findings and threads from any reviewer, approvals gate state, anything a person must decide.

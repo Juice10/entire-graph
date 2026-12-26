@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "a2484508919b",
+  "strategy": "manual-commit",
+  "branch": "graph/3621-powershell-imports",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3621-powershell-imports.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/languages/powershell",
+    "rust/graph-core/src/edges/powershell.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/a2/484508919b/0/metadata.json",
+      "transcript": "/a2/484508919b/0/full.jsonl",
+      "compact_transcript": "/a2/484508919b/0/transcript.jsonl",
+      "content_hash": "/a2/484508919b/0/content_hash.txt",
+      "prompt": "/a2/484508919b/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 154978,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 4326990,
+    "output_tokens": 20221,
+    "api_call_count": 45
+  },
+  "redaction": {
+    "replacements": 26,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 13,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "8fcbe1f4dee5f09385089cd82b43a916c2c1300c"
+  ]
+}

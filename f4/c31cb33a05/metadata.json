@@ -1,0 +1,36 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "f4c31cb33a05",
+  "strategy": "manual-commit",
+  "branch": "graph/3641-bash-script-dir-paths",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/languages/bash"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f4/c31cb33a05/0/metadata.json",
+      "transcript": "/f4/c31cb33a05/0/full.jsonl",
+      "compact_transcript": "/f4/c31cb33a05/0/transcript.jsonl",
+      "content_hash": "/f4/c31cb33a05/0/content_hash.txt",
+      "prompt": "/f4/c31cb33a05/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "5a9325051f9d61d8a07a742a3246b843dfa93e08"
+  ]
+}

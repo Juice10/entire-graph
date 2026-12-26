@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "ba09176811ef",
+  "strategy": "manual-commit",
+  "branch": "graph/3491-import-cycles",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/corpus_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ba/09176811ef/0/metadata.json",
+      "transcript": "/ba/09176811ef/0/full.jsonl",
+      "compact_transcript": "/ba/09176811ef/0/transcript.jsonl",
+      "content_hash": "/ba/09176811ef/0/content_hash.txt",
+      "prompt": "/ba/09176811ef/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 116224,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 2824808,
+    "output_tokens": 10374,
+    "api_call_count": 38
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "3a5cb4e9b5216972016add3848b7ed8899edf82d"
+  ]
+}

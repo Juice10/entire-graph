@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "f7dbe57d47f0",
+  "strategy": "manual-commit",
+  "branch": "graph/3637-rust-same-expression-receiver",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/language-support.md",
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/cases/rust-same-expression-receiver.fixture",
+    "internal/corpus/testdata/cases/rust-same-expression-receiver.golden",
+    "rust/graph-core/src/edges/full_c.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared_tests.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/kotlin.rs",
+    "rust/graph-core/src/edges/full_calls/variables.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f7/dbe57d47f0/0/metadata.json",
+      "transcript": "/f7/dbe57d47f0/0/full.jsonl",
+      "compact_transcript": "/f7/dbe57d47f0/0/transcript.jsonl",
+      "content_hash": "/f7/dbe57d47f0/0/content_hash.txt",
+      "prompt": "/f7/dbe57d47f0/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "46b69c94f561ed752522304c85e0ad6a5cc9ec82"
+  ]
+}

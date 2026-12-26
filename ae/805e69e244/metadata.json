@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "ae805e69e244",
+  "strategy": "manual-commit",
+  "branch": "graph/3639-csharp-nested-static-call",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/language-support.md",
+    "rust/graph-core/src/edges/full_calls/receivers/csharp.rs",
+    "rust/graph-core/src/syntax/lexical.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ae/805e69e244/0/metadata.json",
+      "transcript": "/ae/805e69e244/0/full.jsonl",
+      "compact_transcript": "/ae/805e69e244/0/transcript.jsonl",
+      "content_hash": "/ae/805e69e244/0/content_hash.txt",
+      "prompt": "/ae/805e69e244/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 12007,
+    "cache_read_tokens": 2465982,
+    "output_tokens": 8336,
+    "api_call_count": 12
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "1ac59a4ac075918e448e6584fc70c07a489235be"
+  ]
+}

@@ -1,0 +1,99 @@
+<task-notification>
+<task-id>bh56861lk</task-id>
+<tool-use-id>toolu_017zEU4gY6KWudwhaG9N2Wss</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/2e18f2f3-79c2-4528-8d3b-d308a9e022c3/tasks/bh56861lk.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait until the cold check agent finishes" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>b13433v0k</task-id>
+<tool-use-id>toolu_013KgFMrPW1FoQv7hXZyHwzF</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/2e18f2f3-79c2-4528-8d3b-d308a9e022c3/tasks/b13433v0k.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for CI checks to finish" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>bpkt68baf</task-id>
+<tool-use-id>toolu_015k5NVBPbzCkSo9c47GwGZN</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/2e18f2f3-79c2-4528-8d3b-d308a9e022c3/tasks/bpkt68baf.output</output-file>
+<status>completed</status>
+<summary>Background command "Block until CI watcher writes output" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>bbv2vneek</task-id>
+<tool-use-id>toolu_0188cePVK8MGJqpsruoVnQpp</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/2e18f2f3-79c2-4528-8d3b-d308a9e022c3/tasks/bbv2vneek.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for CI on new head" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<cross-session-message from="uds:/tmp/cc-socks/12394.sock" from-session="local_05b0465d-d23b-4604-81f5-50d5e4e13456" from-name="Graph Orchestrator" from-mode="prompting">
+Rule change from the orchestrator that started you (owner's instruction; it replaces any sentence in your brief that lets you merge `main` early): do not merge or look at `origin/main` until your own branch is done on its own terms: every finding fixed and resolved, and every review agent and eval at zero findings on your head. Do not merge `main` because the corpus fixture count or anything else conflicts while a finding is still open or an agent is above zero. Merging `main` is one final step, taken once, only when findings and agents are at zero; if the pull request then conflicts (GitHub starts no test run on a conflicting head) or the count is wrong after a merge, merge once, set the count, push, and wait for CI and the agents on that head. If you have already merged `main` in this job, leave it and do not merge again until that final step. Everything else in your brief stands.
+</cross-session-message>
+
+---
+
+<cross-session-message from="uds:/tmp/cc-socks/12394.sock" from-session="local_05b0465d-d23b-4604-81f5-50d5e4e13456" from-name="Graph Orchestrator" from-mode="prompting">
+Rule from the orchestrator that started you (owner's instruction): never run a test under the race detector (`-race`, a race task or target) locally, and never start or rerun a CI job only to get one. Any race test needs the owner's explicit approval. If you believe one is needed, stop on that point and say so in your report. If one is running now, stop it.
+</cross-session-message>
+
+---
+
+<task-notification>
+<task-id>b3swx0ktp</task-id>
+<tool-use-id>toolu_01W6He3jjJYAb3PcqjtYK42C</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/2e18f2f3-79c2-4528-8d3b-d308a9e022c3/tasks/b3swx0ktp.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for CI on e280388e3" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>bl8x3dc6d</task-id>
+<tool-use-id>toolu_01TEhp6Ud1LLM4WEDqciBhEn</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/2e18f2f3-79c2-4528-8d3b-d308a9e022c3/tasks/bl8x3dc6d.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for CI on 3ccd60511" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>bzvjxosnw</task-id>
+<tool-use-id>toolu_019qf7jvWoS9gQ5zWKNnVjC7</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/2e18f2f3-79c2-4528-8d3b-d308a9e022c3/tasks/bzvjxosnw.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for CI on 7a363381f" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>bvo6n4imj</task-id>
+<tool-use-id>toolu_016DayePhLay2svhuSKawCRv</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/2e18f2f3-79c2-4528-8d3b-d308a9e022c3/tasks/bvo6n4imj.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait for CI on 5724aeb93" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>byupc9vs9</task-id>
+<tool-use-id>toolu_01NhaPJWvE3aYrz3gbjT7zzN</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/2e18f2f3-79c2-4528-8d3b-d308a9e022c3/tasks/byupc9vs9.output</output-file>
+<status>completed</status>
+<summary>Background command "Wait up to 20 min for agent findings" completed (exit code 0)</summary>
+</task-notification>

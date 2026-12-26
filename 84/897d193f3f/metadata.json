@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "84897d193f3f",
+  "strategy": "manual-commit",
+  "branch": "graph/3500-java-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3500-java-receivers.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/languages/java",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java/overloads.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/declared/java/tests.rs",
+    "rust/graph-core/src/syntax/java_scopes.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/84/897d193f3f/0/metadata.json",
+      "transcript": "/84/897d193f3f/0/full.jsonl",
+      "compact_transcript": "/84/897d193f3f/0/transcript.jsonl",
+      "content_hash": "/84/897d193f3f/0/content_hash.txt",
+      "prompt": "/84/897d193f3f/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 200191,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 9935235,
+    "output_tokens": 29370,
+    "api_call_count": 79
+  },
+  "redaction": {
+    "replacements": 23,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 10,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "0855171acd62769d3fb2864aa529fde5c9aa94f0"
+  ]
+}

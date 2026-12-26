@@ -1,0 +1,56 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "1edefe47d524",
+  "strategy": "manual-commit",
+  "branch": "graph/3635-zig-nested-type-lookup",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3635-zig-nested-type-lookup.md",
+    "docs/language-support.md",
+    "internal/corpus/testdata/calls.txt",
+    "internal/corpus/testdata/cases/zig-qualified-calls.fixture",
+    "internal/corpus/testdata/cases/zig-qualified-calls.golden",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/full_calls.rs",
+    "rust/graph-core/src/edges/full_calls/receivers.rs",
+    "rust/graph-core/src/edges/signature.rs",
+    "rust/graph-core/src/edges/type_imports.rs",
+    "rust/graph-core/src/edges/type_imports/tests.rs",
+    "rust/graph-core/src/edges/zig_paths.rs",
+    "rust/graph-core/src/syntax/zig_paths.rs",
+    "tools/mergebasecompare/intended-removals.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/1e/defe47d524/0/metadata.json",
+      "transcript": "/1e/defe47d524/0/full.jsonl",
+      "compact_transcript": "/1e/defe47d524/0/transcript.jsonl",
+      "content_hash": "/1e/defe47d524/0/content_hash.txt",
+      "prompt": "/1e/defe47d524/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 175,
+    "cache_creation_tokens": 233741,
+    "cache_read_tokens": 13938687,
+    "output_tokens": 86280,
+    "api_call_count": 88
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "1f7d6455b6e42e5b86162cefb027aee7bd22d32d"
+  ]
+}

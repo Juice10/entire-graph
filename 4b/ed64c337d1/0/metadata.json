@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "4bed64c337d1",
+  "session_id": "01a2b27c-c617-7a01-9e38-1e4c872644dc",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-26T13:29:38.85461Z",
+  "branch": "graph/3501-go-composites",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3501-go-composite-literals.md",
+    "internal/identity/revisions/languages/go"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "35e79ce71568",
+  "checkpoint_transcript_start": 782,
+  "transcript_lines_at_start": 782,
+  "compact_transcript_start": 106,
+  "token_usage": {
+    "input_tokens": 8444,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1488497,
+    "output_tokens": 1489,
+    "api_call_count": 7
+  },
+  "session_token_usage": {
+    "input_tokens": 222133,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 12943812,
+    "output_tokens": 28686,
+    "api_call_count": 92
+  },
+  "redaction": {
+    "replacements": 17,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 4,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

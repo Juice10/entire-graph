@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "5289570af6f2",
   "strategy": "manual-commit",
-  "branch": "graph/3685-offline-git",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "changelog.d/fixed/3685-offline-git.md",
     "cmd/entire-graph/main_test.go",
@@ -34,24 +33,31 @@
       "compact_transcript": "/52/89570af6f2/0/transcript.jsonl",
       "content_hash": "/52/89570af6f2/0/content_hash.txt",
       "prompt": "/52/89570af6f2/0/prompt.txt"
+    },
+    {
+      "metadata": "/52/89570af6f2/1/metadata.json",
+      "transcript": "/52/89570af6f2/1/full.jsonl",
+      "compact_transcript": "/52/89570af6f2/1/transcript.jsonl",
+      "content_hash": "/52/89570af6f2/1/content_hash.txt",
+      "prompt": "/52/89570af6f2/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 228818,
+    "input_tokens": 313313,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 16622124,
-    "output_tokens": 47931,
-    "api_call_count": 123
+    "cache_read_tokens": 17955858,
+    "output_tokens": 53350,
+    "api_call_count": 146
   },
   "redaction": {
-    "replacements": 126,
+    "replacements": 161,
     "layers": {
-      "betterleaks": 98,
+      "betterleaks": 146,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 2,
-      "credentialed_uri": 24,
-      "entropy": 98,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 120,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -59,5 +65,6 @@
   },
   "written_by_commits": [
     "8c4d6b7483fd186fcfb4cb99fdbf1ce5e95f80f1"
-  ]
+  ],
+  "has_review": true
 }

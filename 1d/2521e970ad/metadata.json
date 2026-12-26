@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "1d2521e970ad",
   "strategy": "manual-commit",
-  "branch": "graph/3489-path-scope",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "internal/cli/directory_scope_test.go",
     "internal/sem/directory_scope.go",
@@ -19,24 +18,31 @@
       "compact_transcript": "/1d/2521e970ad/0/transcript.jsonl",
       "content_hash": "/1d/2521e970ad/0/content_hash.txt",
       "prompt": "/1d/2521e970ad/0/prompt.txt"
+    },
+    {
+      "metadata": "/1d/2521e970ad/1/metadata.json",
+      "transcript": "/1d/2521e970ad/1/full.jsonl",
+      "compact_transcript": "/1d/2521e970ad/1/transcript.jsonl",
+      "content_hash": "/1d/2521e970ad/1/content_hash.txt",
+      "prompt": "/1d/2521e970ad/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 240107,
+    "input_tokens": 415520,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 14016432,
-    "output_tokens": 32129,
-    "api_call_count": 96
+    "cache_read_tokens": 20444588,
+    "output_tokens": 49940,
+    "api_call_count": 151
   },
   "redaction": {
-    "replacements": 32,
+    "replacements": 95,
     "layers": {
-      "betterleaks": 96,
+      "betterleaks": 144,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 2,
-      "credentialed_uri": 24,
-      "entropy": 6,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 56,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -44,5 +50,6 @@
   },
   "written_by_commits": [
     "44af457e8576166d6eedc53083b16de6df80cbb9"
-  ]
+  ],
+  "has_review": true
 }

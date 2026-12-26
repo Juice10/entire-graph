@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "db3e92483608",
+  "strategy": "manual-commit",
+  "branch": "graph/3686-go-test-tiers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "AGENTS.md",
+    "changelog.d/changed/3686-go-test-tiers.md",
+    "docs/rust-engine.md",
+    "internal/cli/check_gate_test.go",
+    "mise.toml",
+    "scripts/go-test-tiers.go",
+    "scripts/go-test-tiers.txt",
+    "tools/ci-bench/windows-production/tests/test_go_test_tiers.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/db/3e92483608/0/metadata.json",
+      "transcript": "/db/3e92483608/0/full.jsonl",
+      "compact_transcript": "/db/3e92483608/0/transcript.jsonl",
+      "content_hash": "/db/3e92483608/0/content_hash.txt",
+      "prompt": "/db/3e92483608/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 172837,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6418557,
+    "output_tokens": 35244,
+    "api_call_count": 60
+  },
+  "redaction": {
+    "replacements": 28,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 13,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "0f7f04db9b3777ccb8c0f9bdac4bcc57b7c7af06"
+  ]
+}

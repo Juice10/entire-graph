@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "3a9094b0d652",
+  "strategy": "manual-commit",
+  "branch": "graph/3620-namespace-ownership",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/cli/impact_members_test.go",
+    "internal/cli/impact_rules_test.go",
+    "internal/sem/member_join_test.go",
+    "internal/sem/provider_test.go",
+    "internal/sem/testdata/fixtures/quality_coverage.json"
+  ],
+  "sessions": [
+    {
+      "metadata": "/3a/9094b0d652/0/metadata.json",
+      "transcript": "/3a/9094b0d652/0/full.jsonl",
+      "compact_transcript": "/3a/9094b0d652/0/transcript.jsonl",
+      "content_hash": "/3a/9094b0d652/0/content_hash.txt",
+      "prompt": "/3a/9094b0d652/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 212176,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 9652374,
+    "output_tokens": 20887,
+    "api_call_count": 79
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 5,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "1ff3fcc3701bf1e190323b89259898d3a1c32bde"
+  ]
+}

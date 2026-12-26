@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "7e865ab7e6a9",
   "strategy": "manual-commit",
-  "branch": "graph/3491-import-cycles",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     ".github/actions/graph-core/action.yml",
     ".github/workflows/brain-seam.yml",
@@ -63,24 +62,31 @@
       "compact_transcript": "/7e/865ab7e6a9/0/transcript.jsonl",
       "content_hash": "/7e/865ab7e6a9/0/content_hash.txt",
       "prompt": "/7e/865ab7e6a9/0/prompt.txt"
+    },
+    {
+      "metadata": "/7e/865ab7e6a9/1/metadata.json",
+      "transcript": "/7e/865ab7e6a9/1/full.jsonl",
+      "compact_transcript": "/7e/865ab7e6a9/1/transcript.jsonl",
+      "content_hash": "/7e/865ab7e6a9/1/content_hash.txt",
+      "prompt": "/7e/865ab7e6a9/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 127104,
+    "input_tokens": 347269,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 3288666,
-    "output_tokens": 10010,
-    "api_call_count": 42
+    "cache_read_tokens": 18406822,
+    "output_tokens": 43418,
+    "api_call_count": 146
   },
   "redaction": {
-    "replacements": 44,
+    "replacements": 158,
     "layers": {
-      "betterleaks": 96,
+      "betterleaks": 144,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 2,
-      "credentialed_uri": 24,
-      "entropy": 18,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 119,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -88,5 +94,6 @@
   },
   "written_by_commits": [
     "804b4eed41685153397fb08a73e9c8310813ccf7"
-  ]
+  ],
+  "has_review": true
 }

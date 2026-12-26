@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "3bb0ac88c2c6",
+  "strategy": "manual-commit",
+  "branch": "graph/3644-gdscript-typed-receivers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "rust/graph-core/src/fallback/scripts.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/3b/b0ac88c2c6/0/metadata.json",
+      "transcript": "/3b/b0ac88c2c6/0/full.jsonl",
+      "compact_transcript": "/3b/b0ac88c2c6/0/transcript.jsonl",
+      "content_hash": "/3b/b0ac88c2c6/0/content_hash.txt",
+      "prompt": "/3b/b0ac88c2c6/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 18,
+    "cache_creation_tokens": 9187,
+    "cache_read_tokens": 2537387,
+    "output_tokens": 6671,
+    "api_call_count": 9
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "8911e59f5df5425ef3e485aa0f27b1a3b34e27e9"
+  ]
+}

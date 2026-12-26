@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01C5ugPfjrB5KtM85Ch48Wfd",
+  "agent_id": "aad1b43d1f5ae688c",
+  "subagent_type": "general-purpose",
+  "task_description": "Cold check of lambda fix",
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 45414,
+    "cache_read_tokens": 130696,
+    "output_tokens": 3448,
+    "api_call_count": 5
+  },
+  "started_at": "2026-12-26T07:00:31.70984-08:00",
+  "completed_at": "2026-12-26T07:02:04.693307-08:00"
+}

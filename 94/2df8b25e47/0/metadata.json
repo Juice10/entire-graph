@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "942df8b25e47",
+  "session_id": "97ff600f-aef3-43f1-b004-2d4efdf2e078",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T09:42:00.099857Z",
+  "branch": "fix/3687-go-routes-rust",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/sem/go_route_recall_test.go",
+    "rust/graph-core/src/routes/go.rs"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "33af537f47ad",
+  "previous_checkpoint_id": "ba467ec082bb",
+  "checkpoint_transcript_start": 2462,
+  "transcript_lines_at_start": 2462,
+  "compact_transcript_start": 276,
+  "session_token_usage": {
+    "input_tokens": 489,
+    "cache_creation_tokens": 447800,
+    "cache_read_tokens": 59923140,
+    "output_tokens": 258559,
+    "api_call_count": 245,
+    "subagent_tokens": {
+      "input_tokens": 35,
+      "cache_creation_tokens": 118348,
+      "cache_read_tokens": 1224883,
+      "output_tokens": 7463,
+      "api_call_count": 18
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 46,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 46,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 13
+  }
+}

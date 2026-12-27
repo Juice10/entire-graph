@@ -1,0 +1,58 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "5ffaf37c66f1",
+  "session_id": "c1d7ffbe-bcd3-48e9-9d00-e522c09a661c",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T21:24:31.961514Z",
+  "branch": "graph/3704-powershell-call-operator",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "internal/identity/revisions/languages/powershell"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "cdc4a395b2ab",
+  "previous_checkpoint_id": "55f0cebb23bd",
+  "checkpoint_transcript_start": 478,
+  "transcript_lines_at_start": 478,
+  "compact_transcript_start": 70,
+  "token_usage": {
+    "input_tokens": 44,
+    "cache_creation_tokens": 27447,
+    "cache_read_tokens": 3629096,
+    "output_tokens": 13843,
+    "api_call_count": 22
+  },
+  "session_token_usage": {
+    "input_tokens": 153,
+    "cache_creation_tokens": 169657,
+    "cache_read_tokens": 8825984,
+    "output_tokens": 57690,
+    "api_call_count": 76,
+    "subagent_tokens": {
+      "input_tokens": 22,
+      "cache_creation_tokens": 54570,
+      "cache_read_tokens": 455142,
+      "output_tokens": 1287,
+      "api_call_count": 11
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}

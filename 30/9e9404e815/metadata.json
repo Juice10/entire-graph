@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "309e9404e815",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3482-test-name-language.md",
+    "internal/corpus/testdata/cases/test-link-cross-language.calls",
+    "internal/corpus/testdata/cases/test-link-cross-language.fixture",
+    "internal/corpus/testdata/cases/test-link-cross-language.golden",
+    "rust/graph-core/src/edges/signature.rs",
+    "tools/mergebasecompare/intended-removals/3482-test-name-language.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/30/9e9404e815/0/metadata.json",
+      "transcript": "/30/9e9404e815/0/full.jsonl",
+      "compact_transcript": "/30/9e9404e815/0/transcript.jsonl",
+      "content_hash": "/30/9e9404e815/0/content_hash.txt",
+      "prompt": "/30/9e9404e815/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 112,
+    "cache_creation_tokens": 64253,
+    "cache_read_tokens": 11152701,
+    "output_tokens": 37418,
+    "api_call_count": 56
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "730839790e3a38d0aa3d636193b3c90a6360b3b1"
+  ]
+}

@@ -1,0 +1,125 @@
+Continue your existing implementation session 01a2b534-e8f4-79c3-b4ea-5b67c82fad5c for this same assignment stream. This new brief supersedes completed jobs. Carry forward verified evidence, check only changed inputs and live gates, and do not repeat previous setup. First line gpt-6.3-astra (launcher). If identity differs stop.
+# Fix | entireio/entire-graph | #3620 https://entire.com/gh/entireio/-/trails/3620 change entire-graph/476
+
+gpt-6.3-astra (launcher) must be your first line and in your report. Verify launcher identity. Exactly one assignment. End with the report. Never wait on CI, approval, another decision or a follow-up job.
+
+## Assignment
+Read Entire trail #3620 per help. Intent and all applicable Done when items are the contract. PHP receiver across later imports finding 01MATMWWPBQPP6B5Q3SNJ8XD2X. Verify reproduction and address all current findings and threads on published head. Only affected PHP checks, no repeat C++ checks for unchanged files. One push, report promptly.
+Expected branch, worktree, head, main and PR
+graph/3620-namespace-ownership /Users/thomi/.cache/graph-orch/01a2b0a4-1682-7a73-97f8-b3189a1dd0ed/clone/.entire/worktrees/trail-476-graph-3620-namespace-ownership PR #599 SHA 9686fb9cac2126e79273ddd5e8c13ba471302720. Verify current main against GitHub.
+Authority, lane, overlap, time budget and special restrictions
+V2 resumed run. Fix only. No helper except explicitly reserved Cold. Stay within assigned lane. Shared source overlap permitted only with verified compatibility. Check no other PR changes assigned language resolver. No main merge in Fix. Ignore conflict-only and approval-only gates for the purpose of fixing findings. No sync until zero findings. No readiness reversal. No aggregate checks. Only affected tests locally, including Rust, no local race tests or corpus comparisons. Reuse evidence. Allow normal Entire checkpoint synchronization through standard hooks including ordinary queued delivery in this isolated clone. Never attach, adopt or alter any other session. On 401 verify own remote session, report a remaining failure promptly without repeated retries or broad manual uploads. Never wait for hosted checks. Give concrete progress or blocker within 8 minutes.
+Relevant evidence and changed inputs only
+Prior report /Users/thomi/.cache/graph-orch/01a2b0a4-1682-7a73-97f8-b3189a1dd0ed/3620-v2-fix4/report.md. Reuse verified unchanged evidence.
+Private scratch, report and process registration paths
+/Users/thomi/.cache/graph-orch/01a2b0a4-1682-7a73-97f8-b3189a1dd0ed/3620-v2-fix5 (brief and report only), own private scratch under temp, no primary edits.
+
+## Your one job
+Verify head, all findings with freshness any, threads and failed checks. Group by cause. Read logs, reproduce and fix all verified issues in one pass. Follow any independent ruling. User explicitly authorizes implementation workers to dismiss findings independently ruled invalid with evidence. Verify ruling, finding identity, scope and exact head, post specific evidence per item using supported Entire commands, then dismiss only rejected findings as invalid. No dismissal on the basis of your own disagreement. Leave any other disputed items open. Never weaken tests or alter expectations for green. For disputed items test a compliant alternative and reply with evidence, leave genuinely disputed items open. No conflict work. No blind retry. If no real edit, do not push. After push reply with evidence, resolve addressed findings and threads, rerun hosted review per help, verify it started on exact head. Leave disputed items clearly identified.
+
+Before pushing, recheck head ownership and freeze, current main, all open PRs and each filename diff. Verify overlap by behavior, preserve all language restrictions. Do not push incompatible edits. Run required affected engine checks, named Go tests, relevant formatting and lint, and two byte-identical snapshots per affected fixture for syntax-only, fast and full, all locked. Compare only affected fixtures against verified main. Use generator only for intended expectations. Follow revision rules with required bump last. Check branch Graph diff against origin/main at HEAD in JSON and Graph risk, every change intentional. Inspect final diff. Push once. Keep hidden marker, semantic summary and named expectations. Confirm exact remote SHA, session sync and actual hosted runs. Report and exit.
+
+## Rules for every worker
+Use installed command help and Entire trail guidance. Keep sandbox, approvals, hooks and normal checkpoint sync. Verify your own recorded session. Fetch origin and confirm main SHA against GitHub before baseline use. Only verified ~/.cache/graph-orch/main/<sha>/ builds. If required and absent build once through ~/.cache/graph-orch/heavy.sh. Every build and test through that lock. Dedicated worktree only. Keep scratch outside repository. Read-only jobs use hosted evidence when enough.
+
+Use shared main Graph query, def, incoming neighbors, impact and task context for relevant product questions. Record wrong or empty results and fall back to a focused read. Maintain rust/graph-core, keep internal/sem parsing and resolution frozen. Use parsed structure only. Unknown means no edge. Preserve correct edges and declare intended removals. Own minimal fixtures. Inspect Go shard planning before changing test filenames.
+
+Only affected tests and fixtures locally. No aggregate checks, local race tests, broad suites, golden sweeps or repository-wide comparisons, including wrappers. CI owns full verification. No local exceptions without explicit scope-specific approval. Check wrappers first. No network access in tests, real credentials, machine network changes or outside datasets. For timing jobs follow explicit trail conditions and isolation instructions, never extrapolate evidence.
+
+## Limits
+Only your assigned branch, worktree, scratch and graph-orch cache. Never edit primary checkout or main, change trail title or intent, create trails, force push, bypass gates, approve, auto-merge or run other jobs. Only Merge may merge a PR. Only Sync may bring main into an existing branch. No secrets. Describe behavior only. No outside project names, comparisons or provenance in recorded work. Do not touch other sessions. Attach only your own session if missing on an assigned trail, verify after sync. Never attach the orchestrator. Report scope conflicts and stop dependent steps. Finish independent authorized work.
+
+## Evidence and handoff
+Reuse unchanged verified inputs. Keep raw logs in scratch. Return only relevant lines, usually under 2,000 characters per tool result. Avoid repeating discovery. If blocked identify the precise constraint, what would settle it and remaining safe work. Finish all background tasks before exit.
+
+Final report starts with model, job, trail, session ID, verdict, SHA and links. Include relevant proof per criterion with commands and durations, unresolved items and cause, changes and shared files, revision, CI/review status, Graph faults met, proposals, decisions, session listing and evidence paths. Distinguish local, hosted and missing proofs. Do not claim successful publication without remote evidence.
+
+## Current main rules supplied by preflight
+**Identity · AGENTS.md L350, L360–365, L377–378**
+
+> any parser change that RE-KEYS existing symbols, or otherwise changes what the engine emits for a language, must bump an identity revision in the same commit
+
+> - A change in one language's extractor bumps that language's revision.
+> - A change in shared reading or resolution code bumps core: identifier
+>   reading, encodings, language routing, inventory-only records, resolution
+>   used by several languages, the symbol id scheme. A language without a file
+>   of its own is covered by core.
+> - When in doubt, bump every affected language.
+
+> `identity_revision` itself is
+> derived from all these values; never edit it.
+
+**Changelog · AGENTS.md L409–415**
+
+> Do not edit `CHANGELOG.md`. A user-visible change adds one file,
+> `changelog.d/<section>/<name>.md`, where `<section>` is `removed`, `added`,
+> `changed`, `deprecated`, `fixed`, `security` or `documentation` and `<name>`
+> starts with the trail or pull request number. The file holds the entry text
+> without the leading `- `, wrapped as it should appear. `python3
+> scripts/changelog.py check` validates it. A change users cannot see instead
+> puts a line `Changelog: none` in the pull request description.
+
+**Expectations · AGENTS.md L339–341 and internal/corpus/testdata/README.md L91–97, L103–107**
+
+> For a language change, include
+> the affected fixtures and a control from another language. Review golden
+> changes and rerun without `-update`.
+
+> `NAME.calls` beside a fixture describes its intended behavior: the first
+> line is the description, and each further line one expectation. One file per
+> fixture, so changes that add expectations for different fixtures never edit
+> the same file. A `+` requires the specified caller and callee, a `-`
+> forbids that pair, and an optional final word requires a particular
+> resolution. A line names a `CALLS` relation unless its first word after the
+> sign is another relation type, as in `+ LISTENS_ON <handler> -> <signal>`.
+
+> Only an exact, matching `.gap` check can account for a known failure. When
+> fixing one, remove the specific obsolete check, delete the note if no gaps
+> remain and keep the expectation in `NAME.calls`. Review the golden change
+> and run the fixture again without `-update`. Keep working controls beside
+> the defect so removing every candidate cannot look like correct dispatch.
+
+**Stream expectations · docs/rust-engine.md L214–217**
+
+> Review the output before accepting a change. `-update-streams` rewrites the
+> stream expectations of the tests that run, both the files under
+> `testdata/streams` and the three representative streams, and no other golden
+> file; it also deletes the leftovers of the tests that ran completely.
+
+**Intended removals · AGENTS.md L330–336 and tools/mergebasecompare/README.md L74–77**
+
+> Before pushing a parser or resolver change, run `mise run compare:merge-base`.
+> It builds the merge base with `origin/main` and the working tree, replays the
+> fixture corpus through both in every profile, and fails on a symbol or
+> relation the merge base records and the working tree drops. CI runs the same
+> check as `merge-base compare` on every pull request. A removal you intend goes
+> into a new file of `tools/mergebasecompare/intended-removals/` with its
+> reason, in the same change; see `tools/mergebasecompare/README.md`.
+
+> A change that means to remove a record lists it in a file of its own under
+> [`intended-removals/`](intended-removals), named
+> `<trail or pull request number>-<name>.txt`, one line per record, copied from
+> the summary's list of removals and followed by the reason:
+
+**PR checks · AGENTS.md L422–433, L447–451**
+
+> **Run and analyze a local Graph semantic diff for every PR review**, even
+> when hosted Semantic Diff succeeds. Fetch the current target and PR commits.
+> Compare their merge base with the exact PR head. Repeat after either ref moves.
+>
+> For open, same-repository PRs, use a trusted copy of the helper with Python 3,
+> authenticated `gh` and the Graph plugin. Set `PR` to the GitHub PR number.
+>
+> - Review the published head with `python3 scripts/graph-evidence.py "$PR"`.
+> - Before pushing, commit first and run
+>   `python3 scripts/graph-evidence.py "$PR" --before-push`. Confirm the
+>   reported head is the commit you intend to push. Verify the published head
+>   again after the push.
+
+> Keep the Graph report local. **Never put Graph evidence in a trail description,
+> even temporarily.** Do not post it as a comment or finding to feed an agent.
+> Hosted Semantic Diff runs independently as one of eight ready-only project
+> agents. Check its rationale for the current commit and distinguish Git-only
+> results from local Graph analysis. Do not enable file runners.
+
+Keep --approve-for-me workspace-write, on-request approvals and hooks enabled. Use the normal Codex per-command approval request mechanism for Git metadata writes, network and cache access when needed. No manual sandbox guard, no disabling sandbox, no changing policy, no bypass. Report any denied requests exactly without secrets.

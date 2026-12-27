@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "fd953b87e0c3",
+  "strategy": "manual-commit",
+  "branch": "graph/3486-agent-hooks",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/entire-graph-prompt-context.py",
+    "scripts/entire-graph-prompt-context_integration_test.py",
+    "scripts/entire-graph-prompt-context_test.py",
+    "scripts/testdata/graph-hook-events.json"
+  ],
+  "sessions": [
+    {
+      "metadata": "/fd/953b87e0c3/0/metadata.json",
+      "transcript": "/fd/953b87e0c3/0/full.jsonl",
+      "compact_transcript": "/fd/953b87e0c3/0/transcript.jsonl",
+      "content_hash": "/fd/953b87e0c3/0/content_hash.txt",
+      "prompt": "/fd/953b87e0c3/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 143717,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 5695096,
+    "output_tokens": 26782,
+    "api_call_count": 65
+  },
+  "redaction": {
+    "replacements": 24,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 7,
+      "credentialed_uri": 12,
+      "entropy": 5,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "556c4e8e34becc780ccc01372b26f1f93847cedc"
+  ]
+}

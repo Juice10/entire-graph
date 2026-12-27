@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "fd953b87e0c3",
+  "session_id": "01a2b4f0-3052-70a1-874e-d505ab6d4e74",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T00:52:14.130477Z",
+  "branch": "graph/3486-agent-hooks",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/entire-graph-prompt-context.py",
+    "scripts/entire-graph-prompt-context_integration_test.py",
+    "scripts/entire-graph-prompt-context_test.py",
+    "scripts/testdata/graph-hook-events.json"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 143717,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 5695096,
+    "output_tokens": 26782,
+    "api_call_count": 65
+  },
+  "session_token_usage": {
+    "input_tokens": 143717,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 5695096,
+    "output_tokens": 26782,
+    "api_call_count": 65
+  },
+  "redaction": {
+    "replacements": 24,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 7,
+      "credentialed_uri": 12,
+      "entropy": 5,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

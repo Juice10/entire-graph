@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "b101ec22d2bf",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/testdata/cases/ts-frontend-route-calls.calls",
+    "internal/corpus/testdata/cases/ts-frontend-route-calls.fixture",
+    "internal/corpus/testdata/cases/ts-frontend-route-calls.golden",
+    "rust/graph-core/src/syntax/http_routes.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/b1/01ec22d2bf/0/metadata.json",
+      "transcript": "/b1/01ec22d2bf/0/full.jsonl",
+      "compact_transcript": "/b1/01ec22d2bf/0/transcript.jsonl",
+      "content_hash": "/b1/01ec22d2bf/0/content_hash.txt",
+      "prompt": "/b1/01ec22d2bf/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 33,
+    "cache_creation_tokens": 32194,
+    "cache_read_tokens": 5929530,
+    "output_tokens": 12451,
+    "api_call_count": 17
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "8628d16597643045f38b812955b78d31477c476e"
+  ]
+}

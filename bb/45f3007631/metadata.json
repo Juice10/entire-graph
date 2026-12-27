@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "bb45f3007631",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3482-desktop-bridge.md",
+    "changelog.d/added/3482-frontend-route-calls.md",
+    "changelog.d/added/3482-workflow-run-scripts.md",
+    "docs/language-support.md",
+    "docs/semantic-provider-requirements.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/bb/45f3007631/0/metadata.json",
+      "transcript": "/bb/45f3007631/0/full.jsonl",
+      "compact_transcript": "/bb/45f3007631/0/transcript.jsonl",
+      "content_hash": "/bb/45f3007631/0/content_hash.txt",
+      "prompt": "/bb/45f3007631/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 11897,
+    "cache_read_tokens": 4454660,
+    "output_tokens": 7223,
+    "api_call_count": 10
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "e60b49c3851baa8a720e3d97fe8c5c5a349aa893"
+  ]
+}

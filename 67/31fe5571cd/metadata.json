@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "6731fe5571cd",
+  "strategy": "manual-commit",
+  "branch": "graph/3504-matlab",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/language-support.md",
+    "internal/corpus/testdata/cases/matlab-overrides.calls",
+    "internal/corpus/testdata/cases/matlab-overrides.fixture",
+    "internal/corpus/testdata/cases/matlab-overrides.golden",
+    "rust/graph-core/src/matlab.rs",
+    "rust/graph-core/src/matlab/tests.rs",
+    "rust/graph-core/src/symbols.rs",
+    "tools/mergebasecompare/intended-removals/3504-matlab.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/67/31fe5571cd/0/metadata.json",
+      "transcript": "/67/31fe5571cd/0/full.jsonl",
+      "compact_transcript": "/67/31fe5571cd/0/transcript.jsonl",
+      "content_hash": "/67/31fe5571cd/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "fc156a08cd4dbe0cc8c55f5a8616ff4e22cd9735"
+  ]
+}

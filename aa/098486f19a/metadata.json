@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "aa098486f19a",
+  "strategy": "manual-commit",
+  "branch": "graph/3622-lua-module-tables",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3622-lua-module-tables.md",
+    "internal/identity/revisions/languages/lua",
+    "rust/graph-core/src/dialect_tests.rs",
+    "rust/graph-core/src/edges/module_calls.rs",
+    "rust/graph-core/src/symbols.rs",
+    "rust/graph-core/src/syntax/extra/lua.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/aa/098486f19a/0/metadata.json",
+      "transcript": "/aa/098486f19a/0/full.jsonl",
+      "compact_transcript": "/aa/098486f19a/0/transcript.jsonl",
+      "content_hash": "/aa/098486f19a/0/content_hash.txt",
+      "prompt": "/aa/098486f19a/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 226960,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 23657729,
+    "output_tokens": 66190,
+    "api_call_count": 178
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "6b8d0b27050969252f836706e86493c4be40b064"
+  ]
+}

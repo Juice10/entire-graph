@@ -1,0 +1,39 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "f5f9defd9e30",
+  "strategy": "manual-commit",
+  "branch": "fix/3687-go-routes-rust",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3687-go-routes-rust.md",
+    "internal/sem/go_route_recall_test.go",
+    "rust/graph-core/src/routes.rs",
+    "rust/graph-core/src/routes/go.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f5/f9defd9e30/0/metadata.json",
+      "transcript": "/f5/f9defd9e30/0/full.jsonl",
+      "compact_transcript": "/f5/f9defd9e30/0/transcript.jsonl",
+      "content_hash": "/f5/f9defd9e30/0/content_hash.txt",
+      "prompt": "/f5/f9defd9e30/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 60,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 60,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "01366912b1855f968e3ebd67df5437df8a64ea24"
+  ]
+}

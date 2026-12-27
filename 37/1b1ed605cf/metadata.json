@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "371b1ed605cf",
+  "strategy": "manual-commit",
+  "branch": "graph/3504-matlab",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/sem/analyze.go",
+    "internal/sem/change_parser.go",
+    "internal/sem/change_parser_test.go",
+    "internal/sem/dependents.go",
+    "internal/sem/m_verdict.go",
+    "internal/sem/provider.go",
+    "rust/graph-core/src/inventory/m_verdict.rs",
+    "rust/graph-core/src/provider.rs",
+    "rust/graph-core/src/raw.rs",
+    "tools/mergebasecompare/intended-removals/3504-matlab.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/37/1b1ed605cf/0/metadata.json",
+      "transcript": "/37/1b1ed605cf/0/full.jsonl",
+      "compact_transcript": "/37/1b1ed605cf/0/transcript.jsonl",
+      "content_hash": "/37/1b1ed605cf/0/content_hash.txt",
+      "prompt": "/37/1b1ed605cf/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 84,
+    "cache_creation_tokens": 56615,
+    "cache_read_tokens": 22674133,
+    "output_tokens": 36222,
+    "api_call_count": 42
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "3a664886b548a2e727c79a38cfc939de6d2baf19"
+  ]
+}

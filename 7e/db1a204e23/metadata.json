@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "7edb1a204e23",
+  "strategy": "manual-commit",
+  "branch": "graph/3491-import-cycles",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/cli/range_repo_scope_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/7e/db1a204e23/0/metadata.json",
+      "transcript": "/7e/db1a204e23/0/full.jsonl",
+      "compact_transcript": "/7e/db1a204e23/0/transcript.jsonl",
+      "content_hash": "/7e/db1a204e23/0/content_hash.txt",
+      "prompt": "/7e/db1a204e23/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 107298,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 3921495,
+    "output_tokens": 19481,
+    "api_call_count": 57
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "9690c9759490ace96b7866062f23055a4f592c4e"
+  ]
+}

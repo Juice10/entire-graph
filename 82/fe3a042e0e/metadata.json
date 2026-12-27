@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "82fe3a042e0e",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-part3",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3482-desktop-bridge.md",
+    "docs/semantic-provider-requirements.md",
+    "internal/corpus/testdata/cases/desktop-bridge-invoke-command.calls",
+    "internal/corpus/testdata/cases/desktop-bridge-invoke-command.fixture",
+    "internal/corpus/testdata/cases/desktop-bridge-invoke-command.golden",
+    "rust/graph-core/src/lib.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/desktop_bridge.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/82/fe3a042e0e/0/metadata.json",
+      "transcript": "/82/fe3a042e0e/0/full.jsonl",
+      "compact_transcript": "/82/fe3a042e0e/0/transcript.jsonl",
+      "content_hash": "/82/fe3a042e0e/0/content_hash.txt",
+      "prompt": "/82/fe3a042e0e/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 86,
+    "cache_creation_tokens": 103106,
+    "cache_read_tokens": 3720869,
+    "output_tokens": 26482,
+    "api_call_count": 43
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "647f1f0b80cbba8af36b13c2772f5fd5cb90bfc0"
+  ]
+}

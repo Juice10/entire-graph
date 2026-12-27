@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "192b2d7280e9",
+  "session_id": "ddc5326b-fde3-4a06-b74f-b00873d0e69e",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T10:23:13.21367Z",
+  "branch": "graph/3504-matlab",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/languages/matlab"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "f0d6855e6931",
+  "previous_checkpoint_id": "ef77feafd8b8",
+  "checkpoint_transcript_start": 4531,
+  "transcript_lines_at_start": 4531,
+  "compact_transcript_start": 525,
+  "session_token_usage": {
+    "input_tokens": 925,
+    "cache_creation_tokens": 827370,
+    "cache_read_tokens": 197298182,
+    "output_tokens": 494178,
+    "api_call_count": 463,
+    "subagent_tokens": {
+      "input_tokens": 21,
+      "cache_creation_tokens": 73565,
+      "cache_read_tokens": 513893,
+      "output_tokens": 6256,
+      "api_call_count": 11
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 27
+  }
+}

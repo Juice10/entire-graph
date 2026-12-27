@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "ff3ccb716032",
   "strategy": "manual-commit",
-  "branch": "fix/3692-go-routes-package",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "changelog.d/fixed/3692-go-routes-package.md",
     "docs/semantic-provider-requirements.md",
@@ -24,24 +23,30 @@
       "transcript": "/ff/3ccb716032/0/full.jsonl",
       "content_hash": "/ff/3ccb716032/0/content_hash.txt",
       "prompt": "/ff/3ccb716032/0/prompt.txt"
+    },
+    {
+      "metadata": "/ff/3ccb716032/1/metadata.json",
+      "transcript": "/ff/3ccb716032/1/full.jsonl",
+      "content_hash": "/ff/3ccb716032/1/content_hash.txt",
+      "prompt": ""
     }
   ],
   "token_usage": {
-    "input_tokens": 858482,
+    "input_tokens": 1005272,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 13335016,
-    "output_tokens": 134437,
-    "api_call_count": 77
+    "cache_read_tokens": 15038915,
+    "output_tokens": 153534,
+    "api_call_count": 96
   },
   "redaction": {
-    "replacements": 1,
+    "replacements": 3,
     "layers": {
       "betterleaks": 1,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 0,
       "credentialed_uri": 0,
-      "entropy": 0,
+      "entropy": 2,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0

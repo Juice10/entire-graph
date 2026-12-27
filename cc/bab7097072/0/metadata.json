@@ -1,0 +1,54 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "ccbab7097072",
+  "session_id": "01a2b4d3-cd5e-7fd0-8f3c-6ef8f40ba920",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T02:52:15.160874Z",
+  "branch": "graph/3621-powershell-imports",
+  "checkpoints_count": 2,
+  "save_step_count": 2,
+  "files_touched": [
+    "changelog.d/fixed/3621-powershell-imports.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/languages/powershell",
+    "rust/graph-core/src/edges/powershell.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "b4b8eaab4cca",
+  "previous_checkpoint_id": "fed85eced408",
+  "checkpoint_transcript_start": 1075,
+  "transcript_lines_at_start": 1075,
+  "compact_transcript_start": 174,
+  "token_usage": {
+    "input_tokens": 216969,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 26098496,
+    "output_tokens": 74912,
+    "api_call_count": 190
+  },
+  "session_token_usage": {
+    "input_tokens": 355383,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 35928586,
+    "output_tokens": 115666,
+    "api_call_count": 291
+  },
+  "redaction": {
+    "replacements": 76,
+    "layers": {
+      "betterleaks": 96,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 50,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}

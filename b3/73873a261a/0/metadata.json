@@ -1,0 +1,64 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "b373873a261a",
+  "session_id": "7a18a19b-f369-4ba2-a1d0-c198eac7b4dc",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T00:39:10.491981Z",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/semantic-provider-requirements.md",
+    "docs/snapshot-format.md",
+    "internal/corpus/testdata/cases/recursion-self-call.calls",
+    "internal/corpus/testdata/cases/recursion-self-call.fixture",
+    "internal/corpus/testdata/cases/recursion-self-call.golden",
+    "internal/corpus/testdata/corpus/case-0387.golden",
+    "internal/corpus/testdata/corpus/case-0392.golden",
+    "internal/corpus/testdata/corpus/case-1139.golden",
+    "internal/corpus/testdata/corpus/case-1450.golden",
+    "internal/corpus/testdata/corpus/case-1512.golden",
+    "internal/sem/evidence.go",
+    "internal/sem/search_callee.go",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/full_c.rs",
+    "rust/graph-core/src/edges/full_go.rs",
+    "rust/graph-core/src/edges/test_calls.rs",
+    "rust/graph-core/src/lib.rs"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "75f8486dcf76",
+  "previous_checkpoint_id": "55ed64df5c2e",
+  "checkpoint_transcript_start": 1414,
+  "transcript_lines_at_start": 1414,
+  "compact_transcript_start": 205,
+  "session_token_usage": {
+    "input_tokens": 389,
+    "cache_creation_tokens": 340227,
+    "cache_read_tokens": 42091139,
+    "output_tokens": 135429,
+    "api_call_count": 194,
+    "subagent_tokens": {
+      "input_tokens": 422,
+      "cache_creation_tokens": 469794,
+      "cache_read_tokens": 16660192,
+      "output_tokens": 28280,
+      "api_call_count": 212
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

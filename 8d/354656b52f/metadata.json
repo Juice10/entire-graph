@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "8d354656b52f",
+  "strategy": "manual-commit",
+  "branch": "graph/3620-namespace-ownership",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3620-namespace-ownership.md",
+    "internal/identity/revisions/languages/cpp",
+    "rust/graph-core/src/edges/full_c.rs",
+    "rust/graph-core/src/edges/type_imports/cpp.rs",
+    "rust/graph-core/src/edges/type_imports/tests.rs",
+    "rust/graph-core/src/syntax/namespaces.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/8d/354656b52f/0/metadata.json",
+      "transcript": "/8d/354656b52f/0/full.jsonl",
+      "compact_transcript": "/8d/354656b52f/0/transcript.jsonl",
+      "content_hash": "/8d/354656b52f/0/content_hash.txt",
+      "prompt": "/8d/354656b52f/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 189535,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 14886042,
+    "output_tokens": 42080,
+    "api_call_count": 125
+  },
+  "redaction": {
+    "replacements": 38,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 25,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "9686fb9cac2126e79273ddd5e8c13ba471302720"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "2547c1d6b86d",
+  "strategy": "manual-commit",
+  "branch": "graph/3504-matlab",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "rust/graph-core/src/matlab.rs",
+    "rust/graph-core/src/matlab/tests.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/25/47c1d6b86d/0/metadata.json",
+      "transcript": "/25/47c1d6b86d/0/full.jsonl",
+      "compact_transcript": "/25/47c1d6b86d/0/transcript.jsonl",
+      "content_hash": "/25/47c1d6b86d/0/content_hash.txt",
+      "prompt": "/25/47c1d6b86d/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 22,
+    "cache_creation_tokens": 25847,
+    "cache_read_tokens": 1904632,
+    "output_tokens": 11843,
+    "api_call_count": 11
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "8ae02c7b86f70c43404035662d85df49d8cd9cee"
+  ]
+}

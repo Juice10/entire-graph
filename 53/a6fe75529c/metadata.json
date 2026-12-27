@@ -1,0 +1,37 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "53a6fe75529c",
+  "strategy": "manual-commit",
+  "branch": "graph/3504-matlab",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/sem/identity_keys.go",
+    "internal/sem/identity_keys_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/53/a6fe75529c/0/metadata.json",
+      "transcript": "/53/a6fe75529c/0/full.jsonl",
+      "compact_transcript": "/53/a6fe75529c/0/transcript.jsonl",
+      "content_hash": "/53/a6fe75529c/0/content_hash.txt",
+      "prompt": "/53/a6fe75529c/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "7253fe8e8d20a745db3e2556133e719211046b38"
+  ]
+}

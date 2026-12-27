@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "a894311a0537",
+  "strategy": "manual-commit",
+  "branch": "chore/update-entire-config",
+  "checkpoints_count": 1,
+  "files_touched": null,
+  "sessions": [
+    {
+      "metadata": "/a8/94311a0537/0/metadata.json",
+      "transcript": "/a8/94311a0537/0/full.jsonl",
+      "compact_transcript": "/a8/94311a0537/0/transcript.jsonl",
+      "content_hash": "/a8/94311a0537/0/content_hash.txt",
+      "prompt": "/a8/94311a0537/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 44464,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 642815,
+    "output_tokens": 3005,
+    "api_call_count": 20
+  },
+  "redaction": {
+    "replacements": 21,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 21,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "2e408f66184e5b819a3cc8a30f27ff8b06811793"
+  ]
+}

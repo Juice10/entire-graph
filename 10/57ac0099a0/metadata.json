@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "1057ac0099a0",
+  "strategy": "manual-commit",
+  "branch": "graph/3504-matlab",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "changelog.d/added/3504-matlab.md",
+    "docs/language-support.md",
+    "internal/corpus/testdata/cases/matlab-objc-mixed.calls",
+    "internal/corpus/testdata/cases/matlab-objc-mixed.fixture",
+    "internal/corpus/testdata/cases/matlab-objc-mixed.golden",
+    "tools/mergebasecompare/intended-removals/3504-matlab.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/10/57ac0099a0/0/metadata.json",
+      "transcript": "/10/57ac0099a0/0/full.jsonl",
+      "compact_transcript": "/10/57ac0099a0/0/transcript.jsonl",
+      "content_hash": "/10/57ac0099a0/0/content_hash.txt",
+      "prompt": "/10/57ac0099a0/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "da3af0359d836ffaa8fa0d7b971e83bf0dbf4c0c"
+  ]
+}

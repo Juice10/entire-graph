@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "d4e34db19b98",
+  "strategy": "manual-commit",
+  "branch": "graph/3618-verilog-ports",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3618-verilog-ports.md",
+    "docs/language-support.md",
+    "internal/cli/verilog_test.go",
+    "internal/corpus/testdata/cases/systemverilog-ports.calls",
+    "internal/identity/revisions/languages/systemverilog",
+    "internal/identity/revisions/languages/verilog",
+    "internal/sem/provider.go",
+    "internal/sem/verilog_test.go",
+    "rust/graph-core/src/edges/verilog.rs",
+    "rust/graph-core/src/syntax/verilog.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d4/e34db19b98/0/metadata.json",
+      "transcript": "/d4/e34db19b98/0/full.jsonl",
+      "compact_transcript": "/d4/e34db19b98/0/transcript.jsonl",
+      "content_hash": "/d4/e34db19b98/0/content_hash.txt",
+      "prompt": "/d4/e34db19b98/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 251947,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 29478134,
+    "output_tokens": 79860,
+    "api_call_count": 216
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 5,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "ba6f8f515e4e28b57e43e40abe09058a52e1bdf6"
+  ]
+}

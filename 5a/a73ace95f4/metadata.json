@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "5aa73ace95f4",
   "strategy": "manual-commit",
-  "branch": "graph/3619-ocaml-rec-siblings",
-  "checkpoints_count": 2,
+  "checkpoints_count": 3,
   "files_touched": [
     ".github/workflows/bench-memory-deps.yml",
     ".github/workflows/bench-memory-guards.yml",
@@ -343,24 +342,31 @@
       "compact_transcript": "/5a/a73ace95f4/0/transcript.jsonl",
       "content_hash": "/5a/a73ace95f4/0/content_hash.txt",
       "prompt": "/5a/a73ace95f4/0/prompt.txt"
+    },
+    {
+      "metadata": "/5a/a73ace95f4/1/metadata.json",
+      "transcript": "/5a/a73ace95f4/1/full.jsonl",
+      "compact_transcript": "/5a/a73ace95f4/1/transcript.jsonl",
+      "content_hash": "/5a/a73ace95f4/1/content_hash.txt",
+      "prompt": "/5a/a73ace95f4/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 176312,
+    "input_tokens": 261429,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 16051691,
-    "output_tokens": 45059,
-    "api_call_count": 133
+    "cache_read_tokens": 18148527,
+    "output_tokens": 55363,
+    "api_call_count": 172
   },
   "redaction": {
-    "replacements": 38,
+    "replacements": 82,
     "layers": {
-      "betterleaks": 96,
+      "betterleaks": 144,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 2,
-      "credentialed_uri": 24,
-      "entropy": 12,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 43,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -368,5 +374,6 @@
   },
   "written_by_commits": [
     "719cc99fdaad838a5edc2157f72db53c5ba7afaf"
-  ]
+  ],
+  "has_review": true
 }

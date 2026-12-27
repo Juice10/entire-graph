@@ -2,8 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "b1c6601dc94c",
   "strategy": "manual-commit",
-  "branch": "graph/3500-java-receivers",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     ".github/workflows/merge-base-compare.yml",
     ".gitignore",
@@ -263,24 +262,31 @@
       "compact_transcript": "/b1/c6601dc94c/0/transcript.jsonl",
       "content_hash": "/b1/c6601dc94c/0/content_hash.txt",
       "prompt": "/b1/c6601dc94c/0/prompt.txt"
+    },
+    {
+      "metadata": "/b1/c6601dc94c/1/metadata.json",
+      "transcript": "/b1/c6601dc94c/1/full.jsonl",
+      "compact_transcript": "/b1/c6601dc94c/1/transcript.jsonl",
+      "content_hash": "/b1/c6601dc94c/1/content_hash.txt",
+      "prompt": "/b1/c6601dc94c/1/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 112481,
+    "input_tokens": 194528,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 3658390,
-    "output_tokens": 16461,
-    "api_call_count": 51
+    "cache_read_tokens": 6051932,
+    "output_tokens": 27893,
+    "api_call_count": 97
   },
   "redaction": {
-    "replacements": 18,
+    "replacements": 64,
     "layers": {
-      "betterleaks": 48,
+      "betterleaks": 96,
       "connection_string": 0,
       "credential_key": 0,
-      "credential_value": 1,
-      "credentialed_uri": 12,
-      "entropy": 5,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 38,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
@@ -288,5 +294,6 @@
   },
   "written_by_commits": [
     "14aecd6a08b281b191489115feff08d457e64dad"
-  ]
+  ],
+  "has_review": true
 }

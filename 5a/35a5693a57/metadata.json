@@ -50,11 +50,11 @@
     }
   ],
   "token_usage": {
-    "input_tokens": 138,
-    "cache_creation_tokens": 114187,
-    "cache_read_tokens": 26255960,
-    "output_tokens": 71911,
-    "api_call_count": 69
+    "input_tokens": 2,
+    "cache_creation_tokens": 1250,
+    "cache_read_tokens": 436960,
+    "output_tokens": 901,
+    "api_call_count": 1
   },
   "redaction": {
     "replacements": 2,
@@ -71,6 +71,7 @@
     }
   },
   "written_by_commits": [
-    "5fd761e04d00407713d9eba1e2857a0418de4f5d"
+    "5fd761e04d00407713d9eba1e2857a0418de4f5d",
+    "7e96aa52fbd6895b35bd1a76fa8ed108a13903cd"
   ]
 }

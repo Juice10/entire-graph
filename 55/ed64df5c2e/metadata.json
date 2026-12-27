@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "55ed64df5c2e",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/core"
+  ],
+  "sessions": [
+    {
+      "metadata": "/55/ed64df5c2e/0/metadata.json",
+      "transcript": "/55/ed64df5c2e/0/full.jsonl",
+      "compact_transcript": "/55/ed64df5c2e/0/transcript.jsonl",
+      "content_hash": "/55/ed64df5c2e/0/content_hash.txt",
+      "prompt": "/55/ed64df5c2e/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 74,
+    "cache_creation_tokens": 48082,
+    "cache_read_tokens": 12134910,
+    "output_tokens": 30360,
+    "api_call_count": 37,
+    "subagent_tokens": {
+      "input_tokens": 119,
+      "cache_creation_tokens": 156611,
+      "cache_read_tokens": 5804772,
+      "output_tokens": 6192,
+      "api_call_count": 60
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "771c3f40fcd285eb72db6e7e6614c658ad8b3cd1"
+  ]
+}

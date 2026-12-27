@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_017bJ2GhwVPWFbLGXu3b6r4x",
+  "agent_id": "ab282137baa1f560a",
+  "subagent_type": "general-purpose",
+  "task_description": "Cold check fix commits 3504",
+  "token_usage": {
+    "input_tokens": 15,
+    "cache_creation_tokens": 102660,
+    "cache_read_tokens": 445892,
+    "output_tokens": 10777,
+    "api_call_count": 8
+  },
+  "started_at": "2026-12-26T17:36:44.11649-08:00",
+  "completed_at": "2026-12-26T17:40:39.511084-08:00"
+}

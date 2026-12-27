@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "b50479ecd311",
+  "session_id": "c1d7ffbe-bcd3-48e9-9d00-e522c09a661c",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T20:45:56.281501Z",
+  "branch": "graph/3704-powershell-call-operator",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3704-powershell-call-operator.md",
+    "docs/language-support.md",
+    "internal/corpus/testdata/cases/powershell-call-operator-literal-names.calls",
+    "internal/corpus/testdata/cases/powershell-call-operator-literal-names.fixture",
+    "internal/corpus/testdata/cases/powershell-call-operator-literal-names.golden",
+    "rust/graph-core/src/edges/powershell.rs",
+    "rust/graph-core/src/syntax/powershell.rs"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "b37cf1d28f6d",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 76,
+    "cache_creation_tokens": 102633,
+    "cache_read_tokens": 3092776,
+    "output_tokens": 29877,
+    "api_call_count": 38
+  },
+  "session_token_usage": {
+    "input_tokens": 76,
+    "cache_creation_tokens": 102633,
+    "cache_read_tokens": 3092776,
+    "output_tokens": 29877,
+    "api_call_count": 38
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

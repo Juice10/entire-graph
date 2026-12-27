@@ -3,32 +3,31 @@
   "checkpoint_id": "327ca5dbc812",
   "session_id": "01a2b4c6-515d-75f0-9a10-c139850eae59",
   "strategy": "manual-commit",
-  "created_at": "2026-12-27T00:18:53.553341Z",
+  "created_at": "2026-12-27T00:21:48.30372Z",
   "branch": "graph/3486-agent-hooks",
   "checkpoints_count": 1,
   "files_touched": [
-    "scripts/entire-graph-prompt-context.py",
-    "scripts/entire-graph-prompt-context_integration_test.py",
-    "scripts/entire-graph-prompt-context_test.py",
-    "scripts/testdata/graph-hook-events.json"
+    "internal/sem/search_store.go"
   ],
   "agent": "Codex",
   "model": "gpt-6.3-astra",
   "previous_checkpoint_id": "",
-  "compact_transcript_start": 0,
+  "checkpoint_transcript_start": 985,
+  "transcript_lines_at_start": 985,
+  "compact_transcript_start": 147,
   "token_usage": {
-    "input_tokens": 168011,
+    "input_tokens": 14389,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 9528505,
-    "output_tokens": 50651,
-    "api_call_count": 93
+    "cache_read_tokens": 2388919,
+    "output_tokens": 5094,
+    "api_call_count": 14
   },
   "session_token_usage": {
-    "input_tokens": 168011,
+    "input_tokens": 182400,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 9528505,
-    "output_tokens": 50651,
-    "api_call_count": 93
+    "cache_read_tokens": 11917424,
+    "output_tokens": 55745,
+    "api_call_count": 107
   },
   "redaction": {
     "replacements": 18,

@@ -5,10 +5,7 @@
   "branch": "graph/3486-agent-hooks",
   "checkpoints_count": 1,
   "files_touched": [
-    "scripts/entire-graph-prompt-context.py",
-    "scripts/entire-graph-prompt-context_integration_test.py",
-    "scripts/entire-graph-prompt-context_test.py",
-    "scripts/testdata/graph-hook-events.json"
+    "internal/sem/search_store.go"
   ],
   "sessions": [
     {
@@ -16,15 +13,15 @@
       "transcript": "/32/7ca5dbc812/0/full.jsonl",
       "compact_transcript": "/32/7ca5dbc812/0/transcript.jsonl",
       "content_hash": "/32/7ca5dbc812/0/content_hash.txt",
-      "prompt": "/32/7ca5dbc812/0/prompt.txt"
+      "prompt": ""
     }
   ],
   "token_usage": {
-    "input_tokens": 168011,
+    "input_tokens": 14389,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 9528505,
-    "output_tokens": 50651,
-    "api_call_count": 93
+    "cache_read_tokens": 2388919,
+    "output_tokens": 5094,
+    "api_call_count": 14
   },
   "redaction": {
     "replacements": 18,
@@ -41,6 +38,7 @@
     }
   },
   "written_by_commits": [
-    "9af81ce1674dffc8c4b8c507d26ac6210bca5ef2"
+    "9af81ce1674dffc8c4b8c507d26ac6210bca5ef2",
+    "8c2274c158e0578dbdfdff78500b07c0d7ae59f9"
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01VU942MbbLsbDMe4dR5kCMJ",
+  "agent_id": "a64de59d4e564e35c",
+  "subagent_type": "general-purpose",
+  "task_description": "Cold check MATLAB reader diff",
+  "token_usage": {
+    "input_tokens": 15,
+    "cache_creation_tokens": 99852,
+    "cache_read_tokens": 486787,
+    "output_tokens": 9145,
+    "api_call_count": 8
+  },
+  "started_at": "2026-12-26T17:26:15.415817-08:00",
+  "completed_at": "2026-12-26T17:31:32.681506-08:00"
+}

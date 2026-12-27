@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "aba87c37efe7",
+  "strategy": "manual-commit",
+  "branch": "graph/3700-bare-call-reach",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/language-support.md",
+    "internal/corpus/testdata/corpus/case-0887.golden",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/full_c.rs",
+    "rust/graph-core/src/edges/full_calls.rs",
+    "rust/graph-core/src/edges/full_calls/hierarchy.rs",
+    "rust/graph-core/src/edges/reach.rs",
+    "rust/graph-core/src/syntax/bare_calls.rs",
+    "tools/mergebasecompare/intended-removals/3700-bare-call-reach.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ab/a87c37efe7/0/metadata.json",
+      "transcript": "/ab/a87c37efe7/0/full.jsonl",
+      "compact_transcript": "/ab/a87c37efe7/0/transcript.jsonl",
+      "content_hash": "/ab/a87c37efe7/0/content_hash.txt",
+      "prompt": "/ab/a87c37efe7/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 38,
+    "cache_creation_tokens": 43707,
+    "cache_read_tokens": 9578096,
+    "output_tokens": 31326,
+    "api_call_count": 19
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "619d0e83d81afe43e4c1a36778bac3294c1e3330"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "f4704369ae5f",
+  "session_id": "01a2b4e6-30f4-7ff3-8e39-7466f6ead369",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T00:54:07.162702Z",
+  "branch": "graph/3688-recall-benchmark",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/test.yml",
+    "bench/search/README.md",
+    "bench/search/recall.py",
+    "bench/search/test_recall.py",
+    "docs/benchmarks.md"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 148201,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8890021,
+    "output_tokens": 51592,
+    "api_call_count": 100
+  },
+  "session_token_usage": {
+    "input_tokens": 148201,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8890021,
+    "output_tokens": 51592,
+    "api_call_count": 100
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

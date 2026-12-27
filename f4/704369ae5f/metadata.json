@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "f4704369ae5f",
+  "strategy": "manual-commit",
+  "branch": "graph/3688-recall-benchmark",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/test.yml",
+    "bench/search/README.md",
+    "bench/search/recall.py",
+    "bench/search/test_recall.py",
+    "docs/benchmarks.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f4/704369ae5f/0/metadata.json",
+      "transcript": "/f4/704369ae5f/0/full.jsonl",
+      "compact_transcript": "/f4/704369ae5f/0/transcript.jsonl",
+      "content_hash": "/f4/704369ae5f/0/content_hash.txt",
+      "prompt": "/f4/704369ae5f/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 148201,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8890021,
+    "output_tokens": 51592,
+    "api_call_count": 100
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 50,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "e261b39b6996c279eda020b928146200e7f25fc2"
+  ]
+}

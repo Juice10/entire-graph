@@ -1,0 +1,61 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "ad8706757550",
+  "strategy": "manual-commit",
+  "branch": "graph/3699-missing-repo-path",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3699-missing-repo-path.md",
+    "docs/agent-coordination.md",
+    "docs/commands.md",
+    "internal/agentsetup/migration.go",
+    "internal/cli/cache_command.go",
+    "internal/cli/doctor_repo_key_test.go",
+    "internal/cli/repo_path_test.go",
+    "internal/cli/root.go",
+    "internal/cli/stats.go",
+    "internal/cli/stats_cursor_test.go",
+    "scripts/go-test-tiers.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ad/8706757550/0/metadata.json",
+      "transcript": "/ad/8706757550/0/full.jsonl",
+      "compact_transcript": "/ad/8706757550/0/transcript.jsonl",
+      "content_hash": "/ad/8706757550/0/content_hash.txt",
+      "prompt": "/ad/8706757550/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 169,
+    "cache_creation_tokens": 166498,
+    "cache_read_tokens": 9186248,
+    "output_tokens": 51765,
+    "api_call_count": 83,
+    "subagent_tokens": {
+      "input_tokens": 49,
+      "cache_creation_tokens": 93265,
+      "cache_read_tokens": 1698029,
+      "output_tokens": 12734,
+      "api_call_count": 25
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "b823d2ae79b62eea327064d3cf7379c79b186084"
+  ]
+}

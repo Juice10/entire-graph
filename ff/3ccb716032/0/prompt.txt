@@ -1,0 +1,95 @@
+Implement Trail 3692 in `entireio/entire-graph`.
+
+You are the implementer. Work in this session, in a clone of `entireio/entire-graph`, with sub-agents as described below, and finish with one structured report.
+
+## 1. Read the existing trail (do not recreate or edit its intent)
+Read the trail ID from the first line above and run `entire trail show <id> --project gh/entireio --json`. Treat its title, intent, "Done when" criteria, and any linked GitHub issue verbatim as the source of truth:
+- Outside the trail's target area, output must equal `origin/main`.
+- Derive the branch name (`fix/<id>-<slug>` or `feat/<id>-<slug>`) and issue reference (`Refs #<issue>` — never `Fixes #<issue>` if the issue covers more than this trail) directly from the trail.
+- Do not change this trail's intent. If anything in it is wrong, ambiguous, or raises a product-level contract trade-off (e.g., single-file vs cross-file resolution), note it in a trail comment and in your final report.
+
+## Use sub-agents to go faster
+Start sub-agents for independent work in parallel, and wait for all of them before moving on:
+- **Step 2 (in parallel after building main):**
+  1. **Reproducer**: reproduce every target case plus preserved control cases on the `origin/main` Rust engine (and compare against the Go engine), returning exact commands and outputs.
+  2. **Engine & Test Auditor**: map how the target behaviour works in both the Go implementation and `rust/graph-core`, identify every behaviour difference relevant to this trail, and recommend whether `rust/graph-core` needs a targeted fix or a clean core-abstraction replacement.
+- **Step 4 (in parallel where files are disjoint):**
+  1. While you implement the Rust engine changes in `rust/graph-core`, one sub-agent wires the parity/regression/control tests in Go, and another updates any affected docs and adds a `changelog.d/<kind>/` fragment. Assign explicit disjoint file ownership before starting.
+- **Before Step 6:** start one independent **Reviewer** sub-agent that receives only this trail and the branch name (not your reasoning). Have it re-verify every "Done when" criterion, check for bloated diffs, weakened or duplicated tests, stale comments, unintended changes outside scope, and `merge-base compare` regressions. Fix everything it finds before opening the PR.
+- **Step 6:** if any non-flake CI check fails, spawn a sub-agent immediately to reproduce it locally while you inspect the log.
+
+Sub-agent rules: give each a self-contained brief (trail ID, main build path, owned files, what to return). Record every sub-agent session ID you spawn so you can attach them to the trail's commit checkpoint in Step 6. They use Entire Graph (`query`, `def`, `neighbors`, `impact`) to navigate. They do not push, open PRs, resolve/dismiss findings, or merge. Verify their outputs and kill every sub-agent before writing your final report.
+
+## 2. Build current `origin/main` and reproduce
+- `git fetch origin` and confirm `origin/main` matches `gh api repos/entireio/entire-graph/commits/main --jq .sha`.
+- Build `origin/main` (`mise run build`) in a scratch worktree outside the repo (`/tmp/entire-graph-main`; pass `MISE_TRUSTED_CONFIGPATHS` and `MISE_STATE_DIR=/tmp/mise-state` if needed). Remove the scratch worktree before your final report.
+- Write self-contained fixtures for every "Done when" case and confirm failures on `origin/main`'s Rust engine (and that the Go engine already handles them as described).
+- If any case already passes on `origin/main`, record the evidence in a trail comment before deciding how to proceed.
+
+## 3. Branch, worktree, and session binding
+- Link a new branch to this trail from `main` (`entire trail link <id> --branch-action create --base main`), then `entire trail checkout <id> --worktree`.
+- Work ONLY in that worktree. Immediately verify `entire session current --json` is attached to the worktree (adopt the session into the worktree if needed) so commits carry `Entire-Checkpoint` trailers and show up in `entire trail sessions <id>`.
+
+## 4. Design check & implement
+- Navigate the codebase using the `origin/main` Entire Graph build (`query`, `def`, `neighbors`, `impact`); record any genuinely wrong/empty answers under "Graph faults met" (macOS sandbox `os.Root`/`statat` errors are sandbox restrictions, not Graph faults — run Graph/Go tests unsandboxed when needed).
+- **Architecture & diff-size guardrail (before editing `rust/graph-core`):**
+  - Compare the existing Rust data model against the Go implementation. If the Rust model lacks the core abstraction needed (e.g., lexical scopes/bindings, iterative traversal), replace it cleanly once before coding rather than bolting ad-hoc walkers onto the old structure.
+  - Stay strictly proportional to this trail's criteria — do not port unrelated Go-engine edge cases just for completeness.
+  - Prefer iterative worklists bounded by the shared work budget over deep call-stack recursion so pathological inputs neither overflow the stack nor falsely trigger budget errors on normal deep trees.
+- **Test placement guardrail:**
+  - Keep end-to-end Go vs Rust parity cases in the shared Go test harness (avoid duplicating the same scenarios in both Go parity tests and Rust unit tests).
+  - Reserve Rust `#[cfg(test)]` unit tests for Rust-only internals (budget/depth guards, malformed-file recovery, Unicode/byte-offset safety).
+- **Changelog:** do NOT edit `CHANGELOG.md` directly (CI rejects direct edits). Add a fragment under `changelog.d/<kind>/` following existing fragments' format.
+- Update any docs made untrue by the change.
+
+## 5. Local verification before every push
+Run inside the worktree with `GIT_TERMINAL_PROMPT=0` and `</dev/null`:
+1. `mise run build:rust && mise run build`
+2. `mise run lint:rust && mise run test:rust`
+3. **Full affected Go test prefix** against the freshly built Rust binary (`export ENTIRE_GRAPH_RUST_BINARY="$PWD/standalone-graph"`): run the entire language/subsystem prefix in the affected Go package (e.g., `go test -count=1 ./internal/sem -run 'TestGo'`), not just the newly edited test file, plus any affected `internal/identity` or non-target control fixture tests.
+4. **`mise run compare:merge-base`** — mandatory for Rust parser/resolver changes. If fixing false positives removes bogus records from corpus fixtures, inspect every diff carefully and record each intentional removal (with reason) in `tools/mergebasecompare/intended-removals.txt` in the same commit, then re-run until green.
+5. `mise run fmt && mise run vet && mise run test:changelog`
+6. Run `./entire-graph diff --base $(git merge-base origin/main HEAD) --head HEAD --json` and `./entire-graph risk --base $(git merge-base origin/main HEAD) --head HEAD`; verify every changed entity is intentional and include a concise summary in the PR description.
+(Skip the full 30-minute local `go test ./...` / `test:race` matrix during iteration; let PR CI run the full sharded cross-OS matrix.)
+
+## 6. Pull request, session attachment, review-first loop, and CI
+- Commit and push the branch. Confirm `entire/checkpoints/v1` pushed cleanly; if the pre-push hook fails on a large pack, retry `git -c http.postBuffer=524288000 push origin entire/checkpoints/v1` and verify `entire trail sessions <id>`.
+- **Attach only the sub-agent sessions spawned in this run (never touch unrelated sessions from other tools or trails):**
+  - Once you have the main implementation commit `<sha>` (with its `Entire-Checkpoint` trailer), run `entire session attach <subagent-session-id> --agent antigravity --commit <sha> --force` (add `--review` for the independent Reviewer sub-agent) sequentially for each sub-agent you spawned for this trail.
+  - Verify they appear in `entire trail sessions <id>` and were pushed to `origin/entire/checkpoints/v1`.
+  - Note: the "no user prompts were parsed" warning on Antigravity sub-agent transcripts is benign — the full transcript is still stored.
+- Open the PR via `entire trail ci-pr <id>`, preserving Entire's hidden shadow-PR markers (`<!-- entire-trail-link-start/end -->` and `<!-- entire-shadow-pr -->`). Include:
+  - `Refs #<issue>` if there is a linked issue (**do NOT write `Fixes #<issue>`** if it covers more than this trail).
+  - The Go vs Rust parity table for this trail's area (noting what is fixed here vs intentionally out of scope).
+  - Explicit documentation of any deliberate engine contract (e.g., single-file vs cross-file scope) so review agents have that context on the first run.
+  - The semantic-diff / risk summary against the merge base.
+  - Do NOT dump unrelated inventories (e.g., lists of unrelated tests) onto the trail or PR unless explicitly requested for a specific audience.
+- Immediately run `entire trail ready <id>` so all hosted review agents activate while GitHub Actions CI runs.
+- **Review-first loop (using non-blocking timers, never shell `sleep`):**
+  - **Do NOT wait for CI if open review findings are already visible.** Wait until all hosted review agents have settled on HEAD (`reviewed_head: true`, `agents_settled: true`, including slower agents like `Code review`), then batch all valid fixes into one commit, verify locally (Step 5), push, resolve each fixed finding (`entire trail finding resolve <finding-id> --trail <id> -m "..."`), and trigger `entire trail rerun-review <id>`.
+  - **If a finding is genuinely wrong / false positive:** reply with concrete source/test evidence and **dismiss it** (`entire trail finding dismiss <id> <finding-id> -m "..."`).
+  - Once review settles with **0 open findings** (including `low`) and 0 unanswered PR review comments, wait for all PR checks in `gh pr checks` to settle (0 failing, 0 pending; merge `origin/main` first if a conflict prevented full CI).
+  - **CI runner flakes:** if a CI failure is verified from the job log to be an unrelated infra/runner flake (e.g., Windows `WinError 32` temp-file lock), run `gh run rerun <run-id> --failed` once instead of modifying code.
+  - Stop after 3 honest attempts on any persistent failure.
+
+## 7. Merge
+- Only when all CI checks are green and `Open: 0` findings on the current HEAD, run `entire trail merge <id> --dry-run`.
+- If `--dry-run` passes, run `entire trail merge <id>`.
+- If `--dry-run` refuses (e.g. blocking `approvals` gate), stop and report the exact gate. Never pass `--force` or `--yes` to `entire trail merge`, never approve the trail, never enable auto-merge, and never comment on or close the linked GitHub issue directly.
+
+## Limits
+- Stay strictly inside this trail. Note unrelated bugs or broader design trade-offs in the final report; fix one only if it blocks you.
+- Write every fixture yourself; do not fetch/clone external projects or copy external test data.
+- Never name another product anywhere (code, tests, branch name, commits, PR, trail comments, shell commands).
+- No benchmark runs, no force-push, no edits outside the worktree, no weakening/skipping tests or blindly regenerating goldens.
+
+## Final Report
+Deliver one structured report with:
+1. Trail (ID + URL), branch, PR (+ URL), merged or not and exact blocking gate(s) if unmerged.
+2. What was implemented (Rust changes, parity test wiring, `intended-removals.txt` if any, `changelog.d` fragment, docs).
+3. Go vs Rust parity table for this trail's scope (plus any contract/design trade-offs worth a follow-up).
+4. Checks run locally and in PR CI with results.
+5. Semantic-diff and risk summary (`merge-base..HEAD`).
+6. "Graph faults met" (distinguishing real Graph issues from macOS sandbox quirks).
+7. Anything left open (e.g. `approvals` gate, dismissed false positives).
+8. Output of `entire session current --json` and `entire trail sessions <id>` (showing parent + attached sub-agent sessions).

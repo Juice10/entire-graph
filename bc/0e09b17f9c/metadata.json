@@ -1,0 +1,36 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "bc0e09b17f9c",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/core"
+  ],
+  "sessions": [
+    {
+      "metadata": "/bc/0e09b17f9c/0/metadata.json",
+      "transcript": "/bc/0e09b17f9c/0/full.jsonl",
+      "compact_transcript": "/bc/0e09b17f9c/0/transcript.jsonl",
+      "content_hash": "/bc/0e09b17f9c/0/content_hash.txt",
+      "prompt": "/bc/0e09b17f9c/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "f115b4ae15e807eacf656ed74582658ca1bc7ca0"
+  ]
+}

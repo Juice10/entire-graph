@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "5835c9415612",
+  "strategy": "manual-commit",
+  "branch": "graph/3668-isolate-cargo",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/merge-base-compare_test.py",
+    "tools/mergebasecompare/README.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/58/35c9415612/0/metadata.json",
+      "transcript": "/58/35c9415612/0/full.jsonl",
+      "compact_transcript": "/58/35c9415612/0/transcript.jsonl",
+      "content_hash": "/58/35c9415612/0/content_hash.txt",
+      "prompt": "/58/35c9415612/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 88428,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1591234,
+    "output_tokens": 11003,
+    "api_call_count": 27
+  },
+  "redaction": {
+    "replacements": 16,
+    "layers": {
+      "betterleaks": 48,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 1,
+      "credentialed_uri": 12,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "51dac920bb4cdfde1a93718d8dd08fa3904f4f4f"
+  ]
+}

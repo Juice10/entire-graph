@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "830c8f873838",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/testdata/corpus/case-1365.golden",
+    "rust/graph-core/src/syntax/run_scripts.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/83/0c8f873838/0/metadata.json",
+      "transcript": "/83/0c8f873838/0/full.jsonl",
+      "compact_transcript": "/83/0c8f873838/0/transcript.jsonl",
+      "content_hash": "/83/0c8f873838/0/content_hash.txt",
+      "prompt": "/83/0c8f873838/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 4651,
+    "cache_read_tokens": 2150082,
+    "output_tokens": 2901,
+    "api_call_count": 4
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "9bf49b730a5a91bde7152a5cbbf69c89832e07ea"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "f9c0af6d7b6f",
+  "strategy": "manual-commit",
+  "branch": "graph/3700-bare-call-reach",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/core"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f9/c0af6d7b6f/0/metadata.json",
+      "transcript": "/f9/c0af6d7b6f/0/full.jsonl",
+      "compact_transcript": "/f9/c0af6d7b6f/0/transcript.jsonl",
+      "content_hash": "/f9/c0af6d7b6f/0/content_hash.txt",
+      "prompt": "/f9/c0af6d7b6f/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 2,
+    "cache_creation_tokens": 1553,
+    "cache_read_tokens": 321220,
+    "output_tokens": 739,
+    "api_call_count": 1
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "3cac89ac1f011c1220f35ff62ec7591d29fb683d"
+  ]
+}

@@ -2,7 +2,7 @@
   "cli_version": "0.14.2-nightly.202612240615.360fff117",
   "checkpoint_id": "ff3ccb716032",
   "strategy": "manual-commit",
-  "checkpoints_count": 4,
+  "checkpoints_count": 5,
   "files_touched": [
     "changelog.d/fixed/3692-go-routes-package.md",
     "docs/semantic-provider-requirements.md",
@@ -41,14 +41,20 @@
       "transcript": "/ff/3ccb716032/3/full.jsonl",
       "content_hash": "/ff/3ccb716032/3/content_hash.txt",
       "prompt": ""
+    },
+    {
+      "metadata": "/ff/3ccb716032/4/metadata.json",
+      "transcript": "/ff/3ccb716032/4/full.jsonl",
+      "content_hash": "/ff/3ccb716032/4/content_hash.txt",
+      "prompt": ""
     }
   ],
   "token_usage": {
-    "input_tokens": 1103018,
+    "input_tokens": 1191770,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 15546521,
-    "output_tokens": 175974,
-    "api_call_count": 118
+    "cache_read_tokens": 16208793,
+    "output_tokens": 201403,
+    "api_call_count": 137
   },
   "redaction": {
     "replacements": 3,

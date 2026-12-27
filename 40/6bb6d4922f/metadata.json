@@ -1,0 +1,36 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "406bb6d4922f",
+  "strategy": "manual-commit",
+  "branch": "graph/3504-matlab",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/identity/revisions/languages/matlab"
+  ],
+  "sessions": [
+    {
+      "metadata": "/40/6bb6d4922f/0/metadata.json",
+      "transcript": "/40/6bb6d4922f/0/full.jsonl",
+      "compact_transcript": "/40/6bb6d4922f/0/transcript.jsonl",
+      "content_hash": "/40/6bb6d4922f/0/content_hash.txt",
+      "prompt": "/40/6bb6d4922f/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "33c7545eadab47a62e0c8306a42c119b048edb95"
+  ]
+}

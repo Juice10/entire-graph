@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "e6ab1b6ca582",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/testdata/cases/desktop-bridge-invoke-command.calls",
+    "internal/corpus/testdata/cases/desktop-bridge-invoke-command.fixture",
+    "internal/corpus/testdata/cases/desktop-bridge-invoke-command.golden",
+    "internal/corpus/testdata/cases/workflow-run-scripts.calls",
+    "internal/corpus/testdata/cases/workflow-run-scripts.fixture",
+    "internal/corpus/testdata/cases/workflow-run-scripts.golden",
+    "rust/graph-core/src/syntax/desktop_bridge.rs",
+    "rust/graph-core/src/syntax/http_routes.rs",
+    "rust/graph-core/src/yaml/run_scripts.rs",
+    "rust/graph-core/src/yaml/workflows.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/e6/ab1b6ca582/0/metadata.json",
+      "transcript": "/e6/ab1b6ca582/0/full.jsonl",
+      "compact_transcript": "/e6/ab1b6ca582/0/transcript.jsonl",
+      "content_hash": "/e6/ab1b6ca582/0/content_hash.txt",
+      "prompt": "/e6/ab1b6ca582/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 48,
+    "cache_creation_tokens": 27421,
+    "cache_read_tokens": 9172687,
+    "output_tokens": 17774,
+    "api_call_count": 24
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "66a15d841d94aaa42cf2000e6ab0836231ec7859"
+  ]
+}

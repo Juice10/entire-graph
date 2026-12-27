@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "d1e918516e8c",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3482-test-import-links.md",
+    "docs/semantic-provider-requirements.md",
+    "internal/corpus/testdata/cases/test-link-import-go.calls",
+    "internal/corpus/testdata/cases/test-link-import-go.fixture",
+    "internal/corpus/testdata/cases/test-link-import-go.golden",
+    "internal/corpus/testdata/cases/test-link-import-java.calls",
+    "internal/corpus/testdata/cases/test-link-import-java.fixture",
+    "internal/corpus/testdata/cases/test-link-import-java.golden",
+    "internal/corpus/testdata/cases/test-link-import-python.calls",
+    "internal/corpus/testdata/cases/test-link-import-python.fixture",
+    "internal/corpus/testdata/cases/test-link-import-python.golden",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/test_calls.rs",
+    "rust/graph-core/src/lib.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d1/e918516e8c/0/metadata.json",
+      "transcript": "/d1/e918516e8c/0/full.jsonl",
+      "compact_transcript": "/d1/e918516e8c/0/transcript.jsonl",
+      "content_hash": "/d1/e918516e8c/0/content_hash.txt",
+      "prompt": "/d1/e918516e8c/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "ba2c7741997f609baddf85cd9cbf73554c3258f2"
+  ]
+}

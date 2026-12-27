@@ -1,0 +1,80 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "b0b090f7889e",
+  "session_id": "7a18a19b-f369-4ba2-a1d0-c198eac7b4dc",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T00:09:23.752412Z",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3482-recursive-calls.md",
+    "docs/semantic-provider-requirements.md",
+    "internal/cli/impact.go",
+    "internal/cli/impact_paths.go",
+    "internal/cli/impact_paths_test.go",
+    "internal/cli/neighbors.go",
+    "internal/corpus/testdata/cases/recursion-self-call.calls",
+    "internal/corpus/testdata/cases/recursion-self-call.fixture",
+    "internal/corpus/testdata/cases/recursion-self-call.golden",
+    "internal/sem/evidence.go",
+    "internal/sem/profile_test_scope_test.go",
+    "internal/sem/provider.go",
+    "internal/sem/search_graphrank.go",
+    "internal/sem/search_graphrank_test.go",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/full_c.rs",
+    "rust/graph-core/src/edges/full_calls.rs",
+    "rust/graph-core/src/edges/full_calls/python_calls.rs",
+    "rust/graph-core/src/edges/full_go.rs",
+    "rust/graph-core/src/lib.rs"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "6e5a359b0177",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 257,
+    "cache_creation_tokens": 257381,
+    "cache_read_tokens": 21631380,
+    "output_tokens": 87130,
+    "api_call_count": 128,
+    "subagent_tokens": {
+      "input_tokens": 303,
+      "cache_creation_tokens": 313183,
+      "cache_read_tokens": 10855420,
+      "output_tokens": 22088,
+      "api_call_count": 152
+    },
+    "subagent_tokens_complete": true
+  },
+  "session_token_usage": {
+    "input_tokens": 257,
+    "cache_creation_tokens": 257381,
+    "cache_read_tokens": 21631380,
+    "output_tokens": 87130,
+    "api_call_count": 128,
+    "subagent_tokens": {
+      "input_tokens": 303,
+      "cache_creation_tokens": 313183,
+      "cache_read_tokens": 10855420,
+      "output_tokens": 22088,
+      "api_call_count": 152
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

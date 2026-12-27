@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_012pmPBFiwu3YjAgmnW45P4c",
+  "agent_id": "acd24da3d0cc96255",
+  "subagent_type": "Explore",
+  "task_description": "Locate test-link and bridge code",
+  "token_usage": {
+    "input_tokens": 72,
+    "cache_creation_tokens": 84369,
+    "cache_read_tokens": 1913759,
+    "output_tokens": 6398,
+    "api_call_count": 36
+  },
+  "started_at": "2026-12-26T15:34:23.935979-08:00",
+  "completed_at": "2026-12-26T15:37:46.086424-08:00"
+}

@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01JRQYmuCWuWzMPHANpvS54h",
+  "agent_id": "a653f7ca468097ed6",
+  "subagent_type": "Explore",
+  "task_description": "Inventory self-call filters",
+  "token_usage": {
+    "input_tokens": 100,
+    "cache_creation_tokens": 91442,
+    "cache_read_tokens": 2818888,
+    "output_tokens": 9270,
+    "api_call_count": 50
+  },
+  "started_at": "2026-12-26T15:34:23.506474-08:00",
+  "completed_at": "2026-12-26T15:39:31.489817-08:00"
+}

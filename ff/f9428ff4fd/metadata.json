@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "fff9428ff4fd",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/testdata/cases/desktop-bridge-invoke-command.fixture",
+    "internal/corpus/testdata/cases/desktop-bridge-invoke-command.golden"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ff/f9428ff4fd/0/metadata.json",
+      "transcript": "/ff/f9428ff4fd/0/full.jsonl",
+      "compact_transcript": "/ff/f9428ff4fd/0/transcript.jsonl",
+      "content_hash": "/ff/f9428ff4fd/0/content_hash.txt",
+      "prompt": "/ff/f9428ff4fd/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 2964,
+    "cache_read_tokens": 1407418,
+    "output_tokens": 2471,
+    "api_call_count": 3
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "6db896d4819f62c77a485edad6a80d0793455f44"
+  ]
+}

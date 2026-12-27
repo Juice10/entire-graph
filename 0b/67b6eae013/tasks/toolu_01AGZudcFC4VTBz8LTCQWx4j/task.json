@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01AGZudcFC4VTBz8LTCQWx4j",
+  "agent_id": "ae3e4f31dddfa8580",
+  "subagent_type": "general-purpose",
+  "task_description": "Cold review of trail 3700 diff",
+  "token_usage": {
+    "input_tokens": 35,
+    "cache_creation_tokens": 119276,
+    "cache_read_tokens": 1453778,
+    "output_tokens": 12276,
+    "api_call_count": 18
+  },
+  "started_at": "2026-12-27T13:13:41.772313-08:00",
+  "completed_at": "2026-12-27T13:17:13.321802-08:00"
+}

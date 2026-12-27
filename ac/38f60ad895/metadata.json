@@ -1,0 +1,70 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "ac38f60ad895",
+  "strategy": "manual-commit",
+  "branch": "graph/3482-unmodeled-edges",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3482-test-import-links.md",
+    "docs/semantic-provider-requirements.md",
+    "internal/corpus/testdata/cases/test-link-marker-csharp.calls",
+    "internal/corpus/testdata/cases/test-link-marker-csharp.fixture",
+    "internal/corpus/testdata/cases/test-link-marker-csharp.golden",
+    "internal/corpus/testdata/cases/test-link-marker-java.calls",
+    "internal/corpus/testdata/cases/test-link-marker-java.fixture",
+    "internal/corpus/testdata/cases/test-link-marker-java.golden",
+    "internal/corpus/testdata/cases/test-link-marker-kotlin.calls",
+    "internal/corpus/testdata/cases/test-link-marker-kotlin.fixture",
+    "internal/corpus/testdata/cases/test-link-marker-kotlin.golden",
+    "internal/corpus/testdata/cases/test-link-marker-python.calls",
+    "internal/corpus/testdata/cases/test-link-marker-python.fixture",
+    "internal/corpus/testdata/cases/test-link-marker-python.golden",
+    "internal/corpus/testdata/cases/test-link-marker-rust.calls",
+    "internal/corpus/testdata/cases/test-link-marker-rust.fixture",
+    "internal/corpus/testdata/cases/test-link-marker-rust.golden",
+    "internal/corpus/testdata/corpus/case-0122.golden",
+    "internal/corpus/testdata/corpus/case-1350.golden",
+    "internal/corpus/testdata/corpus/case-1351.golden",
+    "internal/corpus/testdata/corpus/case-1355.golden",
+    "internal/corpus/testdata/corpus/case-1515.golden",
+    "internal/corpus/testdata/corpus/case-1619.golden",
+    "internal/sem/provider.go",
+    "internal/sem/rust_provider.go",
+    "internal/sem/search_cache.go",
+    "internal/sem/search_store.go",
+    "internal/sem/search_store_test.go",
+    "rust/graph-core/src/edges/rust_tests.rs",
+    "rust/graph-core/src/edges/test_calls.rs",
+    "rust/graph-core/src/model.rs",
+    "rust/graph-core/src/provider.rs",
+    "rust/graph-core/src/symbols.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/test_markers.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ac/38f60ad895/0/metadata.json",
+      "transcript": "/ac/38f60ad895/0/full.jsonl",
+      "compact_transcript": "/ac/38f60ad895/0/transcript.jsonl",
+      "content_hash": "/ac/38f60ad895/0/content_hash.txt",
+      "prompt": "/ac/38f60ad895/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "821976881774a4f1fdd4e992801f14960b11df0e"
+  ]
+}

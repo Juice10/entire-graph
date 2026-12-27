@@ -1,0 +1,113 @@
+# Independent review session — trail #3687, pull request #615
+
+State your model in the first line of your output. You must be Claude Opus 5.5 (`claude-opus-5-5`); if you are any other model, say so and stop.
+
+You are the one independent reviewer of this trail, and you will be resumed for every later confirmation, so keep notes of what you checked. You did not write this code and you never change it: no edit, no commit, no push, no merge, no approval, no finding resolved. Repository `entireio/entire-graph`, clone `/Users/thomi/Projects/entire-graph`; read the branch with `git fetch` and `git diff origin/main...origin/fix/3687-go-routes-rust`, or in a read-only worktree of your own under `~/.cache/graph-orch/`. Do not build or run test suites; at most one focused probe on a fixture you write yourself in your scratch directory, using the shared `main` build or the branch's built binary if one exists.
+
+**Read:** the trail (`entire trail show 3687 --project gh/entireio`): its intent and every "Done when" item. Then the whole diff at head `a7056a6ce`.
+
+**Answer, in this order:**
+1. Each "Done when" item and each clause of the intent: met, not met, or narrowed (say exactly what is missing). A narrowed scope is a fault.
+2. Wrong edges: any place where the change can emit an edge that is not certain (strict first: unknown means no edge). Give a minimal input for each.
+3. Lost edges or changed results outside the trail's subject.
+4. Robustness: any input that can panic, hang or go quadratic.
+5. Tests that would still pass with the code they claim to test removed.
+For each point: file and line, a concrete input, what happens, what should happen. No style remarks. Say plainly when a part is sound. Nothing you write names any outside product or project.
+
+**Later confirmations** arrive as a message with the new head and the list of what was changed: check each of your earlier points against the new head (fixed, not fixed, fixed wrongly), then read only the new diff for new faults. End every report with one line: `VERDICT: clean` or `VERDICT: n points open`.
+
+**For this trail, also answer, briefly:**
+6. The parity test lists 28 intended differences between the two engines and 3 known route losses. For each group of entries (group them by reason): does the trail's intent require the difference, and is the Rust result the strict one? Name any entry where the Rust engine loses a correct route that `main` emits today.
+7. Four rows are listed as "kept as on `main`" for routes beside a `Route`/`Group` callback; the implementation session did not run `main` for them. Read `main`'s code and say whether `main` emits them.
+Keep the whole report under forty lines.
+
+---
+
+<task-notification>
+<task-id>aa54545d2ad3d2d39</task-id>
+<tool-use-id>toolu_014gVBrCowMUu4gfWfxwsmL2</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/181b57e8-0956-4f8d-8c3e-00813b7dfd38/tasks/aa54545d2ad3d2d39.output</output-file>
+<status>completed</status>
+<summary>Agent "Lost edges and hollow tests" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>Fork task: Go route results that change outside the trail's subject (3), and tests that would pass with their code removed (5).
+
+**(3) Lost edges or changed results**
+- **Non-Go output can change, so Done-when 6 can fail.** `routes.rs:230-233` puts every placed, non-inline Go route into the global `reg.handled` set. `edges/routes.rs:331` then drops `route_literal` edges for the same path in every language (`lib.rs:740-749`). So each Go route the branch drops or newly marks unplaced can bring back a JS, Python or Java `route_literal` edge. Each newly placed route (`*gin.Engine`, `*echo.Echo`, `*httprouter.Router` parameters, `go.rs:594-596`, all placed and exact) can remove one.
+- **Undeclared or cross-file receiver.** `router.GET("/x", h)`, with `router` declared in another file of the package: main emits `/x -&gt; h` as placed (`Routers::prefix` returned `""` for unbound names). The branch emits nothing, because `lookup_id` returns None (`go.rs:2128`). This is not covered by intent (a) to (e), and the changelog does not mention it.
+- **Returned ServeMux.** `func New() http.Handler { m := http.NewServeMux(); m.HandleFunc("/x", h); return m }`: main emits `/x -&gt; h` with 0.66 and `ROUTE_PREFIX_UNRESOLVED`; the branch emits nothing (`Origin::place`, `go.rs:139-142`, mountable+returned gives None). This is outside the intent, though the changelog admits it.
+- **Placed becomes unplaced (0.86/exact to 0.66/pattern, leaves `handled`):**
+  - ServeMux passed to any non-serve call: `h := cors(cfg, mux)`. Main counted the text `, mux)` as placed; the branch marks it escaped (`go.rs:3705-3716`).
+  - Field mux served directly: `http.ListenAndServe(":80", s.mux)`. Main placed it; the branch only marks a plain identifier as served (`go.rs:3363`), and field origins start unplaced (`go.rs:4056`).
+  - So Done-when 4 ("routes right today stay") holds for presence but not for metadata in these shapes.
+- **`p := initial` copy.** `const initial="/x"; func f(m *http.ServeMux){ p := initial; m.HandleFunc(p, h) }` loses `/x -&gt; h`. Intent (a) only forbids resolving through a *same-name* constant, and the value here is known. The loss goes beyond the intent: narrowed recall.
+- **Router parameter used as a value.** `func reg(m *http.ServeMux){ m.HandleFunc("/x", h) }; var f = reg` loses `/x`. Main served a parameter with no visible caller (`main go.rs` "Parameters with no visible caller"). Not required by the intent: a loss.
+- **Budget.** There are new charge points before the walk (`collect_fields_and_embedded`, `compute_strip_helpers`, `build_pkg_scope`, `collect_param_value_use`, `go.rs:4012-4128`). A file near the limit can now trip `E_GO_ROUTE_BUDGET_EXCEEDED` and get a whole-file mask where main did not.
+- **Unchanged:** literal masking for `http.Get`/client calls, inline-candidate sort key, the `E_PARSE_ERROR` path and the Tornado and other-language emitters. Ported equivalently.
+
+**(5) Tests**
+- Pattern: 105 of 179 recall cases expect no route.
+  - The ones I sampled (a/*, b/*, c/* at `go_route_recall_test.go:426-700`) are sound: removing the suppression would surface a named or inline route, and same-shape controls exist (`:463`, `:482`, `:536`, `:610`, `:625`, `:653`).
+  - I did not audit all 105.
+- `routes.rs` test `serve_mux_patterns_and_placement`: the branch deleted `assert_eq!(rows[0].resolution, "exact")` and kept only the warning-code checks. `edge()` is unchanged, so a regression in exact/pattern resolution would now pass.
+- `routes_respect_function_scope_and_named_handler_order`, moved to `go.rs:4504`: it keeps its name but has a different fixture. It no longer checks:
+  - function-scope separation (`first` with an inline route on a wrapped mux, versus `second` served);
+  - `reg.handled.contains("/a")`;
+  - the mask count.
+- After the move, nothing at unit level covers the `handled` set or the per-function reset. Removing either would leave this test green.</result>
+<usage><subagent_tokens>103241</subagent_tokens><tool_uses>13</tool_uses><duration_ms>113103</duration_ms></usage>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>a9a0060648a4656c8</task-id>
+<tool-use-id>toolu_01JNv3MRPoBXUTciTjkGhAsn</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-thomi-Projects-entire-graph/181b57e8-0956-4f8d-8c3e-00813b7dfd38/tasks/a9a0060648a4656c8.output</output-file>
+<status>completed</status>
+<summary>Agent "Wrong edges and robustness" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>Scope: wrong or uncertain edges and robustness in `rust/graph-core/src/routes/go.rs` at a7056a6ce. Everything below comes from reading the code end to end. Nothing was built or run.
+
+**(a) Edges that are not certain**
+
+1. **StripPrefix around a closure is missed.** `mark_opaque_in` (go.rs:2185, `if node.ty()==b"func_literal" { continue }`) stops at function literals. Input:
+   `api := http.NewServeMux(); api.HandleFunc("/users", users); http.Handle("/api/", http.StripPrefix("/api", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request){ api.ServeHTTP(w, r) })))`
+   - The closure's `api.ServeHTTP` also sets `served=true` (step_call, the `is_self_serve_method` branch near go.rs:3370).
+   - Emitted: `/users -&gt; users` as exact, 0.86.
+   - Should be: no route; the real path is `/api/users`.
+   - `main` also misses this, since it hides only the identifier text of the last argument.
+2. **`Use` with a spread argument is not checked.** `call_args` (go.rs:317) keeps the `variadic_argument` node. `eval_may_strip` (go.rs:1874) falls to `_ =&gt; false` for it, and `apply_middleware` (go.rs:2066) sets no observer.
+   - Input: `func strip(h http.Handler) http.Handler { return http.StripPrefix("/api", h) }` and `r := chi.NewRouter(); r.Use([]func(http.Handler) http.Handler{strip}...); r.Get("/users", users); http.ListenAndServe(":80", r)`
+   - Emitted: `/users -&gt; users` as exact. Should be: no route.
+   - Same for `mws := []func(http.Handler) http.Handler{strip}; r.Use(mws...)`: the composite literal evaluates to `strip_mw=false`.
+3. **A package variable typed as a root router, with no constructor in the file, is emitted as exact root.** `build_pkg_scope` (go.rs:2532-2541) gives it `Binding::known(..., origin None)`, and `emit` (go.rs:3905, `None =&gt; (String::new(), false)`) places it at the root, not unplaced.
+   - Its `Mount` then marks nothing: `t_oid` is None, and `mark_opaque_in` finds no origin.
+   - Input: `var api *fiber.App` (assigned in another file); `func setup(root *fiber.App){ root.Mount("/api", api) }`; `func routes(){ api.Get("/users", users) }`
+   - Emitted: `/users -&gt; users` as exact, 0.86.
+   - Should be: no route, or at least unplaced, as for parameters. A same-file `Mount` should suppress it.
+   - The same holds for `var mux *http.ServeMux` behind a StripPrefix in another file. `main` emitted these too.
+4. **A middleware held in a func-typed struct field is never resolved.** `eval_may_strip`'s selector branch (go.rs:1877-1895) only consults `method_mask`.
+   - Input: `s.strip = func(h http.Handler) http.Handler { return http.StripPrefix("/api", h) }` (same file); `r.Use(s.strip); r.Get("/x", h)`
+   - Emitted: `/x` as a placed route. Should be: no route.
+5. **Package `var` paths ignore writes from other files.** `build_pkg_scope` (go.rs:2564) drops only vars written in this file.
+   - Input: `var base = "/v1"` and `r.GET(base+"/x", h)` here; `func init(){ base = "/v2" }` in another file.
+   - Emitted: `/v1/x` as exact. Should be: no route, because only constants are certain.
+   - `main`'s `constants(src)` behaves the same; not a regression.
+6. **Sound:**
+   - Parameter, closure-parameter, named-result, receiver and range shadowing all hold: those bindings carry no `const_val`, and local `const_spec` is handled at go.rs:3047. A gin `Group(prefix)` with a parameter `prefix` yields Unknown, so no route.
+   - Field routers carry `unplaced=true` (go.rs:4057). Group or Mount right-hand sides exclude the field.
+   - Parameter routers: a same-file caller passing a group or mounted router taints them. A value use (method value, alias, `go f`/`defer f`) hides them; `go f(...)` and `defer f(...)` calls still go through step_call. Cross-file callers end up unplaced, as intent (e) allows.
+   - `Mount` handling (region, plain router, field target, double mount, cycles capped by `MAX_MOUNT_DEPTH`) is sound.
+
+**(b) Robustness**
+
+7. **No panic found.** Slicing uses node byte offsets on validated UTF-8. `scopes[1..]` always has the package scope. `fn_depth` push and pop are balanced. Every walker is iterative, and `eval_go_string` is capped at depth 32.
+8. **Quadratic, but budgeted.** `compute_strip_helpers` (go.rs:1641) re-walks every body each pass until nothing changes. About 2000 one-line helpers declared in reverse call order use up the budget, so the whole file is masked with `E_GO_ROUTE_BUDGET_EXCEEDED` and every route in it is lost. No hang.
+9. **Uncharged loop.** `method_mask` and `has_method_factory` (go.rs:232, 224) scan every stripping method for each call whose receiver type is unknown, with no budget charge. That is O(calls × stripping methods): mild, about 25M hash steps at 5k × 5k.</result>
+<usage><subagent_tokens>118719</subagent_tokens><tool_uses>9</tool_uses><duration_ms>119995</duration_ms></usage>
+</task-notification>
+
+---
+
+Continue trail 3687 review once fork results arrive.

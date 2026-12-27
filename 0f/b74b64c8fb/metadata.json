@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "0fb74b64c8fb",
+  "strategy": "manual-commit",
+  "branch": "graph/3504-matlab",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "docs/diagnostics.md",
+    "internal/sem/diagnostic_scope.go",
+    "internal/sem/identity_keys_test.go",
+    "internal/sem/index_extraction.go",
+    "internal/sem/m_verdict.go",
+    "internal/sem/provider.go",
+    "internal/sem/rust_provider.go",
+    "internal/sem/search_overlay.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0f/b74b64c8fb/0/metadata.json",
+      "transcript": "/0f/b74b64c8fb/0/full.jsonl",
+      "compact_transcript": "/0f/b74b64c8fb/0/transcript.jsonl",
+      "content_hash": "/0f/b74b64c8fb/0/content_hash.txt",
+      "prompt": "/0f/b74b64c8fb/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "2acaa19d8c136dbe6c9078cc616fa98d8d70359e"
+  ]
+}

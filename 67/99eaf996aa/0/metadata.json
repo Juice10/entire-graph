@@ -1,0 +1,54 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "6799eaf996aa",
+  "session_id": "01a2b49b-f4d3-7043-b158-2eff685ee9ba",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-27T03:31:06.098583Z",
+  "branch": "graph/3619-ocaml-rec-siblings",
+  "checkpoints_count": 2,
+  "save_step_count": 3,
+  "files_touched": [
+    "changelog.d/fixed/3619-ocaml-module-siblings.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/languages/ocaml",
+    "rust/graph-core/src/edges/ocaml.rs",
+    "rust/graph-core/src/edges/ocaml_tests.rs",
+    "rust/graph-core/src/syntax/ocaml_modules.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "5c3df8e0ce32",
+  "previous_checkpoint_id": "5aa73ace95f4",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 212120,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 23111690,
+    "output_tokens": 55347,
+    "api_call_count": 152
+  },
+  "session_token_usage": {
+    "input_tokens": 616839,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 62389615,
+    "output_tokens": 163804,
+    "api_call_count": 449
+  },
+  "redaction": {
+    "replacements": 54,
+    "layers": {
+      "betterleaks": 144,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 3,
+      "credentialed_uri": 36,
+      "entropy": 15,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 4
+  }
+}

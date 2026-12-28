@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "4ea1307965bb",
+  "strategy": "manual-commit",
+  "branch": "graph/3672-declaration-macros",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/testdata/cases/c-function-attribute.calls",
+    "internal/corpus/testdata/cases/c-function-attribute.fixture",
+    "internal/corpus/testdata/cases/c-function-attribute.golden",
+    "internal/identity/revisions/languages/c",
+    "rust/graph-core/src/syntax/c_family.rs",
+    "rust/graph-core/src/syntax/c_family/attributes.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/4e/a1307965bb/0/metadata.json",
+      "transcript": "/4e/a1307965bb/0/full.jsonl",
+      "compact_transcript": "/4e/a1307965bb/0/transcript.jsonl",
+      "content_hash": "/4e/a1307965bb/0/content_hash.txt",
+      "prompt": "/4e/a1307965bb/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 60301,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 17327179,
+    "output_tokens": 20497,
+    "api_call_count": 100
+  },
+  "redaction": {
+    "replacements": 7,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 5,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "ba9e5a808024bc644ea2de8a90a72c79cd71cfa1"
+  ]
+}

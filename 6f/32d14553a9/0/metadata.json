@@ -1,0 +1,56 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "6f32d14553a9",
+  "session_id": "01a2bbf4-6dd0-7292-a540-41fe012cc27a",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T10:38:28.75088Z",
+  "branch": "graph/3673-objc-macros",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3673-objc-annotations.md",
+    "internal/identity/revisions/languages/objective-c",
+    "internal/sem/provider_test.go",
+    "rust/graph-core/src/declaration_tests.rs",
+    "rust/graph-core/src/edges/full_calls/objc.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/objc/declarations.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "9da1eb7406fd",
+  "previous_checkpoint_id": "2e4edc7d9743",
+  "checkpoint_transcript_start": 1578,
+  "transcript_lines_at_start": 1578,
+  "compact_transcript_start": 238,
+  "token_usage": {
+    "input_tokens": 322239,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 21663593,
+    "output_tokens": 32265,
+    "api_call_count": 142
+  },
+  "session_token_usage": {
+    "input_tokens": 495644,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 43692634,
+    "output_tokens": 63703,
+    "api_call_count": 338
+  },
+  "redaction": {
+    "replacements": 7,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 5,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 1
+  }
+}

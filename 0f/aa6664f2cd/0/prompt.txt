@@ -1,0 +1,48 @@
+Take over trail #3700 in `entireio/entire-graph` and bring it to a green, mergeable pull request with a measured benefit. You are the implementer. Finish with one report.
+
+## Where it stands
+- **Goal of the trail:** a bare call such as `fetch()` must not bind to a method of an unrelated class. On `main` such a call binds by name to any same-named method, at `exact 0.92` in the same file and `name_only 0.68` across files.
+- **Branch `graph/3700-bare-call-reach`, pull request #642:** the rule applied to ten languages, across files. An independent review found that it removes hundreds of false edges per repository in C# (Newtonsoft.Json: 299 removed, 0 of 26 sampled were correct edges; ShareX: 461 removed, 1 of 26), that it also removes correct edges in C++, Swift and Kotlin, and that it slows the engine by 26% to 134%.
+- **Branch `graph/3700-bare-call-same-file`:** a same-file-only version. It changes nothing on real repositories. Do not use it.
+- The trail's intent was rewritten on 2026-12-28 to the scope below. Read it with `entire trail show 3700 --project gh/entireio`; it and this prompt agree. Do not edit the intent.
+
+## Scope
+1. **C# only at first.** Start from `graph/3700-bare-call-reach`, merge `main` into it, and gate the rule: it runs for C# and for no other language. Every other language must give output identical to `main`.
+2. **Java second, only on evidence.** After C# passes every gate below, measure Java the same way. Enable it only if it passes the same gates; otherwise leave it off and say so.
+3. **Take out what is not the rule.** The branch also changed how Dart mixin applications and Kotlin generic extension receivers are read. Revert both here and name them in your report as follow-ups. Keep the C# change that reads bases without argument lists only if the rule needs it, and list it in the changelog fragment.
+
+## The rule, for a language that is switched on
+Default: output equals `main`. A candidate is dropped only when the engine has read everything it needs and the candidate's class is not the caller's class, a class enclosing it, an ancestor of either, or a partial part of any of them. "Could not read" always means "do not judge": the edge stays as on `main`. In particular do not judge when:
+- the file has a parse error, or the caller has no recorded class;
+- a base cannot be resolved to one repository type or shown to be external;
+- the caller's class or an ancestor is `partial` with a part in a `.razor` or `.xaml` file, or a base named only there;
+- a `using static` (also of a generic type such as `N.Util<int>`), a `global using static`, or a project-wide `<Using Include="…" Static="true"/>` in a `.csproj` or `Directory.Build.props` could bring the name in;
+- the call is not plain: `d->Open()`, or an explicitly typed generic call such as `M.<String>of("x")`;
+- a class header holds a `//` comment before a base on a later line (the header must be read from the syntax tree, not from the stored one-line signature);
+- for Java: a base no file declares (generated classes such as `Hilt_C`), Lombok `@Delegate` on the caller's class or on any ancestor in any file, a static import on demand, or an inherited Kotlin companion `@JvmStatic` method.
+
+Write a test for each line above: the edge that `main` emits must still be emitted.
+
+## Speed
+The slowdown comes from working out a class's reach again for every caller. Compute it once per class and reuse it. A C# partial class with a different base per part was quadratic (0.06, 0.23, 0.92 s for 500, 1000, 2000 parts); it must be linear.
+
+## Gates. All must hold before you ask for review
+1. **Nothing else moves.** `mise run compare:merge-base` shows no difference for any fixture outside the switched-on languages. Every removal inside them is listed as intended.
+2. **Benefit, measured.** Clone Newtonsoft.Json and ShareX at run time into a scratch directory (never add them to the repository). Report, per repository, bare-call edges on `main`, edges removed, and a fixed-seed sample of 50 removed edges checked against source by a reviewer sub-agent that did not write the code. At least 48 of 50 must be false edges. Every correct edge found removed becomes a "do not judge" test and is fixed, then the measurement is repeated. Put the table in the pull request.
+3. **No lost edges on purpose-built inputs.** The trail's own example gives `go -> own` and no `go -> Service.fetch`, same file and across files, fast and full profile. Own, inherited, outer-from-inner, anonymous-class, interface-default, partial-class and `using static` calls still bind.
+4. **Speed.** Engine time within 5% of `main` on ShareX and on a 5,000-file synthetic input for each switched-on language, fast and full, median of three runs. The partial-class case is linear.
+5. **Revisions.** One identity revision bump per switched-on language. No core bump unless another language's output changes, which gate 1 forbids.
+6. **CI green**, and every finding on the trail answered: fixed, or out of scope by the owner's decision with the reason. Eight findings are open from the earlier version.
+
+## How to work
+- Read `AGENTS.md` first. Navigate with Entire Graph (`query`, `def`, `neighbors`, `impact`). The rule lives in `rust/graph-core/src/edges/reach.rs`, `edges/full_calls/direct.rs`, `edges.rs`, `edges/full_calls/nominal.rs` and `edges/type_imports.rs`.
+- Use sub-agents for independent work: one for the "do not judge" tests, one for the speed work, one for the measurement. Only one edits any given file.
+- Push early and let CI run the full suite; locally run the build and the tests of what you changed. After the first push run `entire trail ready 3700`, then start one reviewer sub-agent that gets only the trail number and the branch.
+- Do not weaken a test, regenerate a golden file or loosen an assertion to get green. No force-push.
+- Merge only when there are no open findings and every check is green: `entire trail merge 3700 --dry-run` first. Never `--force` or `--yes`.
+
+## Stop rule
+If after two complete attempts the speed gate or the benefit gate is not met, stop. Do not merge a partial version. Report what you measured and what blocked it.
+
+## Report
+Branch, pull request, merged or not and why; which languages are switched on; the benefit table; the speed table; the merge-base comparison summary; findings and how each was answered; follow-ups you propose (the two reverted changes, the other languages); your session id and the output of `entire trail sessions 3700`.

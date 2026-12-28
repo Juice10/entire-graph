@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "d2ce56b0d5aa",
+  "strategy": "manual-commit",
+  "branch": "graph/3703-declaration-recovery",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/semantic-provider-requirements.md",
+    "internal/identity/revisions/languages/python",
+    "rust/graph-core/src/syntax/reparse.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d2/ce56b0d5aa/0/metadata.json",
+      "transcript": "/d2/ce56b0d5aa/0/full.jsonl",
+      "compact_transcript": "/d2/ce56b0d5aa/0/transcript.jsonl",
+      "content_hash": "/d2/ce56b0d5aa/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 29723,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8190376,
+    "output_tokens": 9447,
+    "api_call_count": 50
+  },
+  "redaction": {
+    "replacements": 4,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "ce19a4cf3a8f58e4aae7933c7c7f1cfabca712ca"
+  ]
+}

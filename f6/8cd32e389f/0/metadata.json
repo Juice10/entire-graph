@@ -1,0 +1,54 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "f68cd32e389f",
+  "session_id": "01a2ba77-e423-7b53-a803-3cd18960c6e6",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T09:07:53.03517Z",
+  "branch": "graph/3722-rattle",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3722-rattle.md",
+    "internal/identity/revisions/languages/rattle",
+    "rust/graph-core/src/dialect_tests.rs",
+    "rust/graph-core/src/syntax/dialect.rs",
+    "rust/graph-core/src/syntax/rattle.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "229a6685d39e",
+  "previous_checkpoint_id": "b1b10e5806e3",
+  "checkpoint_transcript_start": 5017,
+  "transcript_lines_at_start": 5017,
+  "compact_transcript_start": 831,
+  "token_usage": {
+    "input_tokens": 45074,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8882307,
+    "output_tokens": 15054,
+    "api_call_count": 47
+  },
+  "session_token_usage": {
+    "input_tokens": 682509,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 98664003,
+    "output_tokens": 174260,
+    "api_call_count": 693
+  },
+  "redaction": {
+    "replacements": 28,
+    "layers": {
+      "betterleaks": 8,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 20,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 7
+  }
+}

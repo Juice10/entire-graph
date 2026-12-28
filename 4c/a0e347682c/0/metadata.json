@@ -1,0 +1,53 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "4ca0e347682c",
+  "session_id": "01a2ba77-e4c7-7670-9bbb-80e949687101",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T03:01:28.495383Z",
+  "branch": "graph/3702-nested-lookup",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3702-lookup-case.md",
+    "docs/commands.md",
+    "internal/cli/def.go",
+    "internal/cli/def_test.go",
+    "internal/cli/impact.go",
+    "internal/cli/lookup_snapshot.go",
+    "internal/cli/neighbors.go",
+    "internal/cli/query_any_script_test.go",
+    "internal/cli/symbolref.go",
+    "internal/cli/symbolref_answers_test.go"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 107920,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 10618794,
+    "output_tokens": 18793,
+    "api_call_count": 126
+  },
+  "session_token_usage": {
+    "input_tokens": 107920,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 10618794,
+    "output_tokens": 18793,
+    "api_call_count": 126
+  },
+  "redaction": {
+    "replacements": 4,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

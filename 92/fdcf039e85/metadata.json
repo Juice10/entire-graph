@@ -1,0 +1,74 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "92fdcf039e85",
+  "strategy": "manual-commit",
+  "branch": "graph/3623-gherkin",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "README.md",
+    "changelog.d/added/3623-ejs-gherkin-qml.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/core",
+    "internal/identity/revisions/languages/ejs",
+    "internal/identity/revisions/languages/gherkin",
+    "internal/identity/revisions/languages/qml",
+    "internal/sem/identity_keys.go",
+    "internal/sem/language_matrix_test.go",
+    "internal/sem/parser.go",
+    "internal/sem/provider.go",
+    "internal/sem/testdata/langmatrix/ejs/ledger.ejs",
+    "internal/sem/testdata/langmatrix/gherkin/ledger.feature",
+    "internal/sem/testdata/langmatrix/qml/Ledger.qml",
+    "rust/graph-core/Cargo.lock",
+    "rust/graph-core/Cargo.toml",
+    "rust/graph-core/licenses/gherkin-0.16.0.languages.LICENSE",
+    "rust/graph-core/licenses/peg-0.6.3.md",
+    "rust/graph-core/licenses/peg-macros-0.6.3.LICENSE",
+    "rust/graph-core/licenses/peg-runtime-0.6.3.LICENSE",
+    "rust/graph-core/src/declaration_tests.rs",
+    "rust/graph-core/src/fallback.rs",
+    "rust/graph-core/src/fallback/ejs.rs",
+    "rust/graph-core/src/fallback/gherkin.rs",
+    "rust/graph-core/src/inventory/languages.rs",
+    "rust/graph-core/src/lib.rs",
+    "rust/graph-core/src/stream.rs",
+    "rust/graph-core/src/symbols.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/blocks.rs",
+    "rust/graph-core/src/syntax/qml.rs",
+    "scripts/graph-core.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/92/fdcf039e85/0/metadata.json",
+      "transcript": "/92/fdcf039e85/0/full.jsonl",
+      "compact_transcript": "/92/fdcf039e85/0/transcript.jsonl",
+      "content_hash": "/92/fdcf039e85/0/content_hash.txt",
+      "prompt": "/92/fdcf039e85/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 184472,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 17210987,
+    "output_tokens": 22760,
+    "api_call_count": 141
+  },
+  "redaction": {
+    "replacements": 149,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 151,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "73a2c0c3caa938efe152031c27c709706443c0cc"
+  ]
+}

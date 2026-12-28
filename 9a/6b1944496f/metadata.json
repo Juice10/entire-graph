@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "9a6b1944496f",
+  "strategy": "manual-commit",
+  "branch": "graph/3705-laravel-routes",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3705-laravel-routes.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/languages/php",
+    "rust/graph-core/src/edges/routes/controllers/laravel.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/9a/6b1944496f/0/metadata.json",
+      "transcript": "/9a/6b1944496f/0/full.jsonl",
+      "compact_transcript": "/9a/6b1944496f/0/transcript.jsonl",
+      "content_hash": "/9a/6b1944496f/0/content_hash.txt",
+      "prompt": "/9a/6b1944496f/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 41139,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 5774684,
+    "output_tokens": 14571,
+    "api_call_count": 47
+  },
+  "redaction": {
+    "replacements": 22,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 20,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "836f5721fd601e16e7bcd9dea9f8bd173bd6a657"
+  ]
+}

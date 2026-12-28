@@ -1,0 +1,83 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "0b6f2c8ccc46",
+  "strategy": "manual-commit",
+  "branch": "feat/blood-parser-3714",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "NOTICES",
+    "changelog.d/added/3714-blood.md",
+    "docs/language-support.md",
+    "docs/rust-engine.md",
+    "internal/cli/impact.go",
+    "internal/cli/impact_blood_test.go",
+    "internal/cli/impact_paths.go",
+    "internal/cli/impact_text.go",
+    "internal/cli/lookup_snapshot.go",
+    "internal/cli/neighbors.go",
+    "internal/identity/revisions/languages/blood",
+    "internal/sem/blood_test.go",
+    "internal/sem/grammars/blood/LICENSE",
+    "internal/sem/grammars/blood/VALIDATION.md",
+    "internal/sem/grammars/blood/parser.c",
+    "internal/sem/grammars/blood/scanner.c",
+    "internal/sem/grammars/blood/tree_sitter/alloc.h",
+    "internal/sem/grammars/blood/tree_sitter/array.h",
+    "internal/sem/grammars/blood/tree_sitter/parser.h",
+    "internal/sem/grammars/grammars.json",
+    "internal/sem/inventory_languages.go",
+    "internal/sem/language_matrix_test.go",
+    "internal/sem/provider.go",
+    "internal/sem/test_path.go",
+    "internal/sem/testdata/langmatrix/blood/ledger.blood",
+    "rust/graph-core/build.rs",
+    "rust/graph-core/licenses/tree-sitter-blood-e9ec084a.LICENSE",
+    "rust/graph-core/licenses/tree-sitter-blood-e9ec084a.md",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/blood.rs",
+    "rust/graph-core/src/edges/signature.rs",
+    "rust/graph-core/src/inventory/languages.rs",
+    "rust/graph-core/src/lib.rs",
+    "rust/graph-core/src/model.rs",
+    "rust/graph-core/src/provider.rs",
+    "rust/graph-core/src/raw_change_tests.rs",
+    "rust/graph-core/src/stream.rs",
+    "rust/graph-core/src/symbols.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/blood.rs",
+    "rust/graph-core/src/syntax/change.rs",
+    "scripts/go-test-tiers.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0b/6f2c8ccc46/0/metadata.json",
+      "transcript": "/0b/6f2c8ccc46/0/full.jsonl",
+      "content_hash": "/0b/6f2c8ccc46/0/content_hash.txt",
+      "prompt": "/0b/6f2c8ccc46/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 3323259,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 79903636,
+    "output_tokens": 329039,
+    "api_call_count": 295
+  },
+  "redaction": {
+    "replacements": 7,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 18,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "0c999a739293466e32be3e8912e643d4d04ef417"
+  ]
+}

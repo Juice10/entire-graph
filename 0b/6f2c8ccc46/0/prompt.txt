@@ -1,0 +1,33 @@
+Make a plan to implement trail 3714
+
+---
+
+Approve. Now review your plan with Codex and Claude.
+
+---
+
+Sync from origin/main
+
+---
+
+Go
+
+---
+
+Update?
+
+---
+
+Also, I see no code pushed?
+
+---
+
+Yes, you should as you know from previous instructions, prefixed with feat/. And we don't open PRs, we work on trails.
+
+---
+
+Update?
+
+---
+
+Update?

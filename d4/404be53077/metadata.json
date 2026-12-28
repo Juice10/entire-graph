@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "d4404be53077",
+  "strategy": "manual-commit",
+  "branch": "graph/shared-build-baselines",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/changed/3758-shared-build-baselines.md",
+    "scripts/merge-base-compare.py",
+    "scripts/merge-base-compare_test.py",
+    "tools/mergebasecompare/README.md",
+    "tools/mergebasecompare/cache.go",
+    "tools/mergebasecompare/cache_lock.go",
+    "tools/mergebasecompare/cache_lock_other.go",
+    "tools/mergebasecompare/collect.go",
+    "tools/mergebasecompare/compare_test.go",
+    "tools/mergebasecompare/realbuild_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d4/404be53077/0/metadata.json",
+      "transcript": "/d4/404be53077/0/full.jsonl",
+      "compact_transcript": "/d4/404be53077/0/transcript.jsonl",
+      "content_hash": "/d4/404be53077/0/content_hash.txt",
+      "prompt": "/d4/404be53077/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 107455,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 9569677,
+    "output_tokens": 26418,
+    "api_call_count": 115
+  },
+  "redaction": {
+    "replacements": 5,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 4,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "b1e8fed4551bae46a2026f30ca1187b183e63272"
+  ]
+}

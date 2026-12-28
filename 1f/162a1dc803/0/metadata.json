@@ -1,0 +1,55 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "1f162a1dc803",
+  "session_id": "01a2ba77-e3f4-7a63-8255-4c90ae382d72",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T04:04:37.991822Z",
+  "branch": "graph/3703-declaration-recovery",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3703-python-declarations.md",
+    "docs/semantic-provider-requirements.md",
+    "internal/identity/revisions/languages/python",
+    "internal/sem/compact_snapshot.go",
+    "internal/sem/compact_snapshot_test.go",
+    "internal/sem/provider.go",
+    "internal/sem/provider_test.go",
+    "rust/graph-core/src/declaration_tests.rs",
+    "rust/graph-core/src/model.rs",
+    "rust/graph-core/src/symbols.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/reparse.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 139861,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 14824887,
+    "output_tokens": 28818,
+    "api_call_count": 161
+  },
+  "session_token_usage": {
+    "input_tokens": 139861,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 14824887,
+    "output_tokens": 28818,
+    "api_call_count": 161
+  },
+  "redaction": {
+    "replacements": 4,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

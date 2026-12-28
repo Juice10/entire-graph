@@ -1,0 +1,80 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "f5a613a61494",
+  "session_id": "7d5f832e-cf9c-432b-ae67-7d9c6d800101",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T01:31:52.71385Z",
+  "branch": "graph/3700-bare-call-reach",
+  "checkpoints_count": 6,
+  "files_touched": [
+    "changelog.d/fixed/3700-bare-call-reach.md",
+    "docs/language-support.md",
+    "internal/corpus/testdata/cases/bare-call-reach-java.calls",
+    "internal/corpus/testdata/cases/bare-call-reach-java.fixture",
+    "internal/corpus/testdata/cases/bare-call-reach-java.golden",
+    "internal/corpus/testdata/cases/bare-call-reach-kotlin.calls",
+    "internal/corpus/testdata/cases/bare-call-reach-kotlin.fixture",
+    "internal/corpus/testdata/cases/bare-call-reach-kotlin.golden",
+    "internal/corpus/testdata/corpus/case-0887.golden",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/full_c.rs",
+    "rust/graph-core/src/edges/full_calls/hierarchy.rs",
+    "rust/graph-core/src/edges/full_calls/nominal.rs",
+    "rust/graph-core/src/edges/reach.rs",
+    "rust/graph-core/src/edges/type_imports.rs",
+    "rust/graph-core/src/syntax/bare_calls.rs",
+    "tools/mergebasecompare/intended-removals/3700-bare-call-reach.txt"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "d06b380a37be",
+  "previous_checkpoint_id": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 82,
+    "cache_creation_tokens": 427021,
+    "cache_read_tokens": 4557174,
+    "output_tokens": 35899,
+    "api_call_count": 41,
+    "subagent_tokens": {
+      "input_tokens": 106,
+      "cache_creation_tokens": 337089,
+      "cache_read_tokens": 9108833,
+      "output_tokens": 74557,
+      "api_call_count": 52
+    },
+    "subagent_tokens_complete": true
+  },
+  "session_token_usage": {
+    "input_tokens": 82,
+    "cache_creation_tokens": 427021,
+    "cache_read_tokens": 4557174,
+    "output_tokens": 35899,
+    "api_call_count": 41,
+    "subagent_tokens": {
+      "input_tokens": 106,
+      "cache_creation_tokens": 337089,
+      "cache_read_tokens": 9108833,
+      "output_tokens": 74557,
+      "api_call_count": 52
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 29,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 29,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 6
+  }
+}

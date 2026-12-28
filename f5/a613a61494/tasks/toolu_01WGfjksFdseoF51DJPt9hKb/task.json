@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01WGfjksFdseoF51DJPt9hKb",
+  "agent_id": "a981c53ad1a5ec470",
+  "subagent_type": "general-purpose",
+  "task_description": "Research bare-call language semantics",
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 65973,
+    "cache_read_tokens": 199211,
+    "output_tokens": 13714,
+    "api_call_count": 5
+  },
+  "started_at": "2026-12-27T16:06:58.713266-08:00",
+  "completed_at": "2026-12-27T16:09:44.852127-08:00"
+}

@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "abe047f2fcd1",
+  "strategy": "manual-commit",
+  "branch": "graph/3616-kernel-qualifiers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3616-gpu-kernels.md",
+    "docs/language-support.md",
+    "internal/corpus/testdata/cases/gpu-launches.calls",
+    "internal/corpus/testdata/cases/gpu-launches.fixture",
+    "internal/corpus/testdata/cases/gpu-launches.golden",
+    "internal/identity/revisions/languages/cpp",
+    "rust/graph-core/src/syntax/dialect.rs",
+    "rust/graph-core/src/syntax/dialect/kernels.rs",
+    "rust/graph-core/src/syntax/generics.rs",
+    "rust/graph-core/src/syntax/namespaces.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ab/e047f2fcd1/0/metadata.json",
+      "transcript": "/ab/e047f2fcd1/0/full.jsonl",
+      "compact_transcript": "/ab/e047f2fcd1/0/transcript.jsonl",
+      "content_hash": "/ab/e047f2fcd1/0/content_hash.txt",
+      "prompt": "/ab/e047f2fcd1/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 79500,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 18125361,
+    "output_tokens": 23876,
+    "api_call_count": 99
+  },
+  "redaction": {
+    "replacements": 5,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "395fd0985c7c35de31dcec8803451f253956a58c"
+  ]
+}

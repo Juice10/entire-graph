@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "a9dc052e34ec",
+  "strategy": "manual-commit",
+  "branch": "graph/cache-native-overrides",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/merge-base-compare_test.py"
+  ],
+  "sessions": [
+    {
+      "metadata": "/a9/dc052e34ec/0/metadata.json",
+      "transcript": "/a9/dc052e34ec/0/full.jsonl",
+      "compact_transcript": "/a9/dc052e34ec/0/transcript.jsonl",
+      "content_hash": "/a9/dc052e34ec/0/content_hash.txt",
+      "prompt": "/a9/dc052e34ec/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 30243,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 9301730,
+    "output_tokens": 9986,
+    "api_call_count": 49
+  },
+  "redaction": {
+    "replacements": 11,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 9,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "ca9c256288f69c7ca0c014569de463135b319cc9"
+  ]
+}

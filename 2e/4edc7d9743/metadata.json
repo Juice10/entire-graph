@@ -1,0 +1,77 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "2e4edc7d9743",
+  "strategy": "manual-commit",
+  "branch": "graph/3673-objc-macros",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3673-objc-annotations.md",
+    "docs/language-support.md",
+    "internal/corpus/testdata/cases/matlab-objc-mixed.golden",
+    "internal/corpus/testdata/cases/objc-annotations.fixture",
+    "internal/corpus/testdata/cases/objc-annotations.golden",
+    "internal/corpus/testdata/cases/objc-class-vs-instance.golden",
+    "internal/corpus/testdata/cases/objc-invalid-annotation.fixture",
+    "internal/corpus/testdata/cases/objc-invalid-annotation.golden",
+    "internal/corpus/testdata/cases/objc-library-no-project.golden",
+    "internal/corpus/testdata/cases/objc-no-regression.golden",
+    "internal/corpus/testdata/cases/objc-unannotated.fixture",
+    "internal/corpus/testdata/cases/objc-unannotated.golden",
+    "internal/corpus/testdata/corpus/case-0042.golden",
+    "internal/corpus/testdata/corpus/case-0044.golden",
+    "internal/corpus/testdata/corpus/case-0423.golden",
+    "internal/corpus/testdata/corpus/case-0425.golden",
+    "internal/corpus/testdata/corpus/case-0441.golden",
+    "internal/corpus/testdata/corpus/case-0474.golden",
+    "internal/corpus/testdata/corpus/case-0475.golden",
+    "internal/corpus/testdata/corpus/case-0556.golden",
+    "internal/corpus/testdata/corpus/case-0726.golden",
+    "internal/corpus/testdata/corpus/case-0909.golden",
+    "internal/corpus/testdata/corpus/case-0910.golden",
+    "internal/corpus/testdata/corpus/case-0911.golden",
+    "internal/corpus/testdata/corpus/case-0912.golden",
+    "internal/corpus/testdata/corpus/case-0913.golden",
+    "internal/corpus/testdata/corpus/case-0914.golden",
+    "internal/corpus/testdata/corpus/case-1264.golden",
+    "internal/corpus/testdata/corpus/case-1300.golden",
+    "internal/corpus/testdata/corpus/case-1301.golden",
+    "internal/identity/revisions/languages/objective-c",
+    "rust/graph-core/src/edges/full_calls/objc.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/objc.rs",
+    "rust/graph-core/src/syntax/objc/declarations.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/2e/4edc7d9743/0/metadata.json",
+      "transcript": "/2e/4edc7d9743/0/full.jsonl",
+      "compact_transcript": "/2e/4edc7d9743/0/transcript.jsonl",
+      "content_hash": "/2e/4edc7d9743/0/content_hash.txt",
+      "prompt": "/2e/4edc7d9743/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 173405,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 22029041,
+    "output_tokens": 31438,
+    "api_call_count": 196
+  },
+  "redaction": {
+    "replacements": 4,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "408907db18548e016da86638875418e045baab9a"
+  ]
+}

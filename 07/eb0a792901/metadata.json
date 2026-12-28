@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "07eb0a792901",
+  "strategy": "manual-commit",
+  "branch": "graph/3722-rattle",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3722-rattle.md",
+    "internal/identity/revisions/languages/rattle",
+    "internal/sem/grammars/rattle/README.md",
+    "internal/sem/grammars/rattle/scanner.c",
+    "rust/graph-core/build.rs",
+    "rust/graph-core/src/dialect_tests.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/07/eb0a792901/0/metadata.json",
+      "transcript": "/07/eb0a792901/0/full.jsonl",
+      "compact_transcript": "/07/eb0a792901/0/transcript.jsonl",
+      "content_hash": "/07/eb0a792901/0/content_hash.txt",
+      "prompt": "/07/eb0a792901/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 98914,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8524851,
+    "output_tokens": 20083,
+    "api_call_count": 61
+  },
+  "redaction": {
+    "replacements": 37,
+    "layers": {
+      "betterleaks": 14,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 23,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "2b49b8b9c5b964a7a27a09f7aa2b677dc090b4cd"
+  ]
+}

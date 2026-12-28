@@ -1,0 +1,73 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "a81641bee6ce",
+  "strategy": "manual-commit",
+  "branch": "graph/3671-type-positions",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3671-typescript-type-positions.md",
+    "docs/language-support.md",
+    "internal/corpus/testdata/cases/typescript-type-positions.fixture",
+    "internal/corpus/testdata/cases/typescript-type-positions.golden",
+    "internal/corpus/testdata/corpus/case-0317.golden",
+    "internal/corpus/testdata/corpus/case-0318.golden",
+    "internal/corpus/testdata/corpus/case-0319.golden",
+    "internal/corpus/testdata/corpus/case-0344.golden",
+    "internal/corpus/testdata/corpus/case-0795.golden",
+    "internal/corpus/testdata/corpus/case-0959.golden",
+    "internal/corpus/testdata/corpus/case-1045.golden",
+    "internal/corpus/testdata/corpus/case-1145.golden",
+    "internal/corpus/testdata/corpus/case-1158.golden",
+    "internal/corpus/testdata/corpus/case-1161.golden",
+    "internal/corpus/testdata/corpus/case-1166.golden",
+    "internal/corpus/testdata/corpus/case-1181.golden",
+    "internal/corpus/testdata/corpus/case-1184.golden",
+    "internal/corpus/testdata/corpus/case-1229.golden",
+    "internal/corpus/testdata/corpus/case-1244.golden",
+    "internal/corpus/testdata/corpus/case-1270.golden",
+    "internal/corpus/testdata/corpus/case-1358.golden",
+    "internal/corpus/testdata/corpus/case-1514.golden",
+    "internal/corpus/testdata/corpus/case-1662.golden",
+    "internal/corpus/testdata/corpus/case-1688.golden",
+    "internal/identity/revisions/languages/typescript",
+    "rust/graph-core/src/edges/signature.rs",
+    "rust/graph-core/src/edges/signature/tests.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/js_scopes.rs",
+    "rust/graph-core/src/syntax/typescript_types.rs",
+    "tools/mergebasecompare/intended-removals/3671-typescript-type-positions.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/a8/1641bee6ce/0/metadata.json",
+      "transcript": "/a8/1641bee6ce/0/full.jsonl",
+      "compact_transcript": "/a8/1641bee6ce/0/transcript.jsonl",
+      "content_hash": "/a8/1641bee6ce/0/content_hash.txt",
+      "prompt": "/a8/1641bee6ce/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 176396,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 22685926,
+    "output_tokens": 32433,
+    "api_call_count": 198
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "887f45c9e45d4fcf200a04b8f051eb0022f20983"
+  ]
+}

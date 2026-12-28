@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "31ac1c33e85d",
+  "strategy": "manual-commit",
+  "branch": "feat/blood-parser-3714",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "internal/cli/impact.go",
+    "internal/cli/impact_blood_test.go",
+    "internal/cli/impact_paths.go",
+    "internal/sem/blood_test.go",
+    "internal/sem/grammars/blood/VALIDATION.md",
+    "rust/graph-core/src/edges/blood.rs",
+    "rust/graph-core/src/hostile_input_tests.rs",
+    "rust/graph-core/src/syntax/blood.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/31/ac1c33e85d/0/metadata.json",
+      "transcript": "/31/ac1c33e85d/0/full.jsonl",
+      "content_hash": "/31/ac1c33e85d/0/content_hash.txt",
+      "prompt": "/31/ac1c33e85d/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 1533211,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 24792820,
+    "output_tokens": 163279,
+    "api_call_count": 102
+  },
+  "redaction": {
+    "replacements": 8,
+    "layers": {
+      "betterleaks": 1,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 18,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "07704c0fd6a010a50e46cd13ec040e545cc782da"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "08141972d0ab",
+  "strategy": "manual-commit",
+  "branch": "graph/shared-build-baselines",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/merge-base-compare.py",
+    "scripts/merge-base-compare_test.py",
+    "tools/mergebasecompare/README.md",
+    "tools/mergebasecompare/cache.go",
+    "tools/mergebasecompare/compare_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/08/141972d0ab/0/metadata.json",
+      "transcript": "/08/141972d0ab/0/full.jsonl",
+      "compact_transcript": "/08/141972d0ab/0/transcript.jsonl",
+      "content_hash": "/08/141972d0ab/0/content_hash.txt",
+      "prompt": "/08/141972d0ab/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 56458,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 10137984,
+    "output_tokens": 15031,
+    "api_call_count": 69
+  },
+  "redaction": {
+    "replacements": 6,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 5,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "744c69f2c1a25e0ea39fc752baa5754df9c6a63c"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "a5fdab5b8e77",
+  "session_id": "01a2ba77-e475-73d3-b03b-7ae56a48fdcd",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T08:22:54.895002Z",
+  "branch": "graph/3671-type-positions",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3671-typescript-type-positions.md",
+    "internal/identity/revisions/languages/typescript",
+    "rust/graph-core/src/edges/signature.rs",
+    "rust/graph-core/src/edges/signature/tests.rs",
+    "rust/graph-core/src/syntax/typescript_types.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "acec9afbbd40",
+  "previous_checkpoint_id": "1907d816708d",
+  "checkpoint_transcript_start": 4597,
+  "transcript_lines_at_start": 4597,
+  "compact_transcript_start": 745,
+  "token_usage": {
+    "input_tokens": 90253,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 12704636,
+    "output_tokens": 24785,
+    "api_call_count": 102
+  },
+  "session_token_usage": {
+    "input_tokens": 646316,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 88298439,
+    "output_tokens": 158859,
+    "api_call_count": 677
+  },
+  "redaction": {
+    "replacements": 15,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 15,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 5
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "a5fdab5b8e77",
+  "strategy": "manual-commit",
+  "branch": "graph/3671-type-positions",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3671-typescript-type-positions.md",
+    "internal/identity/revisions/languages/typescript",
+    "rust/graph-core/src/edges/signature.rs",
+    "rust/graph-core/src/edges/signature/tests.rs",
+    "rust/graph-core/src/syntax/typescript_types.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/a5/fdab5b8e77/0/metadata.json",
+      "transcript": "/a5/fdab5b8e77/0/full.jsonl",
+      "compact_transcript": "/a5/fdab5b8e77/0/transcript.jsonl",
+      "content_hash": "/a5/fdab5b8e77/0/content_hash.txt",
+      "prompt": "/a5/fdab5b8e77/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 90253,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 12704636,
+    "output_tokens": 24785,
+    "api_call_count": 102
+  },
+  "redaction": {
+    "replacements": 15,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 15,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "4d8d94d8322d3a719ae6c687eedf680e736a3498"
+  ]
+}

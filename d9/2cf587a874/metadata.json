@@ -1,0 +1,36 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "d92cf587a874",
+  "strategy": "manual-commit",
+  "branch": "graph/3700-bare-call-reach",
+  "checkpoints_count": 6,
+  "files_touched": [
+    "internal/identity/revisions/core"
+  ],
+  "sessions": [
+    {
+      "metadata": "/d9/2cf587a874/0/metadata.json",
+      "transcript": "/d9/2cf587a874/0/full.jsonl",
+      "compact_transcript": "/d9/2cf587a874/0/transcript.jsonl",
+      "content_hash": "/d9/2cf587a874/0/content_hash.txt",
+      "prompt": "/d9/2cf587a874/0/prompt.txt"
+    }
+  ],
+  "redaction": {
+    "replacements": 29,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 29,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "d07a28259d935f9cc800d23a5867675844cdbe79"
+  ]
+}

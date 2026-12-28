@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01KpaDfTFbThPEsKfCCLyF1i",
+  "agent_id": "a7ad9d92e314da669",
+  "subagent_type": "general-purpose",
+  "task_description": "Pre-push Graph evidence check",
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 130038,
+    "cache_read_tokens": 1193571,
+    "output_tokens": 20793,
+    "api_call_count": 12
+  },
+  "started_at": "2026-12-27T17:32:31.969585-08:00",
+  "completed_at": "2026-12-27T17:45:54.733591-08:00"
+}

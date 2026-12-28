@@ -55,7 +55,7 @@ import (
 // pre-disclosure entry would hand them a header without
 // W_COCHANGE_HISTORY_UNAVAILABLE. The sidecar sits beside the entry under this
 // version's directory, so the bump orphans stale stores as well.
-const searchSnapshotCacheVersion = "search-snapshot-v28-" + IdentityRevision
+const searchSnapshotCacheVersion = "search-snapshot-v28-spread-" + IdentityRevision
 
 type cachedSymbolByteRange struct {
 	Start int `json:"start"`

@@ -25020,7 +25020,12 @@ func callNameIgnored(content string, start int, name, language string) bool {
 		case ' ', '\t', '\n', '\r':
 			continue
 		case '.':
-			return true
+			// The last dot of a spread (...name()) belongs to the operator, not
+			// to a receiver.
+			if !strings.HasSuffix(content[:i+1], "...") {
+				return true
+			}
+			i = -1
 		default:
 			i = -1
 		}

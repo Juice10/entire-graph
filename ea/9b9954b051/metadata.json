@@ -1,0 +1,62 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "ea9b9954b051",
+  "strategy": "manual-commit",
+  "branch": "graph/3508-index-settings",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3508-parse-limit.md",
+    "docs/commands.md",
+    "docs/diagnostics.md",
+    "internal/cli/context.go",
+    "internal/cli/def.go",
+    "internal/cli/explain.go",
+    "internal/cli/impact.go",
+    "internal/cli/index.go",
+    "internal/cli/lookup_common.go",
+    "internal/cli/neighbors.go",
+    "internal/cli/relation_diff.go",
+    "internal/cli/risk.go",
+    "internal/cli/root.go",
+    "internal/cli/root_test.go",
+    "internal/cli/search.go",
+    "internal/cli/store.go",
+    "internal/sem/head_indexed.go",
+    "internal/sem/parse_limit.go",
+    "internal/sem/search_replay_policy.go",
+    "internal/sem/search_replay_policy_test.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/ea/9b9954b051/0/metadata.json",
+      "transcript": "/ea/9b9954b051/0/full.jsonl",
+      "compact_transcript": "/ea/9b9954b051/0/transcript.jsonl",
+      "content_hash": "/ea/9b9954b051/0/content_hash.txt",
+      "prompt": "/ea/9b9954b051/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 145638,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 11964282,
+    "output_tokens": 25323,
+    "api_call_count": 124
+  },
+  "redaction": {
+    "replacements": 4,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "d957429d3ec22fd3d59a443bed16a358d4c6405c"
+  ]
+}

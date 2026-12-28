@@ -1,0 +1,59 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "d7a41d9c2f93",
+  "session_id": "01a2ba72-64f8-7633-bc7d-3b7ece544a53",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T03:38:11.514401Z",
+  "branch": "graph/3623-gherkin",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3623-ejs-gherkin-qml.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/languages/ejs",
+    "internal/identity/revisions/languages/qml",
+    "rust/graph-core/src/declaration_tests.rs",
+    "rust/graph-core/src/fallback/components.rs",
+    "rust/graph-core/src/fallback/ejs.rs",
+    "rust/graph-core/src/model.rs",
+    "rust/graph-core/src/symbols.rs",
+    "rust/graph-core/src/syntax/qml.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "385634d39516",
+  "previous_checkpoint_id": "92fdcf039e85",
+  "checkpoint_transcript_start": 1360,
+  "transcript_lines_at_start": 1360,
+  "compact_transcript_start": 223,
+  "token_usage": {
+    "input_tokens": 48218,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 11895655,
+    "output_tokens": 10557,
+    "api_call_count": 59
+  },
+  "session_token_usage": {
+    "input_tokens": 232690,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 29106642,
+    "output_tokens": 33317,
+    "api_call_count": 200
+  },
+  "redaction": {
+    "replacements": 207,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 209,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}

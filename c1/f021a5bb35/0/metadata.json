@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "c1f021a5bb35",
+  "session_id": "01a2ba77-e398-70b3-9d28-81d92f539b71",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T07:28:41.597228Z",
+  "branch": "graph/3706-cpp-headers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3706-cpp-headers.md",
+    "internal/identity/revisions/core",
+    "rust/graph-core/src/syntax/c_family.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "5d85c4cdca76",
+  "previous_checkpoint_id": "4d068ad2eb9a",
+  "checkpoint_transcript_start": 3029,
+  "transcript_lines_at_start": 3029,
+  "compact_transcript_start": 469,
+  "token_usage": {
+    "input_tokens": 57293,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 7096530,
+    "output_tokens": 16401,
+    "api_call_count": 76
+  },
+  "session_token_usage": {
+    "input_tokens": 351572,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 59721400,
+    "output_tokens": 92695,
+    "api_call_count": 465
+  },
+  "redaction": {
+    "replacements": 9,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 7,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}

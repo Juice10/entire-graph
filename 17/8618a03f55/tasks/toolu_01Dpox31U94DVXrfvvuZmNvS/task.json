@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01Dpox31U94DVXrfvvuZmNvS",
+  "agent_id": "ad76f6207d3c1b22a",
+  "subagent_type": "general-purpose",
+  "task_description": "Grammar-driven construct matrix",
+  "token_usage": {
+    "input_tokens": 82,
+    "cache_creation_tokens": 601099,
+    "cache_read_tokens": 10419878,
+    "output_tokens": 122975,
+    "api_call_count": 40
+  },
+  "started_at": "2026-12-27T17:51:25.819552-08:00",
+  "completed_at": "2026-12-27T18:18:28.004023-08:00"
+}

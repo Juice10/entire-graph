@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "fbcf8fd84e4d",
+  "strategy": "manual-commit",
+  "branch": "graph/3674-enum-member",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/added/3674-java-enum-members.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/languages/java",
+    "rust/graph-core/src/edges/members.rs",
+    "rust/graph-core/src/edges/members/tests.rs",
+    "rust/graph-core/src/syntax/java_scopes.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/fb/cf8fd84e4d/0/metadata.json",
+      "transcript": "/fb/cf8fd84e4d/0/full.jsonl",
+      "compact_transcript": "/fb/cf8fd84e4d/0/transcript.jsonl",
+      "content_hash": "/fb/cf8fd84e4d/0/content_hash.txt",
+      "prompt": "/fb/cf8fd84e4d/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 121874,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 11847408,
+    "output_tokens": 29131,
+    "api_call_count": 126
+  },
+  "redaction": {
+    "replacements": 20,
+    "layers": {
+      "betterleaks": 5,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 15,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "2c46e9bedfffaf8f6f968672f25b141197370873"
+  ]
+}

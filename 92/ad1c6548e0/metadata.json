@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "92ad1c6548e0",
+  "strategy": "manual-commit",
+  "branch": "graph/cache-native-overrides",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/merge-base-compare.py",
+    "scripts/merge-base-compare_test.py",
+    "tools/mergebasecompare/README.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/92/ad1c6548e0/0/metadata.json",
+      "transcript": "/92/ad1c6548e0/0/full.jsonl",
+      "compact_transcript": "/92/ad1c6548e0/0/transcript.jsonl",
+      "content_hash": "/92/ad1c6548e0/0/content_hash.txt",
+      "prompt": "/92/ad1c6548e0/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 40800,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 8745658,
+    "output_tokens": 17117,
+    "api_call_count": 56
+  },
+  "redaction": {
+    "replacements": 10,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "79402b432a82f8d69b4cba21a7993971adf85228"
+  ]
+}

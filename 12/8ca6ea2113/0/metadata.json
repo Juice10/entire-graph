@@ -1,0 +1,57 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "128ca6ea2113",
+  "session_id": "01a2ba77-e3df-7590-882e-4d56777e020d",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T05:26:02.384959Z",
+  "branch": "graph/3701-typed-receiver",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3701-kotlin-typed-receiver.md",
+    "internal/corpus/corpus_test.go",
+    "internal/corpus/testdata/cases/kotlin-typed-receiver.calls",
+    "internal/identity/revisions/languages/kotlin",
+    "rust/graph-core/src/edges/full_calls.rs",
+    "rust/graph-core/src/edges/full_calls/receivers.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/extensions.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/kotlin.rs",
+    "rust/graph-core/src/edges/full_calls/receivers/kotlin_tests.rs",
+    "rust/graph-core/src/edges/type_imports/tests.rs",
+    "rust/graph-core/src/syntax/kotlin_members.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "af155b7f99bc",
+  "previous_checkpoint_id": "21269aa0ecb3",
+  "checkpoint_transcript_start": 1225,
+  "transcript_lines_at_start": 1225,
+  "compact_transcript_start": 200,
+  "token_usage": {
+    "input_tokens": 111308,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 25355277,
+    "output_tokens": 27398,
+    "api_call_count": 140
+  },
+  "session_token_usage": {
+    "input_tokens": 233841,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 40165913,
+    "output_tokens": 50023,
+    "api_call_count": 308
+  },
+  "redaction": {
+    "replacements": 5,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

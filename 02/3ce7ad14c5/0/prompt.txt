@@ -1,0 +1,5 @@
+<environment_context>
+  <current_date>2026-12-28</current_date>
+  <timezone>America/Los_Angeles</timezone>
+  <filesystem><workspace_roots><root>/Users/thomi/Projects/entire-graph</root></workspace_roots><permission_profile type="disabled"><file_system type="unrestricted" /></permission_profile></filesystem>
+</environment_context>

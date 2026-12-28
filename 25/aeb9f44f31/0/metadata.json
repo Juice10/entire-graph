@@ -1,0 +1,69 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "25aeb9f44f31",
+  "session_id": "01a2ba77-e423-7b53-a803-3cd18960c6e6",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T06:50:54.927626Z",
+  "branch": "graph/3722-rattle",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "changelog.d/added/3722-rattle.md",
+    "cmd/grammar-refresh/generate_test.go",
+    "cmd/grammar-refresh/rattle.go",
+    "cmd/grammar-refresh/refresh.go",
+    "docs/language-support.md",
+    "docs/semantic-provider-requirements.md",
+    "internal/cli/impact.go",
+    "internal/cli/impact_test.go",
+    "internal/identity/revisions/languages/rattle",
+    "internal/sem/grammars/grammars.json",
+    "internal/sem/grammars/rattle/README.md",
+    "internal/sem/grammars/rattle/scanner.c",
+    "internal/sem/scip_sites_test.go",
+    "rust/graph-core/src/dialect_tests.rs",
+    "rust/graph-core/src/edges/scip.rs",
+    "rust/graph-core/src/lib.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/call_sites.rs",
+    "rust/graph-core/src/syntax/dialect.rs",
+    "rust/graph-core/src/syntax/rattle.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "4414c7fff863",
+  "previous_checkpoint_id": "a121088c558d",
+  "checkpoint_transcript_start": 2609,
+  "transcript_lines_at_start": 2609,
+  "compact_transcript_start": 434,
+  "token_usage": {
+    "input_tokens": 158632,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 16756014,
+    "output_tokens": 38078,
+    "api_call_count": 133
+  },
+  "session_token_usage": {
+    "input_tokens": 438636,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 64165847,
+    "output_tokens": 106121,
+    "api_call_count": 445
+  },
+  "redaction": {
+    "replacements": 14,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 12,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}

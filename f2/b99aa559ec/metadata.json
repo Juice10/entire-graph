@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "f2b99aa559ec",
+  "strategy": "manual-commit",
+  "branch": "graph/3706-cpp-headers",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3706-cpp-headers.md",
+    "internal/identity/revisions/core",
+    "rust/graph-core/src/shared/c.rs",
+    "rust/graph-core/src/syntax/c_family.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/f2/b99aa559ec/0/metadata.json",
+      "transcript": "/f2/b99aa559ec/0/full.jsonl",
+      "compact_transcript": "/f2/b99aa559ec/0/transcript.jsonl",
+      "content_hash": "/f2/b99aa559ec/0/content_hash.txt",
+      "prompt": "/f2/b99aa559ec/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 53955,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 9666293,
+    "output_tokens": 17480,
+    "api_call_count": 66
+  },
+  "redaction": {
+    "replacements": 10,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "e856a644632ac26dbec11e70ef128e9b173c6aef"
+  ]
+}

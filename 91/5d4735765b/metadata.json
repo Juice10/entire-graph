@@ -1,0 +1,81 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "915d4735765b",
+  "strategy": "manual-commit",
+  "branch": "graph/3700-bare-call-reach",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "changelog.d/fixed/3700-bare-call-reach.md",
+    "internal/corpus/testdata/cases/bare-call-reach-csharp.calls",
+    "internal/corpus/testdata/cases/bare-call-reach-csharp.fixture",
+    "internal/corpus/testdata/cases/bare-call-reach-csharp.golden",
+    "internal/corpus/testdata/cases/bare-call-reach-java.calls",
+    "internal/corpus/testdata/cases/bare-call-reach-java.fixture",
+    "internal/corpus/testdata/cases/bare-call-reach-java.golden",
+    "internal/corpus/testdata/cases/bare-call-reach-kotlin.calls",
+    "internal/corpus/testdata/cases/bare-call-reach-kotlin.fixture",
+    "internal/corpus/testdata/cases/bare-call-reach-kotlin.golden",
+    "internal/corpus/testdata/cases/bare-call-reach-scala.calls",
+    "internal/corpus/testdata/cases/bare-call-reach-scala.fixture",
+    "internal/corpus/testdata/cases/bare-call-reach-scala.golden",
+    "internal/corpus/testdata/cases/bare-call-reach-swift.calls",
+    "internal/corpus/testdata/cases/bare-call-reach-swift.fixture",
+    "internal/corpus/testdata/cases/bare-call-reach-swift.golden",
+    "internal/corpus/testdata/corpus/case-0538.gap",
+    "internal/corpus/testdata/corpus/case-0538.golden",
+    "internal/corpus/testdata/corpus/case-0539.gap",
+    "internal/corpus/testdata/corpus/case-0539.golden",
+    "internal/identity/revisions/languages/csharp",
+    "internal/identity/revisions/languages/java",
+    "internal/identity/revisions/languages/kotlin",
+    "internal/identity/revisions/languages/scala",
+    "internal/identity/revisions/languages/swift",
+    "rust/graph-core/src/edges.rs",
+    "rust/graph-core/src/edges/full_calls/direct.rs",
+    "rust/graph-core/src/edges/reach.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/shape.rs",
+    "tools/mergebasecompare/intended-removals/3700-bare-call-reach.txt"
+  ],
+  "sessions": [
+    {
+      "metadata": "/91/5d4735765b/0/metadata.json",
+      "transcript": "/91/5d4735765b/0/full.jsonl",
+      "compact_transcript": "/91/5d4735765b/0/transcript.jsonl",
+      "content_hash": "/91/5d4735765b/0/content_hash.txt",
+      "prompt": "/91/5d4735765b/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 401391,
+    "cache_read_tokens": 688232,
+    "output_tokens": 2479,
+    "api_call_count": 5,
+    "subagent_tokens": {
+      "input_tokens": 66,
+      "cache_creation_tokens": 434758,
+      "cache_read_tokens": 8429685,
+      "output_tokens": 53532,
+      "api_call_count": 33
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 92,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 92,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "2ecbb0b5f2a3763a6b49e11c2dc108d65b8052c2"
+  ]
+}

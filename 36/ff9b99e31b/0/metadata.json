@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "36ff9b99e31b",
+  "session_id": "f73c972a-0856-4c8b-ac0f-378f4c78d3cc",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T05:57:37.527316Z",
+  "branch": "feat/blood-parser-3714",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/sem/language_matrix_test.go",
+    "rust/graph-core/src/edges/blood.rs",
+    "rust/graph-core/src/raw_change_tests.rs",
+    "rust/graph-core/src/syntax/blood.rs"
+  ],
+  "agent": "Antigravity",
+  "model": "gemini-4-neon-high",
+  "turn_id": "eacfda4e6924",
+  "previous_checkpoint_id": "59e6d44a8b7f",
+  "checkpoint_transcript_start": 1406,
+  "transcript_lines_at_start": 1406,
+  "token_usage": {
+    "input_tokens": 630277,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6508455,
+    "output_tokens": 50969,
+    "api_call_count": 48
+  },
+  "session_token_usage": {
+    "input_tokens": 6262214,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 151756062,
+    "output_tokens": 667871,
+    "api_call_count": 545
+  },
+  "redaction": {
+    "replacements": 21,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 31,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 6
+  }
+}

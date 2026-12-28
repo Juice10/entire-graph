@@ -1,0 +1,85 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "a121088c558d",
+  "strategy": "manual-commit",
+  "branch": "graph/3722-rattle",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "NOTICES",
+    "changelog.d/added/3722-rattle.md",
+    "cmd/grammar-refresh/main.go",
+    "cmd/grammar-refresh/rattle.go",
+    "docs/language-support.md",
+    "internal/cli/impact.go",
+    "internal/cli/impact_paths.go",
+    "internal/cli/impact_test.go",
+    "internal/cli/impact_text.go",
+    "internal/cli/lookup_snapshot.go",
+    "internal/identity/revisions/languages/rattle",
+    "internal/sem/grammars/rattle/LICENSE",
+    "internal/sem/grammars/rattle/README.md",
+    "internal/sem/grammars/rattle/antt/LICENSE",
+    "internal/sem/grammars/rattle/antt/NOTICE",
+    "internal/sem/grammars/rattle/antt/parser.c",
+    "internal/sem/grammars/rattle/antt/scanner.c",
+    "internal/sem/grammars/rattle/antt/source/grammar.js",
+    "internal/sem/grammars/rattle/antt/source/words.json",
+    "internal/sem/grammars/rattle/antt/tree_sitter/alloc.h",
+    "internal/sem/grammars/rattle/antt/tree_sitter/array.h",
+    "internal/sem/grammars/rattle/antt/tree_sitter/parser.h",
+    "internal/sem/grammars/rattle/parser.c",
+    "internal/sem/grammars/rattle/scanner.c",
+    "internal/sem/grammars/rattle/source/grammar.js",
+    "internal/sem/grammars/rattle/source/vendor/tree-sitter-rust/grammar.js",
+    "internal/sem/grammars/rattle/tree_sitter/alloc.h",
+    "internal/sem/grammars/rattle/tree_sitter/array.h",
+    "internal/sem/grammars/rattle/tree_sitter/parser.h",
+    "internal/sem/identity_keys.go",
+    "internal/sem/language_matrix_test.go",
+    "internal/sem/parser.go",
+    "internal/sem/provider.go",
+    "internal/sem/testdata/langmatrix/rattle/ledger.rt",
+    "rust/graph-core/build.rs",
+    "rust/graph-core/licenses/tree-sitter-rattle-8f96223b.LICENSE",
+    "rust/graph-core/src/dialect_tests.rs",
+    "rust/graph-core/src/inventory/languages.rs",
+    "rust/graph-core/src/lib.rs",
+    "rust/graph-core/src/stream.rs",
+    "rust/graph-core/src/syntax.rs",
+    "rust/graph-core/src/syntax/rattle.rs",
+    "scripts/gen-notices.sh"
+  ],
+  "sessions": [
+    {
+      "metadata": "/a1/21088c558d/0/metadata.json",
+      "transcript": "/a1/21088c558d/0/full.jsonl",
+      "compact_transcript": "/a1/21088c558d/0/transcript.jsonl",
+      "content_hash": "/a1/21088c558d/0/content_hash.txt",
+      "prompt": "/a1/21088c558d/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 280004,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 47409833,
+    "output_tokens": 68043,
+    "api_call_count": 312
+  },
+  "redaction": {
+    "replacements": 7,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 5,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "1069635efa82ba219061badfb3e1373e689a20a6"
+  ]
+}

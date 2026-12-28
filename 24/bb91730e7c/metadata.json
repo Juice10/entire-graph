@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "24bb91730e7c",
+  "strategy": "manual-commit",
+  "branch": "feat/blood-parser-3714",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "rust/graph-core/src/edges/blood.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/24/bb91730e7c/0/metadata.json",
+      "transcript": "/24/bb91730e7c/0/full.jsonl",
+      "content_hash": "/24/bb91730e7c/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 82636,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 6567171,
+    "output_tokens": 6714,
+    "api_call_count": 16
+  },
+  "redaction": {
+    "replacements": 21,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 31,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "d516171e1759e047a6f4dedb762f2dafa7a0326c"
+  ]
+}

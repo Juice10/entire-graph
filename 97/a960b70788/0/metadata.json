@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "97a960b70788",
+  "session_id": "01a2ba77-e4a3-7c03-8911-65959d1c009b",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T03:57:19.859164Z",
+  "branch": "graph/3705-laravel-routes",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "internal/corpus/testdata/corpus/case-0981.calls",
+    "internal/corpus/testdata/corpus/case-0981.gap",
+    "internal/corpus/testdata/corpus/case-0981.golden",
+    "tools/mergebasecompare/intended-removals/3705-laravel-routes.txt"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "previous_checkpoint_id": "0fde0028fd37",
+  "checkpoint_transcript_start": 1136,
+  "transcript_lines_at_start": 1136,
+  "compact_transcript_start": 173,
+  "token_usage": {
+    "input_tokens": 29373,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 10009195,
+    "output_tokens": 9015,
+    "api_call_count": 59
+  },
+  "session_token_usage": {
+    "input_tokens": 186723,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 26319939,
+    "output_tokens": 40757,
+    "api_call_count": 217
+  },
+  "redaction": {
+    "replacements": 8,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 6,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

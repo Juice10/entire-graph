@@ -1,0 +1,54 @@
+{
+  "cli_version": "0.14.2-nightly.202612240615.360fff117",
+  "checkpoint_id": "065caf589465",
+  "strategy": "manual-commit",
+  "branch": "codex/3700-cross-file",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "rust/graph-core/src/edges/reach.rs",
+    "rust/graph-core/src/edges/reach/tests.rs",
+    "rust/graph-core/src/edges/reach_matrix.txt",
+    "rust/graph-core/src/syntax/bare_calls.rs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/06/5caf589465/0/metadata.json",
+      "transcript": "/06/5caf589465/0/full.jsonl",
+      "compact_transcript": "/06/5caf589465/0/transcript.jsonl",
+      "content_hash": "/06/5caf589465/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 69339,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 12365686,
+    "output_tokens": 24365,
+    "api_call_count": 70,
+    "subagent_tokens": {
+      "input_tokens": 61745,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 6906293,
+      "output_tokens": 14374,
+      "api_call_count": 50
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 54,
+    "layers": {
+      "betterleaks": 96,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 24,
+      "entropy": 28,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "written_by_commits": [
+    "e5ad3cccc30a2ee5404927b9cba45184ae12d8b9"
+  ]
+}

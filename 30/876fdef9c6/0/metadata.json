@@ -1,0 +1,54 @@
+{
+  "cli_version": "0.14.2-nightly.202612230615.337bc7084",
+  "checkpoint_id": "30876fdef9c6",
+  "session_id": "01a2ba77-e4a3-7c03-8911-65959d1c009b",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-28T08:41:17.419906Z",
+  "branch": "graph/3705-laravel-routes",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "changelog.d/fixed/3705-laravel-routes.md",
+    "docs/language-support.md",
+    "internal/identity/revisions/languages/php",
+    "rust/graph-core/src/edges/routes/controllers/laravel.rs",
+    "rust/graph-core/src/syntax/laravel.rs"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "turn_id": "2b80055d4ccd",
+  "previous_checkpoint_id": "b757dba7a9e0",
+  "checkpoint_transcript_start": 4486,
+  "transcript_lines_at_start": 4486,
+  "compact_transcript_start": 706,
+  "token_usage": {
+    "input_tokens": 44596,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 4704644,
+    "output_tokens": 15233,
+    "api_call_count": 57
+  },
+  "session_token_usage": {
+    "input_tokens": 584231,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 85268459,
+    "output_tokens": 154489,
+    "api_call_count": 639
+  },
+  "redaction": {
+    "replacements": 21,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 19,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 5
+  }
+}
